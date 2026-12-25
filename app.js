@@ -336,7 +336,10 @@ ctx.beginPath();
 for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
 ctx.closePath();
 }
-function drawMirror(chart,data,canvasEl){
+function drawMirror(chart,data,canvasEl,bottomLabel,variant,topLabel){
+// variant="crimson" は有料側の深紅×金・宮廷風（背景画＋金文字）。
+// 既定は無料の紫紺。上下の文言は有料側が呼び出し側から渡す。
+const crimson=variant==="crimson";
 let cv=canvasEl||$("mirror-canvas");
 if(!cv)cv=document.createElement("canvas");
 cv.width=1800;cv.height=2250;
@@ -348,33 +351,61 @@ const R_OCT=646,OCT_HALF=R_OCT*Math.cos(Math.PI/8); // 597
 const TITLE_AREA=198,cy=TITLE_AREA+OCT_HALF;         // 八角形上端=198、下端=1392
 const R_OUT=566,R_IN=240;                            // 12宮リング外径・中央エリア半径
 ctx.setTransform(1.5,0,0,1.5,0,0); // 1800x2250で書き出し
+// 有料の背景は生成画像（龍鳳・紐飾りの額縁画。先読み済みの
+// ものだけ使う。未読込時は深紅グラデーションで描く）。
+// 以前の大きな丸い星雲は枠からはみ出して見えたため、有料では
+// 丸い背景を一切使わず、画像は枠いっぱいに収める。
+const bgImg=crimson&&typeof window!=="undefined"?window.__MIRROR_BG_IMG__:null;
+const hasBgImg=!!(bgImg&&bgImg.complete&&bgImg.naturalWidth>0);
+if(hasBgImg){
+ctx.drawImage(bgImg,0,0,W,H);
+}else{
 const bg=ctx.createRadialGradient(cx,cy,80,cx,cy,820);
-bg.addColorStop(0,"#33205f");bg.addColorStop(.55,"#1b1238");bg.addColorStop(1,"#0d0a1a");
+bg.addColorStop(0,crimson?"#571126":"#33205f");bg.addColorStop(.55,crimson?"#340a18":"#1b1238");bg.addColorStop(1,crimson?"#18040c":"#0d0a1a");
 ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-// 神秘的な星空：星雲の淡い光＋金色の星屑（保存画像にも含まれる）
-[["rgba(90,60,160,.20)",220,320,440],["rgba(30,80,140,.18)",980,560,480],["rgba(180,120,40,.10)",700,1240,540],["rgba(120,40,90,.12)",260,1160,400]].forEach(n=>{const g=ctx.createRadialGradient(n[1],n[2],0,n[1],n[2],n[3]);g.addColorStop(0,n[0]);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)});
+}
+if(!hasBgImg){
+// 神秘的な星空：星雲の淡い光（無料のみ）＋金色の星屑
+if(!crimson)[["rgba(90,60,160,.20)",220,320,440],["rgba(30,80,140,.18)",980,560,480],["rgba(180,120,40,.10)",700,1240,540],["rgba(120,40,90,.12)",260,1160,400]].forEach(n=>{const g=ctx.createRadialGradient(n[1],n[2],0,n[1],n[2],n[3]);g.addColorStop(0,n[0]);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)});
 for(let i=0;i<460;i++){const x=(hashCode("star"+i)%W),y=(hashCode("stary"+i)%H),r=0.6+(hashCode("starr"+i)%10)/6,a=0.25+(hashCode("stara"+i)%70)/100;ctx.fillStyle=i%5?"rgba(255,240,200,"+a+")":"rgba(212,175,55,"+a+")";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+}
 // 上下テキストは余白スペースの縦軸センターに配置（textBaseline=middleで中心合わせ）
 ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#f1d98a";
+if(crimson){ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=10;ctx.shadowOffsetY=2}
 ctx.font="36px 'Hiragino Mincho ProN','Yu Mincho',serif";
 ctx.fillText("中 国 式 超 本 格 占 い",cx,TITLE_AREA/2-45);
 ctx.font="bold 78px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#ffffff";
 ctx.fillText("紫微斗JAPAN",cx,TITLE_AREA/2+27);
 ctx.font="30px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#f1d98a";
 ctx.fillText("shibitojapan.github.io",cx,(cy+OCT_HALF+H)/2);
+ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 ctx.textBaseline="alphabetic";
 // 八角鏡フレーム（額縁）
 octagonPath(ctx,cx,cy,R_OCT,Math.PI/8);
 const og=ctx.createRadialGradient(cx,cy,120,cx,cy,640);
-og.addColorStop(0,"#3a2568");og.addColorStop(.7,"#1e1444");og.addColorStop(1,"#120d24");
+og.addColorStop(0,crimson?"#67182f":"#3a2568");og.addColorStop(.7,crimson?"#42101f":"#1e1444");og.addColorStop(1,crimson?"#260711":"#120d24");
 ctx.fillStyle=og;ctx.fill();
-ctx.lineWidth=9;ctx.strokeStyle="#d4af37";ctx.stroke();
+ctx.lineWidth=crimson?12:9;ctx.strokeStyle="#d4af37";ctx.stroke();
 octagonPath(ctx,cx,cy,620,Math.PI/8);ctx.lineWidth=1.6;ctx.strokeStyle="rgba(241,217,138,.7)";ctx.stroke();
 // フレーム帯の各辺中央の菱飾り（八卦グリフは文字サイズで崩れるため使わない）
 ctx.fillStyle="rgba(241,217,138,.9)";
 for(let i=0;i<8;i++){
 const a=i*Math.PI/4,x=cx+585*Math.cos(a),y=cy+585*Math.sin(a);
 ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.restore();
+}
+if(crimson){
+// 八角形に合わせた鏡の装飾：二重の金線と、頂点の宝石飾り
+// （頂点そのものは画面端に近いため、少し内側へ寄せて収める）
+octagonPath(ctx,cx,cy,592,Math.PI/8);ctx.lineWidth=2.4;ctx.strokeStyle="rgba(212,175,55,.85)";ctx.stroke();
+octagonPath(ctx,cx,cy,R_OCT-14,Math.PI/8);ctx.lineWidth=1.4;ctx.strokeStyle="rgba(241,217,138,.55)";ctx.stroke();
+for(let i=0;i<8;i++){
+const a=Math.PI/8+i*Math.PI/4,x=cx+632*Math.cos(a),y=cy+632*Math.sin(a);
+ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+ctx.fillStyle="#d4af37";ctx.fillRect(-10,-10,20,20);
+ctx.fillStyle="#8e1632";ctx.fillRect(-6,-6,12,12);
+ctx.fillStyle="rgba(255,246,201,.95)";ctx.fillRect(-2.5,-2.5,5,5);
+ctx.restore();
+}
 }
 ctx.textBaseline="alphabetic";
 // 12宮リング（真円・1宮30度）。扇形・境界・赤枠は同一パス。
@@ -386,9 +417,9 @@ const p=chart.palaces.find(q=>q.branch===branch);
 const a0=-Math.PI/2+(idx-0.5)*Math.PI/6,a1=-Math.PI/2+(idx+0.5)*Math.PI/6,mid=(a0+a1)/2;
 ctx.beginPath();
 ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();
-ctx.fillStyle=p.name==="命宮"?"rgba(142,22,50,.72)":(idx%2?"rgba(255,255,255,.045)":"rgba(0,0,0,.16)");
+ctx.fillStyle=p.name==="命宮"?(crimson?"rgba(196,30,58,.78)":"rgba(142,22,50,.72)"):(idx%2?(crimson?"rgba(255,214,150,.055)":"rgba(255,255,255,.045)"):(crimson?"rgba(0,0,0,.18)":"rgba(0,0,0,.16)"));
 ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle="rgba(212,175,55,.65)";ctx.stroke();
-if(p.name==="命宮"||p.isShen){ctx.beginPath();ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();ctx.lineWidth=5;ctx.strokeStyle=p.name==="命宮"?"rgba(220,40,70,.95)":"rgba(255,120,90,.9)";ctx.stroke();}
+if(p.name==="命宮"||p.isShen){ctx.beginPath();ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();ctx.lineWidth=5;ctx.strokeStyle=p.name==="命宮"?(crimson?"rgba(255,215,106,.95)":"rgba(220,40,70,.95)"):"rgba(255,120,90,.9)";ctx.stroke();}
 const flipped=Math.sin(mid)>0.35;
 const RC=398; // テキスト塊の中心半径（外周から内側へ下げた位置）
 ctx.save();
@@ -409,18 +440,62 @@ const aux=p.stars.filter(st=>st.kind==="aux").map(st=>st.name).join(" ");
 if(aux){ctx.fillStyle="#e7dcbd";ctx.font="23px 'Hiragino Mincho ProN','Yu Mincho',serif";line(aux.slice(0,9),6+Math.min(mains.length,3)*44)}
 ctx.restore();
 });
-// 中央エリア：太い二重円をやめ、淡いグラデーション＋ごく細い金線で
-// 八角形フレームと溶け込む一体感のある仕上げ（円を悟らせない）
+// 中央エリア：無料は淡いクリーム地、有料は深紅の暗い地に
+// 金の二重円と四方の菱飾りで高級感を出す。
 const cg=ctx.createRadialGradient(cx,cy,40,cx,cy,R_IN);
-cg.addColorStop(0,"#fbf3df");cg.addColorStop(.82,"#f6ead0");cg.addColorStop(1,"#ecd9ae");
+if(crimson){cg.addColorStop(0,"#571126");cg.addColorStop(.75,"#340a18");cg.addColorStop(1,"#20050f");}
+else{cg.addColorStop(0,"#fbf3df");cg.addColorStop(.82,"#f6ead0");cg.addColorStop(1,"#ecd9ae");}
 ctx.beginPath();ctx.arc(cx,cy,R_IN,0,Math.PI*2);
 ctx.fillStyle=cg;ctx.fill();
-ctx.lineWidth=1.5;ctx.strokeStyle="rgba(190,150,60,.85)";ctx.stroke();
+ctx.lineWidth=crimson?3.5:1.5;ctx.strokeStyle=crimson?"#d4af37":"rgba(190,150,60,.85)";ctx.stroke();
 ctx.beginPath();ctx.arc(cx,cy,R_IN-13,0,Math.PI*2);
-ctx.lineWidth=1;ctx.strokeStyle="rgba(190,150,60,.30)";ctx.stroke();
-drawQR(ctx,cx,cy-32,228,data?resultUrl(data):null);
-ctx.fillStyle="#241a3d";ctx.font="bold 20px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.textAlign="center";
-ctx.fillText("この命盤の結果はこちら",cx,cy+160);
+ctx.lineWidth=crimson?1.6:1;ctx.strokeStyle=crimson?"rgba(241,217,138,.75)":"rgba(190,150,60,.30)";ctx.stroke();
+if(crimson){
+for(let i=0;i<4;i++){
+const a=i*Math.PI/2,x=cx+R_IN*Math.cos(a),y=cy+R_IN*Math.sin(a);
+ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+ctx.fillStyle="#d4af37";ctx.fillRect(-8,-8,16,16);
+ctx.fillStyle="#8e1632";ctx.fillRect(-4.5,-4.5,9,9);
+ctx.restore();
+}
+}
+// QRを挟む形で上下に文言を置く。無料は上「この占いの命盤」を
+// 白文字＋黒の太い袋文字、下「▲結果はコチラ」は「▲結果は」を
+// 黄色、「コチラ」を赤系にして目立たせ、どちらも黒の袋文字。
+// 有料は呼び出し側が渡す文言を金グラデーション＋
+// 濃い袋文字で高級感を出す。QRは中央に268（白地込み最大約
+// 294）、上下の文字は中心から±176、幅上限272で円内に収める。
+ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+const bagLabel=(text,y,size,fill,strokeW,maxW)=>{
+ctx.font="bold "+size+"px 'Hiragino Mincho ProN','Yu Mincho',serif";
+ctx.lineWidth=strokeW;ctx.strokeStyle=crimson?"#1a030a":"#000000";
+ctx.strokeText(text,cx,y,maxW);
+ctx.fillStyle=fill;ctx.fillText(text,cx,y,maxW);
+};
+const goldGrad=y=>{const g=ctx.createLinearGradient(0,y-20,0,y+20);g.addColorStop(0,"#fff6c9");g.addColorStop(.45,"#ffd76a");g.addColorStop(.72,"#d4af37");g.addColorStop(1,"#b8860b");return g};
+if(crimson){ctx.shadowColor="rgba(212,175,55,.45)";ctx.shadowBlur=12;}
+bagLabel(topLabel||"この占いの命盤",cy-176,crimson?38:34,crimson?goldGrad(cy-176):"#ffffff",crimson?6:10,272);
+const bottomLabelText=bottomLabel||"▲結果はコチラ";
+if(!crimson&&bottomLabelText.endsWith("コチラ")){
+// 「コチラ」だけ赤系にして視線を集める。袋文字の縁が文字同士で
+// 潰れないよう、縁取りを先に全部描いてから中身を重ねる。
+const head=bottomLabelText.slice(0,-3),tail="コチラ",size=34;
+ctx.font="bold "+size+"px 'Hiragino Mincho ProN','Yu Mincho',serif";
+const headW=ctx.measureText(head).width,tailW=ctx.measureText(tail).width;
+const scale=Math.min(1,272/(headW+tailW));
+const x0=cx-(headW+tailW)*scale/2;
+ctx.textAlign="left";ctx.lineWidth=10;ctx.strokeStyle="#000000";
+ctx.strokeText(head,x0,cy+176,headW*scale);
+ctx.strokeText(tail,x0+headW*scale,cy+176,tailW*scale);
+ctx.fillStyle="#ffdf00";ctx.fillText(head,x0,cy+176,headW*scale);
+ctx.fillStyle="#ff2020";ctx.fillText(tail,x0+headW*scale,cy+176,tailW*scale);
+ctx.textAlign="center";
+}else{
+bagLabel(bottomLabelText,cy+176,crimson?30:(bottomLabelText.length>8?28:34),crimson?goldGrad(cy+176):"#ffdf00",crimson?6:10,272);
+}
+ctx.shadowBlur=0;
+ctx.textBaseline="alphabetic";
+drawQR(ctx,cx,cy,268,data?resultUrl(data):null);
 return cv.toDataURL("image/png");
 }
 
