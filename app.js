@@ -773,6 +773,43 @@ delegateOnce("save-mirror",document,"click",e=>{
     saveFileWithShare(file,null,null);
   }catch(err){/* 失敗時は画像の長押し保存に委ねる */}
 });
+// 「他の無料占い」横長バナーリンク（全ページ共通・ここ1か所で管理）。
+// 無料鑑定の結果末尾と、コラム等のフッター前で同じ部品を使う。
+// コラム側はフッター前に <div class="wrap" data-other-fortunes></div>
+// を1行置くだけで、mountOtherFortunes が中身を入れる。
+function otherFortunesHtml(currentKind){
+return `<nav class="other-fortunes" aria-label="他の無料占い">
+<p class="other-fortunes-label">他の無料占い</p>
+<div class="other-fortunes-grid">${[
+["meiban","鏡","命盤鑑定","八角鏡に映る<br>あなたの宿命"],
+["aisho","縁","相性鑑定","宿命が交差する<br>あの人との縁"],
+["daily","日","本日の運勢","今日の総合運と<br>勝負の刻"],
+["fengshui","風","風水・開運","住まいの気<br>今日の吉色"]
+].map(([kind,glyph,title,desc])=>`<a class="other-fortune-card other-fortune-card--${kind}${currentKind===kind?" is-current":""}" href="index.html#${kind}"><span class="other-fortune-glyph" aria-hidden="true">${glyph}</span><span class="other-fortune-text"><strong>${title}${currentKind===kind?'<span class="other-fortune-now">いまの占い</span>':""}</strong><small>${desc}</small></span><span class="other-fortune-arrow" aria-hidden="true">›</span></a>`).join("")}</div>
+</nav>`;
+}
+function mountOtherFortunes(){
+document.querySelectorAll("[data-other-fortunes]").forEach(el=>{
+if(!el.querySelector(".other-fortunes"))el.innerHTML=otherFortunesHtml(null);
+});
+}
+// コラム記事の末尾に置く「感想をつぶやく」ボタン（コラム共通・ここ1か所で管理）。
+// 記事ページ（.column-article のある column-<slug>.html）では本文の直後へ
+// 自動で差し込むため、記事ファイル側に何も書かなくてよい。投稿文は
+// 記事リンクと #紫微斗数 だけを入れておき、感想は読者の言葉に任せる。
+function mountColumnTweet(){
+const article=document.querySelector(".column-article");
+if(!article||document.querySelector(".column-tweet"))return;
+const file=window.__SHIBITO_PAGE__||location.pathname.split("/").pop()||"";
+if(!/^column-.+\.html$/.test(file))return;
+const text=`${SITE_URL}${file}\n#紫微斗数`;
+const box=document.createElement("div");
+box.className="column-tweet";
+box.innerHTML=`<p class="column-tweet-lead">このコラム、あなたの星にはどう響きましたか</p>
+<p class="column-tweet-note">感想や、ご自身の命盤で思い当たったことを、𝕏で呟いてみませんか。祭紅蝶も拝見いたします🦋</p>
+<p class="center"><a class="btn column-tweet-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}">感想をつぶやく</a></p>`;
+article.after(box);
+}
 function shareButtons(text,card){
 const shareText=text+" "+SITE_URL;
 if(card)card.shareText=shareText; // シェア用カード画面のXポストボタン用
@@ -786,15 +823,7 @@ ${shareCardButton(card)}
 <p class="x-follow-text">星の戒めと開運の便りは、Xでもお届けしております🦋</p>
 <a class="x-follow-btn" href="https://x.com/shibitojapan" target="_blank" rel="noopener noreferrer">𝕏で祭紅蝶をフォロー @shibitojapan</a>
 </div>
-<nav class="other-fortunes" aria-label="他の無料占い">
-<p class="other-fortunes-label">他の無料占い</p>
-<div class="other-fortunes-grid">${[
-["meiban","鏡","命盤鑑定","八角鏡に映る<br>あなたの宿命"],
-["aisho","縁","相性鑑定","宿命が交差する<br>あの人との縁"],
-["daily","日","本日の運勢","今日の総合運と<br>勝負の刻"],
-["fengshui","風","風水・開運","住まいの気<br>今日の吉色"]
-].map(([kind,glyph,title,desc])=>`<a class="other-fortune-card other-fortune-card--${kind}${card&&card.kind===kind?" is-current":""}" href="index.html#${kind}"><span class="other-fortune-glyph" aria-hidden="true">${glyph}</span><span class="other-fortune-text"><strong>${title}${card&&card.kind===kind?'<span class="other-fortune-now">いまの占い</span>':""}</strong><small>${desc}</small></span><span class="other-fortune-arrow" aria-hidden="true">›</span></a>`).join("")}</div>
-</nav>`;
+${otherFortunesHtml(card&&card.kind)}`;
 }
 delegateOnce("toc-close",document,"click",e=>{const b=e.target.closest(".toc-close-btn");if(!b)return;const d=b.closest("details");if(d){d.open=false;d.scrollIntoView({behavior:"smooth",block:"start"});}});
 delegateOnce("copy-btn",document,"click",async e=>{
@@ -1900,6 +1929,8 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
   }
 });
 mountHelpSlots();
+mountOtherFortunes();
+mountColumnTweet();
 
 // 結果ページの描画開始はファイル末尾で行う（無料鑑定・相性鑑定が
 // STAR_PALACE / BLOOD_TEXT / detectKakkyoku など後方の定義を使うため。
