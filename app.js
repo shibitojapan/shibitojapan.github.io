@@ -1749,6 +1749,158 @@ function genderBloodText(ch,profile){
   return t;
 }
 
+// ===== コンビニ印刷リンク・お問い合わせフォーム（共通部品） =====
+// 見本頁・有料案内・特商法・プライバシーポリシーと、PDF保存画面で
+// 同じ部品を使い回す。公開用 app.js と有料側 app.js の両方に同じ
+// 内容を置く（片方だけ直さない）。
+// 送信先: プレビューでは window.__SHIBITO_INQUIRY__（Spaceの
+// サーバーアクション）、販売開始後は購入者用サーバーの受付先
+// （フォームの data-endpoint）へ送る。どちらも無い環境では
+// 送信できたふりをせず、その旨を表示する。
+const CONVENI_PRINT_LINKS=[
+  {stores:"セブン-イレブン",service:"ネットプリント（富士フイルム）",note:"アプリ・LINE・WebからPDFを登録し、プリント予約番号でマルチコピー機から印刷",url:"https://www.fujifilm.com/fb/ja/solutions/wide-variety/multicopy/howto-multicopy-document"},
+  {stores:"ローソン・ファミリーマート・ミニストップ・ポプラ",service:"ネットワークプリント（シャープ）",note:"Web・アプリからPDFを登録し、ユーザー番号／QRコードでマルチコピー機から印刷",url:"https://networkprint.ne.jp/"}
+];
+function conveniPrintHtml(orientation){
+  const dir=orientation==="landscape"?"A4・横向き":"A4・縦向き";
+  const links=CONVENI_PRINT_LINKS.map(l=>`<a class="print-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${l.stores}</strong><span>${l.service}（別窓で開きます）</span><span>${l.note}</span></a>`).join("");
+  return `<div class="print-help"><h3>コンビニのマルチコピー機で印刷できます</h3><p>保存したPDFを、各コンビニの印刷サービスへ登録すると、店頭のマルチコピー機から印刷できます。用紙は${dir}、カラー印刷がおすすめです。鑑定書・暦にはあなただけの内容が入っておりますので、登録先の保存期間をご確認のうえ、印刷後は登録ファイルを削除してくださいませ。料金・保存期間・対応店舗は各サービスの案内をご確認ください。</p><div class="print-links">${links}</div></div>`;
+}
+const INQUIRY_CATEGORIES=[
+  {value:"media",label:"取材・掲載などのお問い合わせ"},
+  {group:"購入者様向け",items:[
+    {value:"pdf",label:"PDF・jpgが開けず、各占いの鑑定書データが入手できない"},
+    {value:"fix",label:"入力内容を間違えたので、記入しなおしたい"}
+  ]},
+  {value:"other",label:"その他"}
+];
+const INQUIRY_GUIDES={
+  media:{
+    note:"取材・掲載のご相談は、媒体名、内容、ご希望の時期などを本文にご記入ください。内容を確認のうえ、順にご返信いたします。",
+    placeholder:"媒体名、取材・掲載の内容、ご希望の時期などをご記入ください。",
+    purchase:false,product:false
+  },
+  pdf:{
+    note:"メールに記載された購入者番号もしくはURLをご記入ください。ご入力のメールアドレス宛に、鑑定書データをメールにてお送りいたします。※サーバー全体が落ちている場合は、復旧次第お送りいたします。",
+    placeholder:"開けない鑑定書の種類と、お使いの端末・ブラウザ、どの画面で止まるかをご記入ください。",
+    purchase:true,product:true,
+    purchaseLabel:"購入者番号もしくはURL（必須）",
+    purchasePlaceholder:"例：購入者番号／メールに記載されたURL"
+  },
+  fix:{
+    note:"購入番号もしくは専用URLをご記入ください。記入を修正した後のページURLを、ご入力のメールアドレス宛にメールにて送信いたします。",
+    placeholder:"間違えた入力内容と、正しい内容（生年月日・出生時間など）をご記入ください。",
+    purchase:true,product:true,
+    purchaseLabel:"購入番号もしくは専用URL（必須）",
+    purchasePlaceholder:"例：購入番号／専用URL"
+  },
+  other:{
+    note:"内容を確認のうえ、順にご返信いたします。購入者様は、対象の鑑定もお選びください。",
+    placeholder:"お問い合わせの内容をご記入ください。",
+    purchase:false,product:true
+  }
+};
+function inquiryGuide(cat){
+  return INQUIRY_GUIDES[cat]||INQUIRY_GUIDES.other;
+}
+function inquiryFormHtml(context,defaultCategory){
+  const flat=INQUIRY_CATEGORIES.flatMap(c=>c.items||[c]);
+  const cat=flat.some(c=>c.value===defaultCategory)?defaultCategory:"other";
+  const guide=inquiryGuide(cat);
+  const option=c=>`<option value="${c.value}"${c.value===cat?" selected":""}>${c.label}</option>`;
+  const options=INQUIRY_CATEGORIES.map(c=>c.items
+    ?`<optgroup label="${c.group}">${c.items.map(option).join("")}</optgroup>`
+    :option(c)).join("");
+  return `<form class="inquiry-form" data-inquiry-form data-context="${esc(context||"")}" novalidate>
+<label>お問い合わせの種類（選択してください）<select name="category" required aria-label="お問い合わせの種類">${options}</select></label>
+<label data-inquiry-product${guide.product?"":" hidden"}>対象の鑑定<select name="product" aria-label="対象の鑑定"><option value="">選択してください（任意）</option><option value="unmei">超詳細・個別運命鑑定書（2,980円）</option><option value="reki">年間開運バイオリズム暦（1,980円）</option><option value="sample">見本について</option><option value="none">まだ購入していない</option></select></label>
+<div data-inquiry-purchase${guide.purchase?"":" hidden"}><label><span data-inquiry-purchase-label>${guide.purchaseLabel||"購入者番号もしくはURL"}</span><input type="text" name="purchaseInfo" maxlength="300" placeholder="${guide.purchasePlaceholder||""}" aria-label="購入者番号もしくはURL"><span class="field-note">購入者様の確認に使います。カード番号は入力しないでください。</span></label></div>
+<label>お名前（任意）<input type="text" name="name" maxlength="80" autocomplete="name" aria-label="お名前"></label>
+<label>返信先メールアドレス（必須）<input type="email" name="email" maxlength="200" autocomplete="email" required aria-label="返信先メールアドレス"></label>
+<label>お問い合わせ本文（必須）<textarea name="body" rows="6" maxlength="4000" required aria-label="お問い合わせ本文" placeholder="${guide.placeholder}"></textarea></label>
+<p class="inquiry-note" data-inquiry-note>${guide.note}</p>
+<button type="submit" class="btn">お問い合わせを送信する</button>
+<p class="inquiry-status" role="status" aria-live="polite"></p>
+</form>`;
+}
+function applyInquiryGuide(form,cat){
+  const guide=inquiryGuide(cat);
+  const purchaseBox=form.querySelector("[data-inquiry-purchase]");
+  if(purchaseBox)purchaseBox.hidden=!guide.purchase;
+  const purchaseLabel=form.querySelector("[data-inquiry-purchase-label]");
+  if(purchaseLabel&&guide.purchaseLabel)purchaseLabel.textContent=guide.purchaseLabel;
+  const purchaseInput=form.elements.purchaseInfo;
+  if(purchaseInput&&guide.purchasePlaceholder)purchaseInput.placeholder=guide.purchasePlaceholder;
+  const productBox=form.querySelector("[data-inquiry-product]");
+  if(productBox)productBox.hidden=!guide.product;
+  const note=form.querySelector("[data-inquiry-note]");
+  if(note)note.textContent=guide.note;
+  const body=form.elements.body;
+  if(body)body.placeholder=guide.placeholder;
+}
+function mountHelpSlots(){
+  document.querySelectorAll("[data-print-help-slot]").forEach(el=>{
+    if(el.dataset.mounted)return;el.dataset.mounted="1";
+    el.innerHTML=conveniPrintHtml(el.dataset.orientation||"portrait");
+  });
+  document.querySelectorAll("[data-inquiry-slot]").forEach(el=>{
+    if(el.dataset.mounted)return;el.dataset.mounted="1";
+    el.innerHTML=inquiryFormHtml(el.dataset.context||"",el.dataset.defaultCategory||"other");
+  });
+}
+delegateOnce("inquiry-change",document,"change",e=>{
+  const sel=e.target.closest&&e.target.closest("[data-inquiry-form] select[name=category]");
+  if(!sel)return;
+  applyInquiryGuide(sel.closest("form"),sel.value);
+});
+delegateOnce("inquiry-submit",document,"submit",async e=>{
+  const form=e.target.closest&&e.target.closest("[data-inquiry-form]");
+  if(!form)return;
+  e.preventDefault();
+  const status=form.querySelector(".inquiry-status");
+  const btn=form.querySelector("button[type=submit]");
+  const value=n=>{const el=form.elements[n];return el?String(el.value||"").trim():"";};
+  const payload={category:value("category"),product:value("product"),purchaseInfo:value("purchaseInfo"),name:value("name"),email:value("email"),body:value("body"),context:form.dataset.context||"",page:gaFromPage()};
+  const fail=msg=>{if(status)status.textContent=msg;};
+  if(!payload.category){fail("お問い合わせの種類をお選びください。");return;}
+  if((payload.category==="pdf"||payload.category==="fix")&&!payload.purchaseInfo){
+    fail(payload.category==="pdf"
+      ?"メールに記載された購入者番号もしくはURLをご記入ください。"
+      :"購入番号もしくは専用URLをご記入ください。");
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){fail("返信先メールアドレスをご確認ください。");return;}
+  if(!payload.body){fail("お問い合わせ本文をご記入ください。");return;}
+  if(btn)btn.disabled=true;
+  if(status)status.textContent="送信しております…";
+  try{
+    if(typeof window.__SHIBITO_INQUIRY__==="function"){
+      await window.__SHIBITO_INQUIRY__(payload);
+    }else if(form.dataset.endpoint){
+      const res=await fetch(form.dataset.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      if(!res.ok)throw new Error("inquiry endpoint "+res.status);
+    }else{
+      fail("ただいま受付先への接続を整えております。この画面からはまだ送信できませんので、お手数ですが特定商取引法に基づく表記のメールアドレスへお送りください。");
+      return;
+    }
+    form.reset();
+    const sel=form.elements.category;
+    if(sel)applyInquiryGuide(form,sel.value);
+    if(status)status.textContent=payload.category==="pdf"
+      ?"お問い合わせを受け付けました。ご入力のメールアドレス宛に、鑑定書データをメールにてお送りいたします。サーバー全体が落ちている場合は、復旧次第お送りいたします。"
+      :payload.category==="fix"
+      ?"お問い合わせを受け付けました。記入を修正した後のページURLを、ご入力のメールアドレス宛にメールにて送信いたします。"
+      :"お問い合わせを受け付けました。ご入力のメールアドレスへ、順にご返信いたします。";
+    gaEvent("inquiry_submit",{from_page:payload.page,category:payload.category});
+  }catch(err){
+    console.error("お問い合わせ送信に失敗しました",err);
+    fail("送信できませんでした。通信環境をご確認のうえ、少し時間を置いてもう一度お試しください。それでも送れない場合は、特定商取引法に基づく表記のメールアドレスへお送りください。");
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+});
+mountHelpSlots();
+
 // 結果ページの描画開始はファイル末尾で行う（無料鑑定・相性鑑定が
 // STAR_PALACE / BLOOD_TEXT / detectKakkyoku など後方の定義を使うため。
 // 途中で呼ぶと const の TDZ で ReferenceError になる）。
