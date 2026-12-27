@@ -2890,3 +2890,64 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .voices-more{margin:20px 0 4px}
 .voices-more .btn{min-height:48px}
 @media (max-width:560px){.voices-card{padding:18px 14px 14px}.voices-card-tag{padding:3px 9px}}
+
+/* タグ索引の開閉（2026-12-27追加）。タグが増えて一覧の冒頭を
+   占めるため、最初は3段だけ見せて「タグをすべて見る」で開く。
+   開閉は app.js がボタンと .is-collapsed を付ける形で、JSが
+   無い環境では全タグがそのまま表示される。 */
+.column-tags--index.is-collapsed{max-height:calc((12.5px*var(--fs-scale)*1.6 + 10px)*3 + 12px);overflow:hidden}
+.column-tag-toggle{display:inline-block;margin-top:10px;padding:8px 18px;min-height:44px;border:1px solid rgba(212,175,55,.75);border-radius:999px;background:rgba(23,16,46,.85);color:#ffe9a8;font:inherit;font-size:calc(14px*var(--fs-scale));font-weight:700;cursor:pointer}
+.column-tag-toggle:hover,.column-tag-toggle:focus-visible{outline:2px solid #ffe9a8;outline-offset:2px}
+
+/* 年間暦メリットバッジ＋相互案内（2026-12-27追加・共通部品）。
+   無料鑑定結果の直下、有料案内の年間暦の見出し直下、購入完了
+   画面と購入後ページの相互案内で使う。公開用 style.css と
+   有料側 style.css の両方に同じ内容を置く。 */
+.reki-merits{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;padding:0;max-width:640px}
+.reki-merits li{display:flex;align-items:center;gap:7px;border:1px solid rgba(212,175,55,.85);border-radius:999px;padding:7px 14px;background:linear-gradient(135deg,rgba(142,22,50,.55),rgba(20,13,40,.85));color:#fff3d6;font-size:calc(14px*var(--fs-scale));line-height:1.5;box-shadow:inset 0 0 0 1px rgba(255,233,168,.18)}
+.reki-merits strong{color:#ffd700;font-size:calc(15.5px*var(--fs-scale))}
+.reki-merit-icon{font-size:calc(16px*var(--fs-scale));line-height:1}
+.cross-sell{margin:22px auto 0;max-width:560px;border:1px solid rgba(212,175,55,.7);border-radius:14px;padding:18px 18px 8px;text-align:center;background:linear-gradient(135deg,rgba(44,28,92,.65),rgba(13,10,26,.85))}
+.cross-sell-kicker{letter-spacing:.35em;color:#c9a227;font-size:calc(11.5px*var(--fs-scale));margin:0 0 8px}
+.cross-sell p{margin:0 0 12px;line-height:1.8}
+
+/* ============================================================
+   2026-12-28 次回アップロード束
+   ・用語集（glossary）の見出し／読み／本文の形式統一
+   ・コラム関連リンクは枠なし・幅いっぱい・左寄せ
+   ・コラム感想ボタンはX風（黒地・白文字・ピル型）
+   ・有料案内の各商品背景＋特典バッジ＋価格改定の注意書き
+   公開用 style.css と有料側 style.css の両方に同じ内容を置く。
+   ============================================================ */
+/* 用語集: 全62カードで「用語名（明朝・金・左寄せ）／読み（小さく淡く）／
+   解説（同じ字面・行間）」の順にそろえる。見出しの中央寄せは
+   .cards .card h3 由来のため、ここで左寄せに戻す。 */
+.glossary-page .card h3{text-align:left;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(18px*var(--fs-head));line-height:1.5;letter-spacing:.04em;color:var(--gold2);margin:0 0 4px}
+.glossary-page .card .glossary-reading{display:block;margin:0 0 8px;color:var(--muted);font-size:calc(13px*var(--fs-scale));line-height:1.6;letter-spacing:.06em}
+.glossary-page .card p{font-size:calc(15px*var(--fs-scale));line-height:1.9;text-align:left}
+.glossary-page .card .item-top{font-size:calc(12.5px*var(--fs-scale))}
+/* 関連コラム: 枠（罫線）なし、幅いっぱい、左寄せでシンプルに */
+.column-related{width:100%;margin:28px 0 6px;text-align:left}
+.frame .column-related h2{text-align:left}
+.frame .column-related h2:after{margin:10px 0 14px}
+.column-related ul{width:100%}
+.column-related li{border:none}
+.column-related li:last-child{border:none}
+.column-related a{padding:9px 0;border:none;border-radius:0;background:none;width:100%;box-sizing:border-box;text-align:left}
+.column-related-tags{padding:0 0 8px}
+/* 感想をつぶやくボタン: X風（黒地・白文字・ピル型・𝕏） */
+.column-tweet-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 30px;border-radius:999px;background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.5);font-weight:700;letter-spacing:.04em;text-decoration:none}
+.column-tweet-btn:hover,.column-tweet-btn:focus-visible{background:#1a1a1a;color:#fff;outline:2px solid #fff;outline-offset:2px}
+.column-tweet-x{font-size:1.15em;line-height:1}
+/* 有料案内: 各商品に定めた背景（banner-paid-*）を敷き、キャッチ→
+   特典バッジ→売り→価格の順で読ませる。背景指定自体は
+   .card--paid-*（既存）が持ち、ここは余白と文字の読みやすさ。 */
+.paid-product{padding:30px 24px;text-align:left}
+.paid-product h2,.paid-product h3{text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.paid-product .man-catch{margin:.2em auto .8em}
+.paid-product p{line-height:1.95;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.paid-product .price{text-align:center;font-size:calc(30px*var(--fs-head));margin:16px 0 6px}
+.paid-product .center{text-align:center}
+.paid-merits{max-width:680px}
+.price-revision-note{margin:16px auto 0;max-width:680px;padding:12px 16px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:rgba(13,10,26,.72);color:#efe3c2;font-size:calc(13.5px*var(--fs-scale));line-height:1.85;text-align:left}
+@media(max-width:620px){.paid-product{padding:24px 16px}}
