@@ -2697,6 +2697,67 @@ html,body{overflow-x:clip}
 .column-meta{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:14px 0 4px;color:var(--muted);font-size:calc(13px*var(--fs-scale));line-height:1.7}
 .column-meta time{color:var(--gold2)}
 .column-cat{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 12px;color:#ffe9a8;background:rgba(142,22,50,.35);font-size:calc(12.5px*var(--fs-scale));letter-spacing:.08em}
+/* タイトル下のタグ（2026-12-27追加、色相管理へ移行）。
+   四角い枠で色分けし、色は意味のグループで固定する（同じ言葉は
+   全記事で同じ色）。色の指定はここ1か所で、各グループは色相
+   --tag-h（H）だけを指定し、彩度・明度・濃さは .column-tag の
+   共通指定でそろえる。生成り・茶色のような淡い色だけ --tag-s
+   （彩度）を下げて調整する。新しいグループは --tag-h を1行
+   足すだけでよい。
+   紫微斗数は関連する全記事の先頭に必ず置く専用タグで、紫
+   （H=262）を濃くした shibi。命盤・空宮・出生時刻の chart は
+   同じ紫の淡い版。love=恋愛・結婚・相性 family=家族・人間関係
+   mind=性格・心 work=仕事 palace=十二宮 health=健康
+   luck=運気・巡り・開運 money=金運 basic=基礎・その他
+   history=歴史 star=星・四化。
+   記事側は <span class="column-tags"><span class="column-tag
+   column-tag--shibi">紫微斗数</span>…</span> をサブタイトルの
+   直後へ置くだけでよい（一覧カードも同じ）。 */
+.column-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px auto 2px;justify-content:center;max-width:100%;box-sizing:border-box}
+.column-card .column-tags{justify-content:flex-start;margin:2px 0}
+.column-tag{--tag-h:262;--tag-s:82%;--tag-a:.30;display:inline-block;border:1px solid hsl(var(--tag-h) var(--tag-s) 74% / .82);border-radius:4px;padding:4px 10px;font-size:calc(12.5px*var(--fs-scale));font-weight:700;line-height:1.6;letter-spacing:.04em;white-space:nowrap;color:hsl(var(--tag-h) var(--tag-s) 84%);background:hsl(var(--tag-h) var(--tag-s) 46% / var(--tag-a))}
+.column-tag--shibi{--tag-h:262;--tag-s:92%;--tag-a:.48}
+.column-tag--chart{--tag-h:262;--tag-s:78%}
+.column-tag--love{--tag-h:345}
+.column-tag--family{--tag-h:318;--tag-s:70%}
+.column-tag--mind{--tag-h:292;--tag-s:72%}
+.column-tag--work{--tag-h:218}
+.column-tag--palace{--tag-h:172}
+.column-tag--health{--tag-h:142}
+.column-tag--luck{--tag-h:92}
+.column-tag--money{--tag-h:45}
+.column-tag--basic{--tag-h:42;--tag-s:30%}
+.column-tag--history{--tag-h:30;--tag-s:46%}
+.column-tag--star{--tag-h:24;--tag-s:88%}
+/* タグはリンク。押すとコラム一覧（column.html?tag=…）でその
+   タグの記事だけを表示する。カード全体のリンクは題名側の
+   .column-card-link を全面に広げ、タグだけその上に置く。 */
+a.column-tag{text-decoration:none;cursor:pointer}
+a.column-tag:hover,a.column-tag:focus-visible{outline:2px solid hsl(var(--tag-h) var(--tag-s) 78%);outline-offset:1px}
+a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
+.column-tag-count{margin-left:5px;font-size:.85em;opacity:.85}
+.column-card{position:relative}
+.column-card-link{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.column-card-link::after{content:"";position:absolute;inset:0;border-radius:14px}
+.column-card-link:focus-visible::after{outline:2px solid #ffe9a8;outline-offset:2px}
+.column-card .column-tags{position:relative;z-index:1}
+.column-card[hidden]{display:none}
+.column-tag-index{margin:14px 0 4px;text-align:left;max-width:100%;box-sizing:border-box}
+.column-tag-index .column-tag{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box}
+.column-tag-index h3{margin:0 0 8px;font-size:calc(16px*var(--fs-scale));color:#ffe9a8}
+.column-tags--index{justify-content:flex-start;margin:0}
+.column-filter-status{margin:14px 0 4px;padding:10px 14px;border:1px solid rgba(212,175,55,.65);border-radius:10px;background:rgba(23,16,46,.75);color:#fff3d6;line-height:1.8;text-align:left}
+.column-filter-status a{color:#ffe9a8;font-weight:700}
+/* 一覧カードのリードは3行で省略して見比べやすくする（全文は
+   記事ページのリードにそのままある）。 */
+.column-card-lead{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.column-related{margin:28px 0 6px;text-align:left}
+.column-related h2{font-size:calc(19px*var(--fs-scale));color:#ffe9a8;margin:0 0 10px}
+.column-related ul{list-style:none;margin:0;padding:0}
+.column-related li{border-top:1px solid rgba(212,175,55,.35)}
+.column-related li:last-child{border-bottom:1px solid rgba(212,175,55,.35)}
+.column-related a{display:block;min-height:44px;padding:11px 4px;color:#fff3d6;font-weight:700;line-height:1.7;text-decoration:underline;text-underline-offset:4px}
+.column-related-tags{display:block;padding:0 4px 10px;color:var(--muted);font-size:calc(12.5px*var(--fs-scale))}
 .column-hero{margin:22px 0 6px}
 .column-hero img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border:1px solid rgba(212,175,55,.65);border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.5)}
 .column-hero figcaption{margin-top:8px;text-align:center;color:var(--muted);font-size:calc(12.5px*var(--fs-scale));line-height:1.7}
@@ -2712,8 +2773,9 @@ html,body{overflow-x:clip}
 .column-example p:last-child{margin-bottom:0}
 .column-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:18px 0 6px;text-align:left}
 .column-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(13,10,26,.55);text-decoration:none}
-.column-card img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,.45)}
-.column-card-title{color:var(--paper);font-size:calc(18px*var(--fs-scale));font-weight:700;line-height:1.6}
+.column-card img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,.45);background:rgba(23,16,46,.85)}
+/* カード題名は見出し(h3)。ブラウザ既定の余白は消す。 */
+.column-card-title{margin:0;color:var(--paper);font-size:calc(18px*var(--fs-scale));font-weight:700;line-height:1.6}
 .column-card-subtitle{display:block;color:#ffe9a8;font-size:calc(14.5px*var(--fs-scale));line-height:1.7;margin-top:2px}
 .column-subtitle{margin:10px auto 0;max-width:34em;color:#ffe9a8;font-size:calc(18px*var(--fs-scale));font-weight:600;line-height:1.7;text-align:center}
 .column-card-lead{color:var(--muted);font-size:calc(14px*var(--fs-scale));line-height:1.8}
@@ -2766,3 +2828,65 @@ html,body{overflow-x:clip}
 .column-tweet-note{margin:0 auto 14px;max-width:560px;color:var(--muted);font-size:calc(14px*var(--fs-scale));line-height:1.9}
 .column-tweet .center{margin:0}
 .column-tweet-btn{min-height:48px}
+
+/* 相互リンク頁（links.html）: リンク先一覧・文面・バナー・コピペ */
+.link-partners{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}
+.link-partners li{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:16px 18px;background:rgba(13,10,26,.55)}
+.link-partner-name{margin:0 0 4px;font-weight:700;color:#ffe9a8;font-size:calc(18px*var(--fs-scale))}
+.link-partner-note{margin:0;line-height:1.85}
+.link-info{margin:0 0 18px;text-align:left;display:grid;gap:10px}
+.link-info div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px}
+.link-info dt{font-weight:700;color:var(--gold2)}
+.link-info dd{margin:0;overflow-wrap:anywhere}
+.link-rules{text-align:left;margin:0;padding-left:1.3em;line-height:1.95}
+.link-rules li{margin-bottom:8px}
+.link-copy-box,.link-banner-box{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:16px 18px;margin:0 0 18px;background:rgba(13,10,26,.55);text-align:left}
+.link-copy-box h3,.link-banner-box h3{margin:0 0 10px;color:#ffe9a8}
+.link-copy-text{margin:0;line-height:1.95;overflow-wrap:anywhere}
+.link-banner-view{margin:0 0 12px;text-align:center}
+.link-banner-view img{max-width:100%;height:auto;vertical-align:bottom}
+.link-code-label{display:block;font-size:calc(13px*var(--fs-scale));color:var(--gold2)}
+.link-code{display:block;width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0b21;color:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(12.5px*var(--fs-scale));line-height:1.6;box-sizing:border-box;resize:vertical;word-break:break-all}
+.link-copy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}
+.link-copy-actions .btn{min-height:44px}
+.link-copy-status{color:#ffe9a8;font-weight:700;min-height:1.5em}
+@media (max-width:560px){.link-info div{grid-template-columns:1fr;gap:2px}}
+
+/* 相互リンク先一覧のページ送り（1ページ30件まで、31件目から2ページ目） */
+.link-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0 6px}
+.link-pager a,.link-pager-current{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 14px;border:1px solid rgba(212,175,55,.65);border-radius:999px;color:#ffe9a8;font-weight:700;text-decoration:none}
+.link-pager-current{background:linear-gradient(135deg,rgba(192,39,71,.85),rgba(106,63,194,.85));color:#fff}
+.link-pager-note{color:var(--muted);font-size:calc(13.5px*var(--fs-scale))}
+
+/* ご購入者様からの声（有料鑑定のご案内）: 掲載同意のある感想を
+   鑑定の種類別に、初めはランダム5件・もっと見るで累積表示。
+   カードは感想フォームの掲載イメージと同じ中華風の金二重枠で、
+   円形写真（Xくらいの大きさ）の横にお名前と星の評価を並べる */
+.voices-note{text-align:center;color:var(--muted);line-height:1.9;margin:6px 0}
+.voices-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 12px}
+.voices-tab{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:calc(14px*var(--fs-scale));color:var(--gold2);background:rgba(13,10,26,.65);border:1px solid rgba(212,175,55,.65);border-radius:999px;padding:9px 16px;min-height:44px}
+.voices-tab.is-active{color:#fff;background:linear-gradient(135deg,rgba(192,39,71,.9),rgba(106,63,194,.9));border-color:#d4af37}
+.voices-tab-count{margin-left:6px;font-size:calc(12px*var(--fs-scale));opacity:.85}
+.voices-summary{text-align:center;color:#efe3c2;margin:0 0 14px;font-size:calc(14.5px*var(--fs-scale))}
+.voices-summary-stars{color:#ffd700}
+.voices-list{display:grid;gap:18px}
+.voices-card{position:relative;padding:20px 18px 16px;border:1.5px solid #d4af37;border-radius:14px;text-align:left;background:radial-gradient(rgba(212,175,55,.16) 1px,transparent 1.6px),radial-gradient(120% 140% at 0% 0%,rgba(212,175,55,.30),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(192,39,71,.38),transparent 55%),linear-gradient(140deg,#241040,#3d0f33 55%,#57122c);background-size:18px 18px,auto,auto,auto;box-shadow:inset 0 0 0 3px rgba(18,8,32,.85),inset 0 0 0 4.5px rgba(212,175,55,.55),0 10px 24px rgba(0,0,0,.35)}
+.voices-card::before,.voices-card::after{content:"";position:absolute;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#f6d97b,#b01e3c);border:1px solid #d4af37;box-shadow:0 0 0 2px rgba(18,8,32,.9)}
+.voices-card::before{top:-6px;left:-6px}
+.voices-card::after{bottom:-6px;right:-6px}
+.voices-card-head{display:flex;align-items:center;gap:12px}
+.voices-avatar{position:relative;flex:0 0 auto;width:48px;height:48px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#3d0f33,#57122c);border:2px solid #d4af37;box-shadow:0 0 0 2px #57122c,0 0 0 3.5px rgba(212,175,55,.8);display:grid;place-items:center}
+.voices-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.voices-avatar-silhouette{object-fit:cover;object-position:center}
+.voices-card-meta{display:grid;gap:2px;min-width:0}
+.voices-card-name{color:#fff3d6;font-weight:700;font-size:calc(16px*var(--fs-scale));line-height:1.4;overflow-wrap:anywhere}
+.voices-card-stars{color:#ffd700;font-size:calc(15px*var(--fs-scale));letter-spacing:3px;line-height:1.4;text-shadow:0 0 8px rgba(255,215,0,.4)}
+.voices-card-tag{margin-left:auto;flex:0 1 auto;text-align:right;color:#ffe9a8;font-size:calc(12.5px*var(--fs-scale));line-height:1.6;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:4px 12px;background:rgba(18,8,32,.55)}
+.voices-card-date{display:block;color:var(--muted);font-size:calc(11.5px*var(--fs-scale))}
+.voices-card-body{margin:12px 0 0;color:#f7ecd2;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.voices-card-body.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.voices-card-body.is-clamped.is-open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.voices-read-more{appearance:none;background:none;border:none;cursor:pointer;font:inherit;font-weight:700;color:#ffe9a8;text-decoration:underline;text-underline-offset:3px;padding:8px 0 0;min-height:44px}
+.voices-more{margin:20px 0 4px}
+.voices-more .btn{min-height:48px}
+@media (max-width:560px){.voices-card{padding:18px 14px 14px}.voices-card-tag{padding:3px 9px}}
