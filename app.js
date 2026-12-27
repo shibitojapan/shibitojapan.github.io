@@ -1,5 +1,5 @@
 "use strict";
-const SITE_URL="https://shibitojapan.github.io/";
+const SITE_URL="https://shibitojapan.com/";
 const STEMS=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
 const BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
 const PALACES=["命宮","兄弟宮","夫妻宮","子女宮","財帛宮","疾厄宮","遷移宮","交友宮","官禄宮","田宅宮","福徳宮","父母宮"];
@@ -283,8 +283,16 @@ function emptyPalacePhrase(chart,pal){
   const opp=oppositePalace(chart,pal);
   return `主星を持たない空宮であり、対宮（${opp?opp.name:"向かいの宮"}）の『${(opp?.main||[]).join("・")||"星々"}』の影響を受けてお読みいたします`;
 }
-const HOUR_UNKNOWN_NOTE="※出生時間未指定のため標準時刻（午の刻）を基準に算出しております";
+const HOUR_UNKNOWN_NOTE="※出生時間が不明な場合は標準時刻（午の刻）での算出となります。母子手帳などでお分かりになると、さらに精度が高まります。";
 function hourUnknownNote(ch){return ch.hourUnknown?`<p class="center muted">${HOUR_UNKNOWN_NOTE}</p>`:""}
+// 年間開運バイオリズム暦のメリットバッジ（共通部品）。
+// 無料鑑定結果の直下・有料案内・購入完了画面の相互案内で同じ
+// 3点（2名様分・13ヶ月分・専用URLでスマホ閲覧）を強調する。
+// 公開用 app.js と有料側 app.js の両方に同じ内容を置く。
+function rekiMeritBadgesHtml(){
+  return `<ul class="reki-merits" aria-label="年間開運バイオリズム暦の特長"><li><span class="reki-merit-icon" aria-hidden="true">👥</span><span><strong>2名様分</strong>まで作成可能</span></li><li><span class="reki-merit-icon" aria-hidden="true">🌙</span><span><strong>13ヶ月分</strong>（購入月＋12ヶ月）</span></li><li><span class="reki-merit-icon" aria-hidden="true">📱</span><span><strong>専用URL</strong>でいつでもスマホ閲覧</span></li></ul>`;
+}
+
 function starLabel(p){
 const list=p.stars.filter(st=>st.kind!=="adj");
 if(!list.length)return "—";
@@ -296,9 +304,33 @@ return esc(label);
 }).join("・");
 }
 
-// QRコード（https://shibitojapan.github.io/）のモジュール行列
+// QRコード（https://shibitojapan.com/）のモジュール行列
 const QR_MATRIX=[
-"11111110001000100111001111111","10000010100011000101101000001","10111010001100010001001011101","10111010010101001011001011101","10111010101001001001001011101","10000010010010111111001000001","11111110101010101010101111111","00000000011010010100100000000","10101010011000001101100010010","11011101111001011000011001001","10100010111110111010100000111","11001100011001101100100100010","10010110100110110101111001011","10011001010100110110101001001","11010010111011000000011111011","10010100000100010111010111010","10001011010110001100111001011","01000100101001011100111001101","10011111000000111110110010011","01001000001101101101001111010","10000110000000111110111110000","00000000100000110000100010111","11111110001001000101101011011","10000010011100001100100011001","10111010101000011100111110010","10111010001011000000000110100","10111010100000000010100111001","10000010011011001111111010010","11111110101100111101100011011"];
+"1111111011010010101111111",
+"1000001010111010101000001",
+"1011101001110100101011101",
+"1011101010100111001011101",
+"1011101000100011101011101",
+"1000001000110100101000001",
+"1111111010101010101111111",
+"0000000010110001000000000",
+"1011011100010011101001011",
+"1001100010100100100100010",
+"1010001110011100111100000",
+"1010100110001101000101100",
+"1001101000011100011110111",
+"0010010011011111111110001",
+"0100111011010010101010110",
+"1000010100110001111110001",
+"0010001000100100111111111",
+"0000000011000101100010101",
+"1111111011000100101010111",
+"1000001011101001100010000",
+"1011101000010010111111001",
+"1011101011011100011011111",
+"1011101011011100111010110",
+"1000001000001110000010100",
+"1111111011111110000111111"];
 function qrSvgDataUri(){
 const n=QR_MATRIX.length,cell=8,size=n*cell;
 let rects="";
@@ -314,7 +346,7 @@ try{const b=str.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIC
 }
 function resultUrl(data){
 const d=encodeData(data);
-return "https://shibitojapan.github.io/result-meiban.html"+(d?"?d="+d:"");
+return "https://shibitojapan.com/result-meiban.html"+(d?"?d="+d:"");
 }
 function drawQR(ctx,cx,cy,size,url){
 let matrix=null;
@@ -377,7 +409,7 @@ ctx.fillText("中 国 式 超 本 格 占 い",cx,TITLE_AREA/2-45);
 ctx.font="bold 78px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#ffffff";
 ctx.fillText("紫微斗JAPAN",cx,TITLE_AREA/2+27);
 ctx.font="30px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#f1d98a";
-ctx.fillText("shibitojapan.github.io",cx,(cy+OCT_HALF+H)/2);
+ctx.fillText("shibitojapan.com",cx,(cy+OCT_HALF+H)/2);
 ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 ctx.textBaseline="alphabetic";
 // 八角鏡フレーム（額縁）
@@ -710,7 +742,7 @@ function drawShareCard(card,bgImg){
   // QR（公開用の入口URLのみ。入力は符号化しない）
   drawQR(ctx,cx,1152,180,card.url||SITE_URL);
   ctx.fillStyle="#f1d98a";ctx.font="30px "+SERIF;
-  ctx.fillText("無料で占う ― shibitojapan.github.io",cx,1282);
+  ctx.fillText("無料で占う ― shibitojapan.com",cx,1282);
   return cv;
 }
 delegateOnce("save-share-card",document,"click",async e=>{
@@ -807,8 +839,72 @@ const box=document.createElement("div");
 box.className="column-tweet";
 box.innerHTML=`<p class="column-tweet-lead">このコラム、あなたの星にはどう響きましたか</p>
 <p class="column-tweet-note">感想や、ご自身の命盤で思い当たったことを、𝕏で呟いてみませんか。祭紅蝶も拝見いたします🦋</p>
-<p class="center"><a class="btn column-tweet-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}">感想をつぶやく</a></p>`;
+<p class="center"><a class="btn column-tweet-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}"><span class="column-tweet-x" aria-hidden="true">𝕏</span>感想をつぶやく</a></p>`;
 article.after(box);
+}
+// コラム一覧のタグ絞り込み。タグのリンク（column.html?tag=…）で
+// 開いたとき、そのタグの記事カードだけを表示する。タグ別ページは
+// 作らず、一覧ページの canonical は column.html のままにして、
+// 薄い重複ページを増やさない（タグ一覧の内部リンクで辿れる形）。
+// プレビューでは __SHIBITO_TAG__ でタグを受け取る。
+
+// コラム一覧「タグから探す」の開閉。最初は3段だけ見せ、
+// ボタンで全タグを開閉する。タグ絞り込みで開いたときは
+// 選択中のタグが見えるよう最初から開いておく。
+function mountColumnTagIndexToggle(){
+const nav=document.querySelector(".column-tag-index");
+const list=nav&&nav.querySelector(".column-tags--index");
+if(!nav||!list)return;
+const tags=list.querySelectorAll(".column-tag");
+if(tags.length<=12)return;
+const btn=document.createElement("button");
+btn.type="button";
+btn.className="column-tag-toggle";
+const setOpen=open=>{
+  list.classList.toggle("is-collapsed",!open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.textContent=open?"タグを閉じる":`タグをすべて見る（全${tags.length}件）`;
+};
+const tagParam=(typeof window.__SHIBITO_TAG__==="string"&&window.__SHIBITO_TAG__)
+  ||new URLSearchParams(location.search).get("tag")||"";
+setOpen(Boolean(tagParam));
+btn.addEventListener("click",()=>setOpen(list.classList.contains("is-collapsed")));
+nav.appendChild(btn);
+}
+function mountColumnTagFilter(){
+const cards=[...document.querySelectorAll(".column-card[data-tags]")];
+if(!cards.length)return;
+const tag=(typeof window.__SHIBITO_TAG__==="string"&&window.__SHIBITO_TAG__)
+  ||new URLSearchParams(location.search).get("tag")||"";
+if(!tag)return;
+const matched=cards.filter(c=>(c.dataset.tags||"").split(" ").includes(tag));
+const status=document.getElementById("column-filter-status");
+document.querySelectorAll(".column-tag-index .column-tag").forEach(a=>{
+  const on=a.getAttribute("aria-label")===`タグ「${tag}」の記事一覧を見る`;
+  a.classList.toggle("is-active",on);
+  if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+});
+if(!matched.length){
+  if(status){
+    status.hidden=false;
+    status.innerHTML=`タグ「${esc(tag)}」の記事はまだありません。すべてのコラムを表示しています。`;
+  }
+  return;
+}
+cards.forEach(c=>{c.hidden=!matched.includes(c);});
+// 表示できるカードが無いセクションは見出しごと隠す
+document.querySelectorAll(".column-list").forEach(list=>{
+  const any=[...list.querySelectorAll(".column-card")].some(c=>!c.hidden);
+  list.hidden=!any;
+  let el=list.previousElementSibling;
+  while(el&&el.tagName!=="H2"){if(el.classList.contains("lead"))el.hidden=!any;el=el.previousElementSibling;}
+  if(el)el.hidden=!any;
+});
+if(status){
+  status.hidden=false;
+  status.innerHTML=`タグ「${esc(tag)}」の記事 ${matched.length}本を表示しています。 <a href="column.html?tag=">すべてのコラムを見る</a>`;
+}
+document.title=`${tag}｜紫微斗数コラム｜紫微斗JAPAN`;
 }
 function shareButtons(text,card){
 const shareText=text+" "+SITE_URL;
@@ -1208,7 +1304,7 @@ const shareText=`${chart.borrowed?`私の命宮は空宮で、対宮の主星は
 root.innerHTML=`
 <section class="frame">
 <h2>八角鏡に映る、あなたの命盤</h2>
-<p class="center muted">${esc(chart.lunarDateText)}生まれ／四柱 ${esc(chart.chineseDate)}／${palaceLink("命宮")} ${STEMS[chart.ming.stem]}${BRANCHES[chart.ming.branch]}${chart.borrowed?"（空宮のため"+palaceLink("遷移宮")+"の主星を読みます）":""}${chart.hourUnknown?"／※出生時間未指定のため標準時刻（午の刻）を基準に算出しております":""}${chart.genderAssumed?"／大限の巡りは女性として計算":""}</p>
+<p class="center muted">${esc(chart.lunarDateText)}生まれ／四柱 ${esc(chart.chineseDate)}／${palaceLink("命宮")} ${STEMS[chart.ming.stem]}${BRANCHES[chart.ming.branch]}${chart.borrowed?"（空宮のため"+palaceLink("遷移宮")+"の主星を読みます）":""}${chart.hourUnknown?"／"+HOUR_UNKNOWN_NOTE:""}${chart.genderAssumed?"／大限の巡りは女性として計算":""}</p>
 <p class="center"><span class="chip">命主 ${esc(chart.soulStar)}</span> <span class="chip">身主 ${esc(chart.bodyStar)}</span> <span class="chip">${esc(chart.fiveElementsClass)} ／ 命宮：${BRANCHES[chart.ming.branch]} ／ 納音：${esc(nayinFormal(chart))}</span> <span class="chip">${ageLabel(data.date)}（満年齢）</span></p>
 <p class="center">これは、中国占星術の帝王・紫微斗数により、50万通り以上の組み合わせの中から導き出された、あなただけの命盤でございます。<br><a href="about.html">紫微斗数とは ›</a></p>
 <p>数ある占術の中から、帝王学・秘伝の占術として受け継がれてきた紫微斗数に辿り着かれたあなたは、星の理（ことわり）を読み解く高い知性と審美眼をお持ちの特別な方でございます。ここからは、あなたの命盤に刻まれた星々の巡りの核心を、お伝えいたします。</p><img class="mirror" src="${imgUrl}" alt="中国式超本格占い紫微斗JAPANの八角鏡の命盤画像。十二宮の主星と、トップページへアクセスできるQRコードを中央に配置">
@@ -1231,7 +1327,8 @@ headline:chart.borrowed?"命宮は空宮":"命宮主星「"+chart.mainStars.join
 sub:chart.borrowed?"対宮主星「"+chart.mainStars.join("・")+"」":infos.map(i=>i.key).join("・"),
 lines:["命主 "+chart.soulStar+" ／ 身主 "+chart.bodyStar,chart.fiveElementsClass+" ／ 納音 "+nayinFormal(chart)],
 lucky:themeColor,luckyLabel:"人生のテーマカラー",url:SITE_URL+"#meiban"})}
-<div class="hook"><p>十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書</p><p><strong>超詳細・個別運命鑑定書（紫微斗数全12宮＆10年転機リスト）</strong></p><p class="price">2,980円（売り切り）</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html#unmei">有料鑑定のご案内を見る</a></p></div>
+<div class="hook"><p>十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書</p><p><strong>超詳細・個別運命鑑定書（紫微斗数全12宮＆10年転機リスト）</strong></p><p class="price">3,580円（売り切り）</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html#unmei">有料鑑定のご案内を見る</a></p></div>
+<div class="hook hook--reki"><p>日々の運勢と最強開運日を、13ヶ月先まで見渡す暦</p><p><strong>年間開運バイオリズム暦</strong></p>${rekiMeritBadgesHtml()}<p class="price">2,580円（売り切り）</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html#reki">有料鑑定のご案内を見る</a></p></div>
 </section>`;
 }
 
@@ -1316,6 +1413,7 @@ const orbit=`<div class="aisho-hero" role="img" aria-label="${esc(aStar)}と${es
 root.innerHTML=`
 <section class="frame">
 <h2>二人の縁の読み解き</h2>
+${(data.aDate&&!data.aHour)||(data.bDate&&!data.bHour)?`<p class="center muted">${HOUR_UNKNOWN_NOTE}</p>`:""}
 ${orbit}
 ${scoreRing(score,"縁の深さ")}
 ${paragraphs(text)}
@@ -1330,7 +1428,7 @@ headline:aStar+" × "+bStar,sub:"二人の命宮主星",
 score:score,scoreLabel:"縁の深さ",lines:[],lucky:themeColor,luckyLabel:"二人のテーマカラー",url:SITE_URL+"#aisho"})}
 <h3>二人の命盤が重なる時</h3>
 <p>夫妻宮に宿る星、三方四正の巡り、大限と流年の交わり、そして化禄と化忌の重なり――二人の宿命が強く交わる時期は、すでに二つの命盤に刻まれております。その時期がいつ訪れ、どう動けば縁が実りへ変わるのか。ここから先は、相性完全版にて余すところなくお明かしいたします。</p>
-<div class="hook"><p>あの人との夜の相性、心の奥に秘めた好み、今後の進展までを読み解く</p><p><strong>あの人との相性完全版（全8項目・恋愛徹底解剖・2,480円）</strong>はこちら</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html">有料鑑定のご案内を見る</a></p></div>
+<div class="hook"><p>あの人との夜の相性、心の奥に秘めた好み、今後の進展までを読み解く</p><p><strong>あの人との相性完全版（全8項目・恋愛徹底解剖・2,980円）</strong>はこちら</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html">有料鑑定のご案内を見る</a></p></div>
 </section>`;
 }
 
@@ -1373,6 +1471,7 @@ root.innerHTML=`
 <section class="frame">
 <h2>本日の命盤運勢</h2>
 <p class="center muted">${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日／${ROKUYO[rokuyo]}</p>
+${chart?hourUnknownNote(chart):""}
 ${scoreRing(score,"本日の総合運")}
 ${hourLine}
 <h3>本日の総合運・勝負の刻・慎むべきこと</h3>
@@ -1387,7 +1486,7 @@ sub:(now.getMonth()+1)+"月"+now.getDate()+"日・"+ROKUYO[rokuyo]+" ／ 勝負�
 score:score,scoreLabel:"本日の総合運",
 lines:chart?[(chart.borrowed?"対宮主星「":"命宮主星「")+chart.mainStars.join("・")+"」"]:[],
 lucky:subColor,luckyLabel:"今日のサブカラー",url:SITE_URL+"#daily"})}
-<div class="hook"><p>明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦は</p><p><strong>年間開運バイオリズム暦（専用URL売り切り・月ごとの印刷対応・1,980円）</strong>にてお明かしいたします。</p><p><a class="btn" href="paid.html#reki">有料鑑定のご案内を見る</a></p></div>
+<div class="hook"><p>明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦は</p><p><strong>年間開運バイオリズム暦（専用URL売り切り・月ごとの印刷対応・2,580円）</strong>にてお明かしいたします。</p>${rekiMeritBadgesHtml()}<p><a class="btn" href="paid.html#reki">有料鑑定のご案内を見る</a></p></div>
 </section>`;
 }
 
@@ -1625,7 +1724,7 @@ function detectKakkyoku(ch){
   const checks=[
     ["紫府同宮",samePalace("紫微","天府"),"皇帝の星・紫微と、蔵の星・天府が同じ宮に宿る、紫微斗数でも屈指の吉格でございます。地位と財の両方に恵まれ、組織の長として大成する配置とされます。人生の岐路に立つたび、あなたは不思議と「選ばれる側」に回ります。組織が揺らぐ局面ほど周囲の視線が集まり、その一言が流れを決めるのでございます。皇帝と蔵守が同席するこの配置は、若さよりも年月を重ねるほど威光を増し、晩年にこそ真の王座が用意される星回りでございます。"],
     ["日月同宮",samePalace("太陽","太陰"),"太陽と太陰、陰陽の両星が同じ宮に宿る配置でございます。昼と夜の両方の力を持ち、公私ともに調和よく輝く命盤とされます。昼は人前で輝き、夜は静かに心を整えるのでございます。その両輪が噛み合うとき、あなたの人生は大きく動き出します。公の成功と私の安らぎ、どちらか一方では物足りないあなたへ、星は両方を手にする道を用意しました。転機は、表と裏の顔が一つに重なる瞬間に訪れます。"],
-    ["紫殺格",samePalace("紫微","七殺"),"皇帝の星・紫微と将軍の星・七殺が同宮する、非常に強い配置でございます。古来「武后格」とも呼ばれ、中国史上唯一の女帝・則天武后（武則天、624〜705年。唐の高宗の皇后を経て自ら皇帝に即位し、武周を建てた人物）の命盤に刻まれたと伝えられる配置でございます。権威と決断力を併せ持ち、組織を率いる力は格別です。その分、周囲との衝突は厳禁です。平穏な日々では、その力は眠ったままかもしれません。けれど危機や混乱の只中に放り込まれたとき、あなたは誰よりも速く決断し、誰よりも強く人を率います。則天武后がそうであったように、逆境こそが玉座への階段となる、劇的な運命の持ち主でございます。"],
+    ["紫殺格",samePalace("紫微","七殺"),"皇帝の星・紫微と将軍の星・七殺が同宮する、非常に強い配置でございます。古来「武后格」とも呼ばれ、中国史上唯一の女帝・則天武后（武則天、624〜705年。唐（618〜907年）の高宗の皇后を経て自ら皇帝に即位し、武周（690〜705年）を建てた人物）の命盤に刻まれたと伝えられる配置でございます。権威と決断力を併せ持ち、組織を率いる力は格別です。その分、周囲との衝突は厳禁です。平穏な日々では、その力は眠ったままかもしれません。けれど危機や混乱の只中に放り込まれたとき、あなたは誰よりも速く決断し、誰よりも強く人を率います。則天武后がそうであったように、逆境こそが玉座への階段となる、劇的な運命の持ち主でございます。"],
     ["武殺格",samePalace("武曲","七殺"),"財の星・武曲と将軍の星・七殺の組み合わせでございます。勝負強さと実行力で財を掴む配置ですが、勢い余っての衝突や浪費は厳禁です。勝負の場面で、あなたの目は鋭く光ります。周囲が躊躇する一瞬に踏み込む勇気が、財と地位を一気に引き寄せるのでございます。ただしその刃は、振り回せば自らをも傷つけます。力を蓄え、ここぞという一点に集中したとき、人生は音を立てて好転します。"],
     ["廉殺格",samePalace("廉貞","七殺"),"情熱の星・廉貞と将軍の星・七殺の組み合わせでございます。強い意志と行動力を持ちますが、感情の波が激しくなりやすい配置でございます。冷静さを保つことが開運の鍵です。あなたの人生は、情熱の炎とともに燃え上がります。恋にも仕事にも全力でぶつかるからこそ、周囲には真似できない高みへ届くのでございます。感情の波に飲まれそうな夜を越えた先に、あなただけの伝説が待っています。熱を制御できたとき、炎は光へと変わります。"],
     ["同陰格",samePalace("天同","太陰"),"福の星・天同と月の星・太陰が同宮する、穏やかで恵まれた配置でございます。人に愛され、家庭や日常の幸せに恵まれる命盤とされます。派手な成功譚とは無縁に見えて、あなたの人生には静かな幸福が満ちていきます。誰かの優しさに救われ、家庭や日常の温もりが運気を育てるのでございます。月明かりのように穏やかなその輝きは、年月とともに周囲の人々をも照らし、かけがえのない縁を結びます。"],
@@ -1797,6 +1896,7 @@ function conveniPrintHtml(orientation){
 }
 const INQUIRY_CATEGORIES=[
   {value:"media",label:"取材・掲載などのお問い合わせ"},
+  {value:"link",label:"相互リンクのご希望"},
   {group:"購入者様向け",items:[
     {value:"pdf",label:"PDF・jpgが開けず、各占いの鑑定書データが入手できない"},
     {value:"fix",label:"入力内容を間違えたので、記入しなおしたい"}
@@ -1823,6 +1923,11 @@ const INQUIRY_GUIDES={
     purchaseLabel:"購入番号もしくは専用URL（必須）",
     purchasePlaceholder:"例：購入番号／専用URL"
   },
+  link:{
+    note:"相互リンクのご希望ありがとうございます。サイト名・サイトURL・紹介文・当サイトへのリンク設置頁URLをご記入ください。内容を確認のうえ、順にご返信いたします。掲載は相互リンク頁の「相互リンク先一覧」に行います。",
+    placeholder:"貴サイトの内容や、相互リンクについてのご希望をご記入ください。",
+    purchase:false,product:false,link:true
+  },
   other:{
     note:"内容を確認のうえ、順にご返信いたします。購入者様は、対象の鑑定もお選びください。",
     placeholder:"お問い合わせの内容をご記入ください。",
@@ -1842,8 +1947,14 @@ function inquiryFormHtml(context,defaultCategory){
     :option(c)).join("");
   return `<form class="inquiry-form" data-inquiry-form data-context="${esc(context||"")}" novalidate>
 <label>お問い合わせの種類（選択してください）<select name="category" required aria-label="お問い合わせの種類">${options}</select></label>
-<label data-inquiry-product${guide.product?"":" hidden"}>対象の鑑定<select name="product" aria-label="対象の鑑定"><option value="">選択してください（任意）</option><option value="unmei">超詳細・個別運命鑑定書（2,980円）</option><option value="reki">年間開運バイオリズム暦（1,980円）</option><option value="sample">見本について</option><option value="none">まだ購入していない</option></select></label>
+<label data-inquiry-product${guide.product?"":" hidden"}>対象の鑑定<select name="product" aria-label="対象の鑑定"><option value="">選択してください（任意）</option><option value="unmei">超詳細・個別運命鑑定書（3,580円）</option><option value="reki">年間開運バイオリズム暦（2,580円）</option><option value="sample">見本について</option><option value="none">まだ購入していない</option></select></label>
 <div data-inquiry-purchase${guide.purchase?"":" hidden"}><label><span data-inquiry-purchase-label>${guide.purchaseLabel||"購入者番号もしくはURL"}</span><input type="text" name="purchaseInfo" maxlength="300" placeholder="${guide.purchasePlaceholder||""}" aria-label="購入者番号もしくはURL"><span class="field-note">購入者様の確認に使います。カード番号は入力しないでください。</span></label></div>
+<div data-inquiry-link${guide.link?"":" hidden"}>
+<label>サイト名（必須）<input type="text" name="siteName" maxlength="80" placeholder="例：開運！風水生活.life" aria-label="サイト名"></label>
+<label>サイトURL（必須）<input type="url" name="siteUrl" maxlength="300" placeholder="例：https://example.com/" aria-label="サイトURL"></label>
+<label>紹介文（掲載を希望する紹介文・任意）<textarea name="siteIntro" rows="2" maxlength="500" placeholder="相互リンク先一覧に載せる紹介文のご希望があればご記入ください（100文字程度まで）" aria-label="紹介文"></textarea></label>
+<label>当サイトへのリンク設置頁URL（必須）<input type="url" name="linkPageUrl" maxlength="300" placeholder="例：https://example.com/links.html" aria-label="当サイトへのリンク設置頁URL"><span class="field-note">当サイトへのリンクを設置してくださった頁のURLをご記入ください。設置がこれからの場合は、設置予定の頁URLで構いません。</span></label>
+</div>
 <label>お名前（任意）<input type="text" name="name" maxlength="80" autocomplete="name" aria-label="お名前"></label>
 <label>返信先メールアドレス（必須）<input type="email" name="email" maxlength="200" autocomplete="email" required aria-label="返信先メールアドレス"></label>
 <label>お問い合わせ本文（必須）<textarea name="body" rows="6" maxlength="4000" required aria-label="お問い合わせ本文" placeholder="${guide.placeholder}"></textarea></label>
@@ -1862,11 +1973,169 @@ function applyInquiryGuide(form,cat){
   if(purchaseInput&&guide.purchasePlaceholder)purchaseInput.placeholder=guide.purchasePlaceholder;
   const productBox=form.querySelector("[data-inquiry-product]");
   if(productBox)productBox.hidden=!guide.product;
+  const linkBox=form.querySelector("[data-inquiry-link]");
+  if(linkBox)linkBox.hidden=!guide.link;
   const note=form.querySelector("[data-inquiry-note]");
   if(note)note.textContent=guide.note;
   const body=form.elements.body;
   if(body)body.placeholder=guide.placeholder;
 }
+// ===== ご購入者様からの声（有料鑑定のご案内ページ・共通部品） =====
+// 掲載同意のあるご感想だけを、鑑定の種類別に分けて見せる。
+// 初めはランダムに5件、「もっと見る」で今までの累積（新しい順）
+// をすべて開く。星の高いものだけを選ばず、件数と平均評価も
+// 添える（都合のよい声だけを並べないため）。
+// 取得先: プレビューでは window.__SHIBITO_VOICES__（Spaceの
+// サーバーアクション。同意ありだけを返す）、販売開始後は購入者用
+// サーバーの公開取得先（差し込み口の data-endpoint、GETで
+// {reviews:[...]} を返す）へつなぐ。どちらも無い・まだ無い環境
+// では、声があるふりをせず、その旨を表示する。
+const VOICES_TABS=[
+  {key:"all",label:"すべて"},
+  {key:"unmei",label:"運命鑑定書"},
+  {key:"reki",label:"年間開運バイオリズム暦"},
+];
+const VOICES_PRODUCT_LABELS={
+  unmei:"運命鑑定書",
+  reki:"年間開運暦",
+};
+const voicesStore=(typeof window!=="undefined")?(window.__SHIBITO_VOICES_STORE__=window.__SHIBITO_VOICES_STORE__||{state:null}):{state:null};
+function voicesShuffle(list){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+function voicesCardHtml(rev){
+  const rating=Math.max(1,Math.min(5,Math.round(Number(rev.rating)||5)));
+  const stars="★".repeat(rating)+"☆".repeat(5-rating);
+  const product=VOICES_PRODUCT_LABELS[rev.product]||"有料鑑定";
+  const when=new Date(rev.createdAt);
+  const dateLabel=isNaN(when.getTime())?"":`${when.getFullYear()}年${when.getMonth()+1}月`;
+  // 写真がない・選ばなかった感想は、サイトの意匠のシルエット画像で出す（掲載同意なしはそもそも出さない）。
+  const img=typeof rev.imageUrl==="string"&&/^(https?:|blob:|data:image\/|\/|\.\/)/.test(rev.imageUrl)
+    ?`<img src="${esc(rev.imageUrl)}" alt="${esc(rev.name)}様の写真" loading="lazy" decoding="async">`
+    :`<img class="voices-avatar-silhouette" src="review-silhouette.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
+  const long=String(rev.body||"").length>220;
+  return `<article class="voices-card">
+    <div class="voices-card-head">
+      <span class="voices-avatar">${img}</span>
+      <span class="voices-card-meta">
+        <span class="voices-card-name">${esc(rev.name)} 様</span>
+        <span class="voices-card-stars" role="img" aria-label="星${rating}つ">${stars}</span>
+      </span>
+      <span class="voices-card-tag">${esc(product)}${dateLabel?`<span class="voices-card-date">${dateLabel}</span>`:""}</span>
+    </div>
+    <p class="voices-card-body${long?" is-clamped":""}">${esc(rev.body)}</p>
+    ${long?`<button type="button" class="voices-read-more" data-voices-read-more aria-expanded="false">続きを読む</button>`:""}
+  </article>`;
+}
+function renderVoices(slot){
+  const st=voicesStore.state;
+  if(!st)return;
+  if(st.status==="loading"){
+    slot.innerHTML=`<p class="voices-note" role="status">ご購入者様からの声を読み込んでおります…</p>`;
+    return;
+  }
+  if(st.status!=="ready"||st.reviews.length===0){
+    slot.innerHTML=`<p class="voices-note">掲載にご同意いただいたご感想は、販売開始後にこちらでご紹介いたします。今しばらくお待ちくださいませ。</p>`;
+    return;
+  }
+  const filtered=st.tab==="all"
+    ?st.reviews
+    :st.reviews.filter(r=>r.product===st.tab);
+  const tabs=VOICES_TABS.map(t=>{
+    const n=t.key==="all"?st.reviews.length:st.reviews.filter(r=>r.product===t.key).length;
+    const active=st.tab===t.key;
+    return `<button type="button" class="voices-tab${active?" is-active":""}" data-voices-tab="${t.key}" aria-pressed="${active}">${t.label}<span class="voices-tab-count">${n}件</span></button>`;
+  }).join("");
+  let summary="";
+  if(filtered.length>0){
+    const avg=filtered.reduce((s,r)=>s+(Number(r.rating)||0),0)/filtered.length;
+    summary=`<p class="voices-summary">掲載同意をいただいたご感想 全${filtered.length}件・平均 <span class="voices-summary-stars" aria-hidden="true">★</span>${avg.toFixed(1)}</p>`;
+  }
+  let listHtml="";
+  if(filtered.length===0){
+    listHtml=`<p class="voices-note">こちらの鑑定のお声は、まだ届いておりません。</p>`;
+  }else if(st.expanded){
+    // 累積は新しい順（取得時の並び）で全件開く。
+    listHtml=filtered.map(voicesCardHtml).join("");
+  }else{
+    // 初めはランダム5件（開くたびに顔ぶれが変わる）。
+    const picked=st.shuffled.filter(r=>st.tab==="all"||r.product===st.tab).slice(0,5);
+    listHtml=picked.map(voicesCardHtml).join("");
+  }
+  const more=filtered.length>5
+    ?`<p class="center voices-more"><button type="button" class="btn sub" data-voices-more aria-expanded="${st.expanded}">${st.expanded?"閉じる":`もっと見る（全${filtered.length}件）`}</button></p>`
+    :"";
+  slot.innerHTML=`<div class="voices-tabs" role="group" aria-label="鑑定の種類で分ける">${tabs}</div>${summary}<div class="voices-list">${listHtml}</div>${more}`;
+}
+async function mountVoicesSlots(){
+  const slots=document.querySelectorAll("[data-voices-slot]");
+  if(slots.length===0)return;
+  voicesStore.state={status:"loading",reviews:[],shuffled:[],tab:"all",expanded:false};
+  slots.forEach(slot=>renderVoices(slot));
+  let reviews=[];
+  try{
+    if(typeof window.__SHIBITO_VOICES__==="function"){
+      const res=await window.__SHIBITO_VOICES__();
+      reviews=res&&Array.isArray(res.reviews)?res.reviews:[];
+    }else{
+      const endpoint=slots[0].dataset.endpoint;
+      if(endpoint){
+        const res=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+        if(!res.ok)throw new Error("voices endpoint "+res.status);
+        const data=await res.json();
+        reviews=Array.isArray(data)?data:(data&&Array.isArray(data.reviews)?data.reviews:[]);
+      }
+    }
+  }catch(err){
+    console.error("ご購入者様からの声の取得に失敗しました",err);
+    reviews=[];
+  }
+  // 名前と本文のあるものだけを掲載する（欠けたデータは出さない）。
+  reviews=reviews.filter(r=>r&&String(r.name||"").trim()&&String(r.body||"").trim());
+  voicesStore.state={
+    status:"ready",
+    reviews,
+    shuffled:voicesShuffle(reviews),
+    tab:"all",
+    expanded:false,
+  };
+  document.querySelectorAll("[data-voices-slot]").forEach(slot=>renderVoices(slot));
+}
+delegateOnce("voices-click",document,"click",e=>{
+  const tabBtn=e.target.closest&&e.target.closest("[data-voices-tab]");
+  const moreBtn=e.target.closest&&e.target.closest("[data-voices-more]");
+  const readBtn=e.target.closest&&e.target.closest("[data-voices-read-more]");
+  if(readBtn){
+    const card=readBtn.closest(".voices-card");
+    const body=card?card.querySelector(".voices-card-body"):null;
+    if(body){
+      const open=body.classList.toggle("is-open");
+      readBtn.textContent=open?"閉じる":"続きを読む";
+      readBtn.setAttribute("aria-expanded",String(open));
+    }
+    return;
+  }
+  if(!voicesStore.state)return;
+  const slot=document.querySelector("[data-voices-slot]");
+  if(!slot)return;
+  if(tabBtn){
+    voicesStore.state.tab=tabBtn.dataset.voicesTab||"all";
+    voicesStore.state.expanded=false;
+    renderVoices(slot);
+  }else if(moreBtn){
+    voicesStore.state.expanded=!voicesStore.state.expanded;
+    renderVoices(slot);
+    if(!voicesStore.state.expanded){
+      const section=document.getElementById("voices");
+      if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+});
 function mountHelpSlots(){
   document.querySelectorAll("[data-print-help-slot]").forEach(el=>{
     if(el.dataset.mounted)return;el.dataset.mounted="1";
@@ -1876,6 +2145,7 @@ function mountHelpSlots(){
     if(el.dataset.mounted)return;el.dataset.mounted="1";
     el.innerHTML=inquiryFormHtml(el.dataset.context||"",el.dataset.defaultCategory||"other");
   });
+  mountVoicesSlots();
 }
 delegateOnce("inquiry-change",document,"change",e=>{
   const sel=e.target.closest&&e.target.closest("[data-inquiry-form] select[name=category]");
@@ -1889,9 +2159,14 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
   const status=form.querySelector(".inquiry-status");
   const btn=form.querySelector("button[type=submit]");
   const value=n=>{const el=form.elements[n];return el?String(el.value||"").trim():"";};
-  const payload={category:value("category"),product:value("product"),purchaseInfo:value("purchaseInfo"),name:value("name"),email:value("email"),body:value("body"),context:form.dataset.context||"",page:gaFromPage()};
+  const payload={category:value("category"),product:value("product"),purchaseInfo:value("purchaseInfo"),siteName:value("siteName"),siteUrl:value("siteUrl"),siteIntro:value("siteIntro"),linkPageUrl:value("linkPageUrl"),name:value("name"),email:value("email"),body:value("body"),context:form.dataset.context||"",page:gaFromPage()};
   const fail=msg=>{if(status)status.textContent=msg;};
   if(!payload.category){fail("お問い合わせの種類をお選びください。");return;}
+  if(payload.category==="link"){
+    if(!payload.siteName){fail("サイト名をご記入ください。");return;}
+    if(!/^https?:\/\/[^\s]+$/.test(payload.siteUrl)){fail("サイトURLをご確認ください（https:// から始まるURL）。");return;}
+    if(!/^https?:\/\/[^\s]+$/.test(payload.linkPageUrl)){fail("当サイトへのリンク設置頁URLをご確認ください（https:// から始まるURL）。");return;}
+  }
   if((payload.category==="pdf"||payload.category==="fix")&&!payload.purchaseInfo){
     fail(payload.category==="pdf"
       ?"メールに記載された購入者番号もしくはURLをご記入ください。"
@@ -1919,6 +2194,8 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
       ?"お問い合わせを受け付けました。ご入力のメールアドレス宛に、鑑定書データをメールにてお送りいたします。サーバー全体が落ちている場合は、復旧次第お送りいたします。"
       :payload.category==="fix"
       ?"お問い合わせを受け付けました。記入を修正した後のページURLを、ご入力のメールアドレス宛にメールにて送信いたします。"
+      :payload.category==="link"
+      ?"相互リンクのお申し込みを受け付けました。内容を確認のうえ、ご入力のメールアドレスへ順にご返信いたします。"
       :"お問い合わせを受け付けました。ご入力のメールアドレスへ、順にご返信いたします。";
     gaEvent("inquiry_submit",{from_page:payload.page,category:payload.category});
   }catch(err){
@@ -1928,9 +2205,53 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
     if(btn)btn.disabled=false;
   }
 });
+// 相互リンク頁のコピペボタン。対象要素の文面（textareaは値、それ以外は
+// テキスト）をコピーし、ボタンの隣に結果を表示する。クリップボードが
+// 使えない環境では選択状態にして、手動コピーを案内する。
+delegateOnce("copy-text",document,"click",async e=>{
+  const btn=e.target.closest&&e.target.closest("[data-copy-target]");
+  if(!btn)return;
+  const target=document.getElementById(btn.dataset.copyTarget||"");
+  if(!target)return;
+  const wrap=btn.closest(".link-copy-actions");
+  const status=wrap?wrap.querySelector(".link-copy-status"):null;
+  const text=("value" in target?target.value:target.textContent||"").trim();
+  let ok=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      ok=true;
+    }
+  }catch(_){ok=false;}
+  if(!ok){
+    try{
+      const ta=document.createElement("textarea");
+      ta.value=text;
+      ta.style.position="fixed";
+      ta.style.opacity="0";
+      document.body.appendChild(ta);
+      ta.select();
+      ok=document.execCommand("copy");
+      ta.remove();
+    }catch(_){ok=false;}
+  }
+  if(status)status.textContent=ok?"コピーしました":"コピーできませんでした。文面を長押しで選択してコピーしてください";
+  if(!ok&&"select" in target)target.select();
+  gaEvent("copy_text",{target:btn.dataset.copyTarget||"",ok:ok?1:0});
+});
+// 相互リンク先へのクリック計測（GA4）。週1回のアクセス解析で
+// 掲載順を決める材料にする。相手サイト名の識別子だけを送る。
+delegateOnce("outbound-link",document,"click",e=>{
+  const a=e.target.closest&&e.target.closest(".link-partners a[href]");
+  if(!a)return;
+  const li=a.closest("[data-partner]");
+  gaEvent("outbound_link",{partner:li?li.dataset.partner:"",from_page:gaFromPage()});
+});
 mountHelpSlots();
 mountOtherFortunes();
 mountColumnTweet();
+mountColumnTagIndexToggle();
+mountColumnTagFilter();
 
 // 結果ページの描画開始はファイル末尾で行う（無料鑑定・相性鑑定が
 // STAR_PALACE / BLOOD_TEXT / detectKakkyoku など後方の定義を使うため。

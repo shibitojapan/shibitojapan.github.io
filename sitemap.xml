@@ -1,172 +1,253 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://shibitojapan.github.io/</loc>
+    <loc>https://shibitojapan.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column.html</loc>
+    <loc>https://shibitojapan.com/column.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-same-birthday.html</loc>
+    <loc>https://shibitojapan.com/column-same-birthday.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-ataru-hito.html</loc>
+    <loc>https://shibitojapan.com/column-ataru-hito.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-renai-timing.html</loc>
+    <loc>https://shibitojapan.com/column-renai-timing.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-kinun-meiban.html</loc>
+    <loc>https://shibitojapan.com/column-kinun-meiban.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-shigoto-tenshoku.html</loc>
+    <loc>https://shibitojapan.com/column-shigoto-tenshoku.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-seikaku-shindan.html</loc>
+    <loc>https://shibitojapan.com/column-seikaku-shindan.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-kukyu.html</loc>
+    <loc>https://shibitojapan.com/column-kukyu.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-unki-warui.html</loc>
+    <loc>https://shibitojapan.com/column-unki-warui.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-aisho-genkai.html</loc>
+    <loc>https://shibitojapan.com/column-aisho-genkai.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/column-kaiun-goods.html</loc>
+    <loc>https://shibitojapan.com/column-kaiun-goods.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/stars.html</loc>
+    <loc>https://shibitojapan.com/column-2027-unsei.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-kaiunbi.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-shichu-hikaku.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-shussei-jikan.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-kowai.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-fusai-kukyu.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-kanroku-tekishoku.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-fukutoku-kokoro.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-tonrou-miryoku.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/column-taiki-bansei.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/stars.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/paid.html</loc>
+    <loc>https://shibitojapan.com/paid.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/sample.html</loc>
+    <loc>https://shibitojapan.com/sample.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/profile.html</loc>
+    <loc>https://shibitojapan.com/profile.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/glossary.html</loc>
+    <loc>https://shibitojapan.com/glossary.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/palaces.html</loc>
+    <loc>https://shibitojapan.com/palaces.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-shibi.html</loc>
+    <loc>https://shibitojapan.com/star-shibi.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-tenki.html</loc>
+    <loc>https://shibitojapan.com/star-tenki.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-taiyou.html</loc>
+    <loc>https://shibitojapan.com/star-taiyou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-bukyoku.html</loc>
+    <loc>https://shibitojapan.com/star-bukyoku.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-tendou.html</loc>
+    <loc>https://shibitojapan.com/star-tendou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-renjou.html</loc>
+    <loc>https://shibitojapan.com/star-renjou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-tenpu.html</loc>
+    <loc>https://shibitojapan.com/star-tenpu.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-taiin.html</loc>
+    <loc>https://shibitojapan.com/star-taiin.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-donrou.html</loc>
+    <loc>https://shibitojapan.com/star-donrou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-komon.html</loc>
+    <loc>https://shibitojapan.com/star-komon.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-tenshou.html</loc>
+    <loc>https://shibitojapan.com/star-tenshou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-tenryou.html</loc>
+    <loc>https://shibitojapan.com/star-tenryou.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-shichisatsu.html</loc>
+    <loc>https://shibitojapan.com/star-shichisatsu.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://shibitojapan.github.io/star-hagun.html</loc>
+    <loc>https://shibitojapan.com/star-hagun.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://shibitojapan.github.io/kakukyoku.html</loc></url>
-<url><loc>https://shibitojapan.github.io/about.html</loc></url>
-<url><loc>https://shibitojapan.github.io/blood-type.html</loc></url>
-<url><loc>https://shibitojapan.github.io/en-to-un.html</loc></url>
+<url><loc>https://shibitojapan.com/kakukyoku.html</loc></url>
+<url><loc>https://shibitojapan.com/about.html</loc></url>
+<url><loc>https://shibitojapan.com/blood-type.html</loc></url>
+<url><loc>https://shibitojapan.com/en-to-un.html</loc></url>
   <url>
-    <loc>https://shibitojapan.github.io/faq.html</loc>
+    <loc>https://shibitojapan.com/faq.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/links.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shibitojapan.com/link-guide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
