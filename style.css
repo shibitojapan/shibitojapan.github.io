@@ -1031,7 +1031,7 @@ mask-composite:intersect}
 .a4-page .point-item strong{color:#4a2a7a!important}
 /* 5枚目：グラフ縮小・表圧縮・大限2カラム */
 .a4-p5 canvas{width:70%!important;margin:0 auto}
-.a4-p5 .graph-legend{margin:0 0 .6cqw;font-size:1.8cqw}
+.a4-p5 .graph-legend{margin:0 0 .6cqw;font-size:calc(2.3cqw*max(var(--a4-scale,1),.82));font-weight:900}
 .a4-p5 .table-wrap{margin:1.2cqw 0;overflow:visible}
 .a4-page .decade-table{font-size:1.62cqw}
 .a4-page .decade-table th,.a4-page .decade-table td{padding:.55cqw .8cqw}
@@ -1232,6 +1232,9 @@ mask-composite:intersect}
    キャッチはタイトル系として文字サイズ設定では変えない
    （固定19px・2026-12-29）。改行位置はHTML側で決める。 */
 .man-catch{font-family:serif;font-size:19px;font-weight:900;color:#ffe9a8;text-align:center;line-height:1.7;margin:.2em 0 .7em;text-shadow:0 0 14px rgba(212,175,55,.45)}
+/* 鑑定書・年間暦のキャッチ2文は右揃え。文字サイズ設定が最大（特大）でも
+   ズレないよう、倍率変数を掛けず固定19pxのままにする（2026-12-29）。 */
+.man-catch--right{font-size:19px;text-align:right;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .toc-details{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:12px 16px;margin:14px 0;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(192,39,71,.06))}
 .toc-details summary{cursor:pointer;font-family:serif;font-weight:900;color:#ffe9a8;font-size:1.02em;line-height:1.7;list-style:none}
 .toc-details summary::-webkit-details-marker{display:none}
@@ -1748,7 +1751,7 @@ mask-composite:intersect}
 .a4-page .money-score{min-height:calc(7.4cqw*var(--a4-scale,1));padding:calc(1.7cqw*var(--a4-scale,1)) calc(2.4cqw*var(--a4-scale,1));font-size:calc(2.3cqw*var(--a4-scale,1));margin:0 0 calc(1.5cqw*var(--a4-scale,1))}
 .a4-page .money-score span{font-size:calc(5.4cqw*var(--a4-scale,1))}
 .a4-page .money-score.bg-total{padding:calc(1.9cqw*var(--a4-scale,1)) calc(2.4cqw*var(--a4-scale,1))}
-.a4-page .money-score.bg-total>span:not(.score-note){font-size:calc(5.2cqw*var(--a4-scale,1))}
+.a4-page .money-score.bg-total>span:not(.score-note){font-size:calc(5.2cqw*max(var(--a4-scale,1),.82))}
 .a4-page .score-row{gap:calc(1.6cqw*var(--a4-scale,1));margin:calc(1.4cqw*var(--a4-scale,1)) 0}
 .a4-page .score-box{padding:calc(1.3cqw*var(--a4-scale,1)) .4cqw}
 .a4-page .score-box span{font-size:calc(1.7cqw*var(--a4-scale,1))}
@@ -3078,3 +3081,97 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .card--paid-unmei .paid-unmei-visual{margin:14px -22px 10px}
 .paid-product .paid-unmei-visual{margin:14px -24px 10px}
 @media(max-width:620px){.paid-product .paid-unmei-visual{margin-left:-16px;margin-right:-16px}}
+
+/* 有料案内・見本頁：各項目の見本導線（WEB版・PDF版を全部載せる・2026-12-29）。
+   ボタンは横幅100%で縦並び、目次の各項目からは見本の該当箇所へ飛ぶ。
+   見本の載せ方はリンク中心：画像は入口の見た目として置き、タップすると
+   WEB版サンプルページそのものが開く（.sample-entry＋右上のタップ案内）。
+   WEB／PDFのリンクは画像のすぐ下に置く。撮影画像だけを並べる形にしない。
+   公開用・有料側 style.css 両方に同じ内容。 */
+.sample-links{display:grid;gap:10px;margin:16px 0 8px}
+.sample-links .btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none}
+.sample-entry{display:block;position:relative;text-decoration:none}
+.sample-entry:focus-visible{outline:3px solid #ffd700;outline-offset:2px}
+.sample-entry-tap{position:absolute;top:10px;right:10px;z-index:2;padding:6px 12px;border:1px solid rgba(212,175,55,.85);border-radius:999px;background:rgba(18,13,36,.88);color:#ffe9a8;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap}
+.paid-funnel-sample-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}
+.paid-funnel-sample-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid rgba(212,175,55,.7);border-radius:999px;background:rgba(18,13,36,.45);color:#ffe9a8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.toc-list .sample-jump{display:inline-flex;align-items:center;min-height:44px;padding:2px 4px;color:#ffe9a8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sample-pdf-status{min-height:1.6em;color:#ffe9a8;line-height:1.8}
+
+/* 見本透かし・見本頁タイトル・不可視ウォーターマーク（2026-12-29）
+   見本透かしは「紫微斗JAPAN／見本サンプル」の2行だけにする。
+   WEB鑑定書見本では7%まで薄くなってほぼ見えなかったため、
+   カレンダー見本（20%）より少し濃い24%に揃える。PDF見本も
+   同じ24%（GS24）。本文が読めなくなる濃さにはしない。 */
+.a4-page .sample-mark,.sample-cal .sample-cal-mark,.pdf-overlay .daily-cal-print .sample-cal-mark{color:rgba(176,30,60,.24);text-align:center;line-height:1.32;letter-spacing:.14em;white-space:nowrap;border:none;background:none;padding:0;pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.a4-page .sample-mark{font-size:8.6cqw}
+.sample-cal .sample-cal-mark,.pdf-overlay .daily-cal-print .sample-cal-mark{font-size:7.4cqw}
+.sample-mark-brand{display:block;font-size:.5em;letter-spacing:.2em}
+.sample-mark-main{display:block}
+/* 見本頁のタイトル：文字サイズ設定（大・特大）の倍率を掛けず、
+   画面幅に対する固定比率で1行に収める。拡大設定で折り返し位置や
+   幅の見え方が崩れないようにする（キャッチ固定19pxと同じ考え方）。 */
+h1.sample-title{font-size:clamp(22px,7.6vw,44px);letter-spacing:.02em;line-height:1.35;white-space:nowrap;text-wrap:nowrap;max-width:100%;margin-inline:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 本物の有料鑑定・暦の不可視ウォーターマーク：鑑定証番号入りの
+   繰り返し模様は目に見えない濃さ（1.2%）まで落とし、拡大・
+   コントラスト強調でだけ読み取れる形にする。あわせて透明文字
+   （.invisible-watermark）を置き、コピー・PDF文字抽出でも
+   番号を辿れるようにする。見た目には一切出ない。 */
+.watermark{opacity:.012}
+@media print{.watermark{opacity:.015}}
+.invisible-watermark{position:absolute;left:0;top:0;font-size:1px;line-height:1;color:transparent;pointer-events:none;user-select:none}
+
+/* 見本導線の整理（2026-12-29j）：ラベルは「WEB見本を見る」「PDF見本を見る」に統一し、
+   PDFリンクの頭には必ずPDF書類マーク（.pdf-icon）を付ける。見本のご案内タグは
+   鑑定書表紙の資格証風背景（cover-bg.webp）を使い回す。公開用・有料側共通。 */
+.sample-links--cert{gap:12px}
+.sample-links--cert .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:16px 20px;box-sizing:border-box;border:1.5px solid #b8860b;border-radius:12px;background:linear-gradient(rgba(253,246,224,.52),rgba(253,246,224,.74)),url("cover-bg.webp") center 38%/cover;color:#2a1a52;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(16.5px*var(--fs-scale));font-weight:900;letter-spacing:.03em;line-height:1.55;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px rgba(255,251,238,.55),inset 0 0 0 4.5px rgba(184,134,11,.55),0 4px 14px rgba(0,0,0,.35)}
+.sample-links--cert .btn:hover,.sample-links--cert .btn:focus-visible{color:#2a1a52;filter:brightness(1.04)}
+.sample-links--cert .pdf-icon{flex:none;font-size:10px;padding:2px 5px;margin-right:8px;vertical-align:0}
+/* 見本頁の節見出し：文字サイズ設定の倍率を掛けず画面幅基準にし、切れ・はみ出しを防ぐ */
+h2.sample-h2{font-size:clamp(20px,5.6vw,30px);line-height:1.5;letter-spacing:.02em;text-wrap:balance;overflow-wrap:anywhere}
+h2.sample-h2 .sample-h2-sub{display:block;margin-top:4px;font-size:.76em;color:#ffe9a8;letter-spacing:.04em}
+h2.sample-h2 .pdf-icon{font-size:11px;padding:2px 6px;margin-right:8px;vertical-align:4px}
+/* 月見出し：数字の桁数を固定幅にし、「月」と「祭紅蝶の開運Calendar」の開始位置を
+   1桁月でも2桁月でも揃える。Calendar側は画面幅で上限を付け、折り返さない。 */
+.month-title{display:flex;justify-content:center;align-items:baseline;white-space:nowrap}
+.month-num{display:inline-block;min-width:1.08em;text-align:right}
+.month-unit{flex:none}
+.month-calname-inline{flex:none;white-space:nowrap}
+@media (max-width:560px){
+.month-calname-inline{font-size:min(calc(18px*var(--fs-head)),4.7vw)}
+}
+/* WEB日別カレンダーの開閉ボタン（見本頁） */
+button.month-card-btn{background:none;border:0;font:inherit;cursor:pointer}
+button.topday-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ============================================================
+   2026-12-29k 見本導線の是正・月タグ・戻るボタン統一
+   ・鑑定書WEB見本はWEB鑑定ページ形式の見本頁（sample-unmei-web.html）
+   ・日別タグは2段とも上段にまとめ、文章を挟まない
+   ・その月の一番良い日（月別TOP3の1位／年間TOP3の各日）は
+     カレンダーの金色の日付に合わせて金色にする
+   ・月タグ（四角いタグ）から各月へ飛び、各月の終わりの
+     右端の小さい「▲月の項目に戻る」で月タグへ戻る
+   ・戻るボタンはWEB全体で右端・小さめに統一する（大きくしない）
+   ============================================================ */
+.back-row,.to-top,.explain .to-top{text-align:right;margin:14px 0 4px}
+.back-link,.to-top a,.to-top-small a,.explain .to-top-small a,.explain .item-top a{display:inline-block;min-height:36px;padding:6px 2px;font-size:calc(13px*var(--fs-scale));font-weight:700;line-height:1.5;color:var(--gold2);text-decoration:none}
+.to-top .btn{border:0;background:none;box-shadow:none;border-radius:0;letter-spacing:.02em}
+.back-link:hover,.to-top a:hover{text-decoration:underline;text-underline-offset:3px}
+.month-nav{display:block;margin:18px 0 4px}
+.month-nav-title{margin:0 0 8px;text-align:center;font-size:calc(15px*var(--fs-head));font-weight:900;letter-spacing:.08em;color:#ffe9a8}
+.month-nav-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.month-nav-tag{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;border:1.5px solid rgba(212,175,55,.85);border-radius:6px;background:rgba(13,10,26,.62);color:#ffe9a8;font-size:calc(14px*var(--fs-scale));font-weight:900;letter-spacing:.03em;text-decoration:none;text-align:center}
+.month-nav-tag:hover,.month-nav-tag:focus-visible{background:rgba(142,22,50,.45);color:#fff3d6}
+.month-card{scroll-margin-top:12px}
+.month-back{margin:8px 0 0;text-align:right}
+.day-main .day-badges{margin-bottom:3px}
+.day-main .day-tags{margin:0 0 7px}
+.rank-badge.gold{border-color:#ffe9a8;background:linear-gradient(135deg,#ffeaa6,#d4af37 60%,#a97e1d);color:#241a05}
+.month-rank-list li.best strong{color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,.55)}
+.topday-list li.best .topday-link{color:#ffd700;border-bottom-color:rgba(255,215,0,.85);text-shadow:0 0 8px rgba(255,215,0,.5)}
+.daily-cal-print .print-rank .best-day-date{color:#ffd700;text-shadow:0 0 6px rgba(255,215,0,.65)}
+@media print{.month-nav,.month-back{display:none!important}}
+/* 見本頁タイトルは最長12文字でもスマホ幅で切れない大きさに */
+h1.sample-title{font-size:clamp(20px,6.8vw,44px)}

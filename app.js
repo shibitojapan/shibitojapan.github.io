@@ -95,7 +95,7 @@ delegateOnce("ga-click",document,"click",e=>{
   if(file==="paid.html"){
     const area=a.closest(".kaku-lock-box")?"lock_box":a.closest(".hook")?"result_hook":a.closest(".footer-map")?"footer":a.closest("nav")?"nav":a.closest(".card")?"card":"other";
     gaEvent("cta_paid_click",{from_page:from,to_product:(hash==="unmei"||hash==="reki")?hash:"general",cta_area:area});
-  }else if(file==="sample.html"){
+  }else if(file==="sample.html"||file==="sample-unmei-web.html"||file==="sample-reki.html"||file==="sample-calendar.html"){
     gaEvent("sample_view_click",{from_page:from});
   }else if(file==="faq.html"){
     gaEvent("faq_click",{from_page:from});
@@ -303,7 +303,7 @@ function rekiMeritBadgesHtml(){
 // 片方だけ直さないこと。公開用 app.js と有料側 app.js の
 // 両方に同じ内容を置く。
 function rekiFunnelHeadHtml(){
-  return `<div class="reki-funnel-head"><p class="reki-funnel-band">13<span class="rf-months">ヶ月</span>分の美麗カレンダー</p><figure class="reki-funnel-visual"><img src="paid-reki-pages.webp" alt="年間開運バイオリズム暦の実際のカレンダー見本3枚（7月・4月・8月）を重ね、バイオリズムの波とリボンのギフトボックスを添えた見本" loading="lazy" decoding="async"></figure><p class="reki-funnel-two"><span class="rf-two-num">2</span><span class="rf-two-unit">名様</span><span class="rf-two-bun">分</span></p><p class="reki-funnel-family">家族やご友人とお楽しみください</p></div>`;
+  return `<div class="reki-funnel-head"><p class="reki-funnel-band">13<span class="rf-months">ヶ月</span>分の美麗カレンダー</p><figure class="reki-funnel-visual"><a class="sample-entry" href="sample-calendar.html#sample-cal-pdf" aria-label="年間開運バイオリズム暦のPDF見本を見る（カレンダー13ヶ月分）"><img src="paid-reki-pages.webp" alt="年間開運バイオリズム暦の実際のカレンダー見本3枚（7月・4月・8月）を重ね、バイオリズムの波とリボンのギフトボックスを添えた見本" loading="lazy" decoding="async"><span class="sample-entry-tap"><span class="pdf-icon" aria-hidden="true">PDF</span>タップしてPDF見本を見る ›</span></a></figure><p class="reki-funnel-two"><span class="rf-two-num">2</span><span class="rf-two-unit">名様</span><span class="rf-two-bun">分</span></p><p class="reki-funnel-family">家族やご友人とお楽しみください</p></div>`;
 }
 // 有料導線ボックス（共通部品）。
 // 無料鑑定結果の下から有料案内へ誘導する箱は、この部品だけを使う。
@@ -318,12 +318,12 @@ function rekiFunnelHeadHtml(){
 // 枠は角丸＋金の二重枠。公開用 app.js と有料側 app.js の両方に
 // 同じ内容を置く。
 const PAID_FUNNEL={
-  unmei:{kind:"visual",href:"paid.html#unmei",kicker:"超詳細・個別運命鑑定書",
+  unmei:{kind:"visual",href:"paid.html#unmei",sampleHref:"sample-unmei-web.html#sample-unmei-web",pdfHref:"sample.html#sample-unmei-pdf",kicker:"超詳細・個別運命鑑定書",
     img:"paid-report-pages.webp",alt:"超詳細・個別運命鑑定書の表紙と本文ページを並べた見本",
     big:'<span class="pf-yellow">圧巻</span><span class="pf-red">1万文字</span><span class="pf-yellow">超え</span>',
     lead:"十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書",
     title:"紫微斗数 全12宮＆10年転機リスト",price:"3,580円（売り切り）"},
-  reki:{kind:"visual",href:"paid.html#reki",kicker:"年間開運バイオリズム暦",funnelHead:true,
+  reki:{kind:"visual",href:"paid.html#reki",sampleHref:"sample-reki.html#sample-reki-web",pdfHref:"sample-calendar.html#sample-cal-pdf",kicker:"年間開運バイオリズム暦",funnelHead:true,
     lead:"日々の運勢と最強開運日を、13ヶ月先まで見渡す暦",
     title:"計13ヶ月分・勝負日カレンダー",price:"2,580円（売り切り）"},
   aisho:{kind:"compact",href:"paid.html#aisho",kicker:"あの人との相性完全版",
@@ -334,12 +334,16 @@ function paidFunnelHtml(key,lead){
   const f=PAID_FUNNEL[key]; if(!f)return "";
   const note='<p class="paid-funnel-note">お申し込みの受付は支度を整えております。</p>';
   const btn=`<p class="paid-funnel-cta"><a class="btn" href="${f.href}">有料鑑定のご案内を見る</a></p>`;
+  // 見本はリンク中心：ラベルは「WEB見本を見る」「PDF見本を見る」に統一。
+  // PDF見本は直接ダウンロードせず、PDF見本ページへ進み、そこでダウンロードを
+  // 試せる形にする。PDFリンクの頭にはPDF書類マークを付ける。
+  const sampleLinks=f.sampleHref?`<p class="paid-funnel-sample-links"><a href="${f.sampleHref}">WEB見本を見る ›</a><a href="${f.pdfHref}"><span class="pdf-icon" aria-hidden="true">PDF</span>PDF見本を見る ›</a></p>`:"";
   const merits=key==="reki"?rekiMeritBadgesHtml():"";
   if(f.kind==="visual"){
-    const visual=f.funnelHead?rekiFunnelHeadHtml():`<figure class="paid-funnel-visual"><img src="${f.img}" alt="${f.alt}" loading="lazy" decoding="async"><figcaption class="paid-funnel-big">${f.big}</figcaption></figure>`;
+    const visual=f.funnelHead?rekiFunnelHeadHtml():`<figure class="paid-funnel-visual"><a class="sample-entry" href="${f.sampleHref}" aria-label="${f.kicker}のWEB見本を見る"><img src="${f.img}" alt="${f.alt}" loading="lazy" decoding="async"><span class="sample-entry-tap">タップしてWEB見本を見る ›</span></a><figcaption class="paid-funnel-big">${f.big}</figcaption></figure>`;
     return `<aside class="paid-funnel paid-funnel--visual paid-funnel--${key}" aria-label="${f.kicker}のご案内">
 ${visual}
-<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}</div></aside>`;
+<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}${sampleLinks}</div></aside>`;
   }
   return `<aside class="paid-funnel paid-funnel--compact paid-funnel--${key}" aria-label="${f.kicker}のご案内">
 <div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}</div></aside>`;
@@ -973,6 +977,58 @@ ${shareCardButton(card)}
 ${otherFortunesHtml(card&&card.kind)}`;
 }
 delegateOnce("toc-close",document,"click",e=>{const b=e.target.closest(".toc-close-btn");if(!b)return;const d=b.closest("details");if(d){d.open=false;d.scrollIntoView({behavior:"smooth",block:"start"});}});
+// 見本頁のWEB日別カレンダー（2026-12-29j）：月カードのボタンで、その場に
+// 縦軸バイオリズム付きの日別詳細カレンダーを開く（元の状態）。中身は見本頁に
+// 静的に置いた template から移すだけで、計算はしない。最強開運日・要注意日の
+// 日付ボタンも同じ月の日別を開く。
+function openSampleDaily(card,scroll){
+  if(!card)return;
+  const detail=card.querySelector(".month-detail");if(!detail)return;
+  const tpl=detail.querySelector("template.month-daily-template");
+  if(tpl){detail.innerHTML=tpl.innerHTML;}
+  detail.hidden=false;
+  const btn=card.querySelector("[data-sample-daily]");
+  if(btn){btn.textContent="日別詳細カレンダーを閉じる ∧";btn.setAttribute("aria-expanded","true");}
+  if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeSampleDaily(card){
+  if(!card)return;
+  const detail=card.querySelector(".month-detail");if(detail)detail.hidden=true;
+  const btn=card.querySelector("[data-sample-daily]");
+  if(btn){btn.textContent="タップして日別詳細カレンダーを開く ›";btn.setAttribute("aria-expanded","false");}
+}
+delegateOnce("sample-daily",document,"click",e=>{
+  const openBtn=e.target.closest("[data-sample-daily]");
+  if(openBtn){
+    const card=openBtn.closest(".month-card");
+    const detail=card&&card.querySelector(".month-detail");
+    if(detail&&!detail.hidden)closeSampleDaily(card);else openSampleDaily(card,false);
+    return;
+  }
+  const closeBtn=e.target.closest(".month-close-btn");
+  if(closeBtn&&closeBtn.closest(".month-detail")){
+    const card=closeBtn.closest(".month-card");closeSampleDaily(card);
+    if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  const dayBtn=e.target.closest("button.topday-link[data-y]");
+  if(dayBtn){
+    const card=document.querySelector(`.month-detail[data-y="${dayBtn.dataset.y}"][data-m="${dayBtn.dataset.m}"]`)?.closest(".month-card");
+    openSampleDaily(card,true);
+  }
+});
+// hash の指す要素が閉じた details の中にある場合（カレンダー見本の各月シート等）は、
+// 開いてからその位置へ進む。開かないと頁の先頭に戻ったように見えるため。
+function revealHashTarget(){
+  const id=location.hash&&decodeURIComponent(location.hash.slice(1));
+  if(!id)return;
+  const el=document.getElementById(id);if(!el)return;
+  let d=el.closest("details");let opened=false;
+  while(d){if(!d.open){d.open=true;opened=true;}d=d.parentElement&&d.parentElement.closest("details");}
+  if(opened)setTimeout(()=>el.scrollIntoView({block:"start"}),60);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",revealHashTarget);else revealHashTarget();
+addEventListener("hashchange",revealHashTarget);
 delegateOnce("copy-btn",document,"click",async e=>{
 const b=e.target.closest(".copy-btn");if(!b)return;
 try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="写し取りました"}
@@ -1944,7 +2000,7 @@ const CONVENI_PRINT_LINKS=[
 function conveniPrintHtml(orientation){
   const dir=orientation==="landscape"?"A4・横向き":"A4・縦向き";
   const links=CONVENI_PRINT_LINKS.map(l=>`<a class="print-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${l.stores}</strong><span>${l.service}（別窓で開きます）</span><span>${l.note}</span></a>`).join("");
-  return `<div class="print-help"><h3>コンビニのマルチコピー機で印刷できます</h3><p>保存したPDFを、各コンビニの印刷サービスへ登録すると、店頭のマルチコピー機から印刷できます。用紙は${dir}、カラー印刷がおすすめです。鑑定書・暦にはあなただけの内容が入っておりますので、登録先の保存期間をご確認のうえ、印刷後は登録ファイルを削除してくださいませ。料金・保存期間・対応店舗は各サービスの案内をご確認ください。</p><div class="print-links">${links}</div></div>`;
+  return `<div class="print-help"><h3>コンビニのマルチコピー機で印刷できます</h3><p>保存したPDFを、各コンビニの印刷サービスへ登録すると、店頭のマルチコピー機から印刷できます。用紙は${dir}、カラー印刷がおすすめです。端まで描かれた仕上がりのため、印刷設定で「用紙に合わせて印刷（拡大・縮小）」を選ぶと、端が欠けずに収まります。鑑定書・暦にはあなただけの内容が入っておりますので、登録先の保存期間をご確認のうえ、印刷後は登録ファイルを削除してくださいませ。料金・保存期間・対応店舗は各サービスの案内をご確認ください。</p><div class="print-links">${links}</div></div>`;
 }
 // 相互リンク申込のタグ選択（共通部品）。掲載時に相手サイトの
 // ジャンルが分かるよう、最大10個まで選べる。候補は募集頁の

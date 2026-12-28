@@ -3,18 +3,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>年間開運バイオリズム暦 カレンダー見本（1枚）｜中国式超本格占い 紫微斗JAPAN</title>
-<meta name="description" content="年間開運バイオリズム暦のカレンダー見本1枚を、PDFでお手元に保存してご覧いただける頁です。">
+<title>サンプル鑑定書・見本（表紙＋全6枚）｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="description" content="約1万文字・全12宮・表紙＋A4全6枚の超詳細・個別運命鑑定書の見本を、WEB版もPDF版も全部公開。占い師・祭 紅蝶本人の命盤で作成し、生年月日などの部分は伏せております。">
 <link rel="canonical" href="https://shibitojapan.com/sample.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中国式超本格占い 紫微斗JAPAN">
+<meta property="og:title" content="サンプル鑑定書・見本（表紙＋全6枚）｜紫微斗JAPAN">
+<meta property="og:description" content="約1万文字・全12宮・表紙＋A4全6枚の超詳細・個別運命鑑定書の見本を、WEB版もPDF版も全部公開。占い師・祭 紅蝶本人の命盤で作成し、生年月日などの部分は伏せております。">
 <meta property="og:url" content="https://shibitojapan.com/sample.html">
-<meta property="og:image" content="https://shibitojapan.com/ogp-sample.jpg?v=20261229c">
+<meta property="og:image" content="https://shibitojapan.com/ogp-sample.jpg?v=20261229j">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shibitojapan.com/ogp-sample.jpg?v=20261229c">
+<meta name="twitter:image" content="https://shibitojapan.com/ogp-sample.jpg?v=20261229j">
 <meta name="theme-color" content="#120d24">
-<link rel="stylesheet" href="style.css?v=20261229c">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<style>
+/* 見本頁だけの表示（A4シート・ラッキー3カード等。有料側 style.css の
+   見本表示分をこの頁にだけ置き、無料頁の見た目は変えない） */
+/* ============================================================
+   2026-12-25 個別鑑定書（有料WEB版・A4シート）修正
+   PDF（サーバー生成）と見せ方を揃える共通上書き。
+   ①四化の宿りチップ行（無料鑑定 sihuaChips と同じ色分け）
+   ②スコア表を少し大きく ③流年運見出しを1行に大きく
+   ④特殊格タグは四角・中央寄せ、背景を少し濃く、名前・本文は
+     太字＋白い袋文字 ⑤各スコア帯は名前を大きく袋文字（外側白）、
+     背景画を生かして左濃く右薄いグラデーション
+   ⑥バイオグラフ・表は横幅いっぱい、大限カード間隔を少し開ける
+   ⑦総合スコア帯は両端濃く中央薄く、見出しと注記を大きく太く。
+     ラッキー3カードの赤見出しは羅盤と被らないよう少し下げる
+   ============================================================ */
+/* ①四化の宿りチップ行 */
+.sihua-graph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.sihua-graph-label{font-weight:900;color:#ff9ecb;font-size:calc(16px*var(--fs-head))}
+.sihua-chip{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid;border-radius:999px;padding:6px 14px;font-weight:900;font-size:calc(14.5px*var(--fs-scale));line-height:1.35;text-align:center}
+.sihua-chip.sihua-化禄{background:rgba(46,158,91,.22);border-color:#7fc79b;color:#b8f0c8}
+.sihua-chip.sihua-化権{background:rgba(192,39,71,.25);border-color:#e58bb1;color:#ffc2d4}
+.sihua-chip.sihua-化科{background:rgba(47,95,184,.25);border-color:#7fb2e0;color:#c4dcff}
+.sihua-chip.sihua-化忌{background:rgba(91,52,168,.3);border-color:#a68ae8;color:#ddd0ff}
+.a4-page .sihua-graph{flex-wrap:nowrap;gap:1.1cqw;margin:1.4cqw 0}
+.a4-page .sihua-graph-label{flex:0 0 auto;color:#7a1030;font-size:calc(1.95cqw*max(var(--a4-scale,1),.8))}
+.a4-page .sihua-chip{flex:1 1 0;min-width:0;padding:.55cqw .4cqw;font-size:calc(1.8cqw*max(var(--a4-scale,1),.8));white-space:nowrap}
+.a4-page .sihua-chip.sihua-化禄{background:#e6f4e2;color:#14663f}
+.a4-page .sihua-chip.sihua-化権{background:#fbe3e8;color:#a4133c}
+.a4-page .sihua-chip.sihua-化科{background:#e3ecfb;color:#0d4d8f}
+.a4-page .sihua-chip.sihua-化忌{background:#ece4fa;color:#4a2a7a}
+/* ②スコア表（恋愛運70点など）を表ごと少し大きく */
+.result-body .score-box{padding:16px 4px}
+.result-body .score-box span{font-size:calc(17px*var(--fs-head));font-weight:900}
+.result-body .score-box strong{font-size:calc(44px*var(--fs-head))}
+.a4-p1 .score-box{padding:calc(1.5cqw*max(var(--a4-scale,1),.82)) .4cqw}
+.a4-doc .a4-page .score-box span{font-size:calc(1.95cqw*max(var(--a4-scale,1),.82))}
+.a4-doc .a4-page .score-box strong{font-size:calc(3.75cqw*max(var(--a4-scale,1),.82))}
+.a4-doc .a4-page .score-box small{font-size:calc(1.6cqw*max(var(--a4-scale,1),.82))}
+/* ③流年運見出し：本題の横にスペースを開けて副題を同じ行に、文字は大きく */
+.ryunen-box h4{font-size:1.28em;line-height:1.45}
+.ryunen-box h4 .subtitle{display:inline;margin:0 0 0 .7em;font-size:.88em}
+.a4-page .ryunen-box h4{font-size:calc(2.35cqw*max(var(--a4-scale,1),.85))}
+.a4-page .ryunen-box h4 .subtitle{display:inline;margin-left:.7em;font-size:.88em}
+/* ④特殊格：タグは四角・上下左右中央、背景を少し濃く、名前と本文は太字袋文字 */
+.special-kaku-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:0;line-height:1.35;text-align:center;vertical-align:middle}
+.a4-page .special-kaku-badge{border-radius:0}
+.result-body .special-kaku-card:not(.kaku-teaser){box-shadow:inset 0 0 0 999px rgba(120,30,60,.14)}
+.result-body .special-kaku-card.kaku-bad:not(.kaku-teaser){box-shadow:inset 0 0 0 999px rgba(30,70,140,.16)}
+.a4-page .special-kaku-card{box-shadow:inset 0 0 0 999px rgba(192,39,71,.10)}
+.a4-page .special-kaku-card.kaku-bad{box-shadow:inset 0 0 0 999px rgba(47,111,184,.12)}
+.special-kaku-card:not(.kaku-teaser) h3,.special-kaku-card:not(.kaku-teaser) p{font-weight:900}
+.a4-page .special-kaku-card h3,.a4-page .special-kaku-card p{
+  font-weight:900;
+  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;
+}
+/* ⑤各スコア帯：名前を帯に見合う大きさに、袋文字（外側白）、
+     背景は画像を生かして左濃く右薄く（晩年運も同じ） */
+.money-score:not(.bg-total){font-weight:900}
+.a4-page .money-score:not(.bg-total){font-size:calc(3.3cqw*max(var(--a4-scale,1),.82))}
+.a4-page .money-score:not(.bg-total),
+.a4-page .money-score.bg-total{
+  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,1.5px 1.5px 0 #fff,-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff;
+}
+.a4-page .money-score.bg-work{background-image:linear-gradient(90deg,rgba(30,63,122,.52),rgba(30,63,122,.20) 45%,rgba(255,253,244,.25) 85%),url("work-bg.webp")}
+.a4-page .money-score.bg-money{background-image:linear-gradient(90deg,rgba(122,90,8,.52),rgba(122,90,8,.20) 45%,rgba(255,253,244,.25) 85%),url("wealth-bg.webp")}
+.a4-page .money-score.bg-love{background-image:linear-gradient(90deg,rgba(138,32,68,.52),rgba(138,32,68,.20) 45%,rgba(255,253,244,.25) 85%),url("love-bg.webp")}
+.a4-page .money-score.bg-late{background-image:linear-gradient(90deg,rgba(30,90,48,.52),rgba(30,90,48,.20) 45%,rgba(255,253,244,.25) 85%),url("late-bg.webp")}
+/* ⑥バイオグラフ・表は横幅いっぱい。大限カードは項目ごとに少し間隔を開ける
+     （表記が増える場合に備え、開けすぎない） */
+.result-body #biorhythm-graph,.a4-page #biorhythm-graph{width:100%;height:auto;display:block}
+.result-body .table-wrap,.a4-page .table-wrap{width:100%}
+.result-body .decade-table,.a4-page .decade-table{width:100%}
+.a4-page .decade-grid,.a4-page .decade-cards{gap:calc(1.25cqw*var(--a4-scale,1))}
+/* ⑦総合スコア帯：両端濃く中央薄く。見出しと注記を大きく太く */
+.a4-page .money-score.bg-total{background-image:linear-gradient(90deg,rgba(61,33,112,.46),rgba(61,33,112,.10) 32%,rgba(255,253,244,.30) 50%,rgba(61,33,112,.10) 68%,rgba(61,33,112,.46)),url("total-bg.webp")}
+.a4-page .money-score.bg-total{font-size:calc(3.1cqw*max(var(--a4-scale,1),.82));font-weight:900}
+.a4-page .money-score.bg-total .score-note{font-size:calc(2.25cqw*max(var(--a4-scale,1),.82))!important;font-weight:900;color:#3d2170}
+.money-score.bg-total .score-note{font-weight:900}
+/* ラッキー3カードの赤見出しを少し下げ、羅盤の方角表記と被らせない。
+   行間を少し詰めてスペースを確保する */
+.a4-lucky-3col .lucky-card h3{margin-top:calc(1.5cqw*max(var(--a4-scale,1),.84))}
+.a4-lucky-3col .lucky-card p{line-height:1.5}
+.result-body .lucky-card h3{margin-top:14px}
+
+/* ============================================================
+   2026-12-25b: 個別鑑定書（有料WEB版・A4シート）追加修正
+   ①2枚目: 四化の宿りの段落の直下（命盤図の横の右欄）に
+     「五行の巡り」表（5行バーグラフ。地はクリーム色、バーは
+     赤→金のグラデーションのまま、右に○星）
+   ②3枚目: 特別格の紹介文は指定文の後に改行し、行間・字間を
+     詰める。特殊格カードはWEB版と同じ配色（濃紺の地・金タグ・
+     金見出し・生成り本文・背景画）にA4シートも寄せる
+   ③7枚目: 総合スコア「62点 → 79点」は袋文字。前の点数を
+     小さく、後の点数を大きく、「点」は数字の約1/3
+   ============================================================ */
+/* ①五行の巡り表 */
+.gogyo-graph{background:linear-gradient(160deg,#fffaf0,#fbeecb);border:1.5px solid rgba(184,134,11,.85);border-radius:14px;padding:18px 20px 20px;margin:18px 0;box-shadow:0 0 18px rgba(212,175,55,.18)}
+.gogyo-graph h3{margin:0 0 12px;padding:0;border:none;color:#7a1030;text-align:left;font-size:calc(22px*var(--fs-head));letter-spacing:.06em}
+.gogyo-graph .bars{display:grid;gap:10px;margin:0}
+.gogyo-graph .bar-row{display:grid;grid-template-columns:64px 1fr 46px;align-items:center;gap:12px;font-size:calc(16px*var(--fs-scale));color:#1c1430;font-weight:700}
+.gogyo-graph .bar-track{height:15px;border:1px solid rgba(184,134,11,.9);border-radius:999px;overflow:hidden;background:#f3e2b8}
+.gogyo-graph .bar-fill{height:100%;background:linear-gradient(90deg,#8e1632,#c02747 35%,#d4af37);border-radius:999px}
+.a4-p1 .gogyo-graph{clear:none;display:flow-root}
+.a4-page .gogyo-graph{border-radius:1.6cqw;padding:calc(1.35cqw*max(var(--a4-scale,1),.8)) calc(2cqw*max(var(--a4-scale,1),.8)) calc(1.5cqw*max(var(--a4-scale,1),.8));margin:calc(1.4cqw*var(--a4-scale,1)) 0}
+.a4-page .gogyo-graph h3{font-size:calc(2.2cqw*max(var(--a4-scale,1),.82));margin:0 0 calc(.8cqw*max(var(--a4-scale,1),.8));color:#7a1030;border:none;padding:0}
+.a4-page .gogyo-graph .bars{gap:calc(.55cqw*max(var(--a4-scale,1),.8))}
+.a4-page .gogyo-graph .bar-row{grid-template-columns:calc(8.5cqw*max(var(--a4-scale,1),.82)) 1fr calc(6cqw*max(var(--a4-scale,1),.82));gap:calc(1.4cqw*max(var(--a4-scale,1),.8));font-size:calc(1.95cqw*max(var(--a4-scale,1),.82));line-height:1.35;color:#1c1430}
+.a4-page .gogyo-graph .bar-track{height:calc(1.35cqw*max(var(--a4-scale,1),.8))}
+/* ②特殊格の紹介文: 行間・字間を詰める（改行は本文側） */
+.kaku-intro{line-height:1.68;letter-spacing:-.015em}
+.a4-page .kaku-intro{line-height:1.55;letter-spacing:-.02em}
+/* ②特殊格カード: A4シートもWEB版と同じ配色（濃紺・金・生成り） */
+.a4-page .special-kaku-card{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kakukyoku-hero.webp");background-size:cover;background-position:center 38%;box-shadow:0 0 0 1px rgba(245,214,123,.55);color:#fff3d6;border-radius:2px}
+.a4-page .special-kaku-card.kaku-good{border:2px solid #c02747}
+.a4-page .special-kaku-card.kaku-bad{border:2px solid #2f6fb8;box-shadow:0 0 0 1px rgba(188,216,255,.5)}
+.a4-page .special-kaku-card h3{color:#ffd700;text-shadow:1px 1px 0 rgba(10,6,28,.9),0 0 10px rgba(10,6,28,.75)}
+.a4-page .special-kaku-card p,#sample-root .a4-page .special-kaku-card p{color:#fff3d6;text-shadow:1px 1px 0 rgba(10,6,28,.85)}
+.a4-page .special-kaku-badge{background:linear-gradient(135deg,#ffe9a8,#d4af37 55%,#b8860b);color:#141b4d;border-radius:0}
+.a4-page .kaku-bad .special-kaku-badge{background:linear-gradient(135deg,#bcd8ff,#5b93e0 55%,#2f5fa8);color:#0d1b33}
+.special-kaku-card:not(.kaku-teaser) h3{color:#ffd700}
+.special-kaku-card:not(.kaku-teaser) p{color:#fff3d6}
+/* ③総合スコア: 前を小さく・後を大きく・「点」は約1/3・袋文字 */
+.money-score.bg-total .total-score-line{white-space:nowrap}
+.money-score.bg-total .score-before{font-size:.86em}
+.money-score.bg-total .score-arrow{font-size:.72em;margin:0 .14em;vertical-align:.12em}
+.money-score.bg-total .max-score{font-size:1.24em;animation:none}
+.money-score.bg-total .score-before small,.money-score.bg-total .max-score small{font-size:.38em;margin-left:.05em}
+.money-score.bg-total .score-before,.money-score.bg-total .score-arrow,.money-score.bg-total .max-score{
+  text-shadow:2px 0 0 rgba(10,4,24,.92),-2px 0 0 rgba(10,4,24,.92),0 2px 0 rgba(10,4,24,.92),0 -2px 0 rgba(10,4,24,.92),2px 2px 0 rgba(10,4,24,.92),-2px -2px 0 rgba(10,4,24,.92),2px -2px 0 rgba(10,4,24,.92),-2px 2px 0 rgba(10,4,24,.92),0 0 18px rgba(255,215,0,.35)}
+.a4-page .money-score.bg-total .score-before,.a4-page .money-score.bg-total .score-arrow,.a4-page .money-score.bg-total .max-score{
+  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,1.5px 1.5px 0 #fff,-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff}
+.money-score.bg-total .score-before,.money-score.bg-total .score-arrow{display:inline}
+
+/* ============================================================
+   2026-12-25c: ラッキー3カード（テーマカラー・方位・
+   ナンバー）の丸を共通の光るメダリオン枠で統一。
+   背景画は共通1枚 paid-lucky-medal-bg.webp（深紅×金の
+   龍鳳リング、中央は透過）。3つの丸とも同じ大きさで重ね、
+   中央の色・羅盤・数字はそのまま見えるため文字の可視性は
+   不変。無料の色カードには付けない（有料3カード限定）。
+   見本頁で公開するため、背景画とともにこの頁に置く。
+   ============================================================ */
+.a4-lucky-3col .swatch,.a4-lucky-3col .lucky-compass,.a4-lucky-3col .lucky-number-medal,
+.result-body .lucky-card:has(+.lucky-dir-card) .swatch,
+.lucky-dir-card .lucky-compass,.lucky-num-card .lucky-number-medal{
+  position:relative;
+  box-shadow:0 0 0 2px rgba(241,217,138,.85),0 0 30px rgba(255,190,60,.65),0 0 64px rgba(192,39,71,.35),0 12px 26px rgba(60,8,24,.38);
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.a4-lucky-3col .swatch::after,.a4-lucky-3col .lucky-compass::after,.a4-lucky-3col .lucky-number-medal::after,
+.result-body .lucky-card:has(+.lucky-dir-card) .swatch::after,
+.lucky-dir-card .lucky-compass::after,.lucky-num-card .lucky-number-medal::after{
+  content:"";position:absolute;inset:-12%;border-radius:50%;pointer-events:none;
+  background:url("paid-lucky-medal-bg.webp") center/contain no-repeat;
+  filter:drop-shadow(0 0 12px rgba(255,190,60,.60)) drop-shadow(0 8px 16px rgba(90,10,30,.35));
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+/* 針と数字は枠より手前に置き、読みやすさを守る */
+.lucky-compass .compass-needle-svg{z-index:2}
+.lucky-number-medal span,.lucky-number-medal small{position:relative;z-index:1;
+  text-shadow:0 0 14px rgba(255,215,0,.75),0 2px 6px rgba(10,4,24,.85)}
+.a4-page .lucky-number-medal span{font-size:calc(4.9cqw*max(var(--a4-scale,1),.84))}
+.a4-page .lucky-number-medal small{font-size:calc(2.3cqw*max(var(--a4-scale,1),.84))}
+
+/* ============================================================
+   2026-12-25d: 表紙とラッキー3カードをサーバー生成PDFと統一
+   ①表紙：地は表紙専用の背景画 cover-bg.webp（龍鳳・牡丹）を
+     全面に敷き、中央は命盤ではなく八角鏡エンブレム
+     pdf-emblem.jpg を円形に置く（サーバー生成PDFの表紙と
+     同じ構成・同じ順序：題字→キャッチ→副題→エンブレム→
+     鑑定証番号・発行日→署名・印）。
+   ②ラッキー3カード：背景は命盤図と同じ深紅×金の額縁画
+     paid-mirror-bg.webp（共通1枚）をカード全面に敷き、
+     丸が金の光彩とメダリオン枠で浮き立つようにする。
+     文字の可視性のため暗い赤の薄膜を重ね、見出しは金・
+     本文はクリームで書く（サーバー生成PDFと同じ）。
+     無料の色カードには付けない（有料3カード限定）。
+   ============================================================ */
+.a4-cover-page{background-color:#fdf3d8;background-image:url("cover-bg.webp");background-size:100% 100%;background-position:center;background-repeat:no-repeat;color:#2a1a52}
+.a4-cover-page::before,.a4-cover-page::after{display:none}
+.a4-cover-brand-small{color:#4a3600}
+.a4-cover-brand{color:#2a1a52}
+.a4-cover-title{color:#2a1a52;font-size:7.3cqw}
+.a4-cover-catch-top{color:#7a1030;font-size:2.6cqw;letter-spacing:.14em;margin:2.6cqw 0 0}
+.a4-cover-sub{color:#4a3600;font-size:2.3cqw;letter-spacing:.14em;margin:1.4cqw 0 0}
+.a4-cover-emblem{width:44cqw;height:44cqw;object-fit:cover;border-radius:50%;border:2px solid #8a6d1f;box-shadow:0 0 0 4px rgba(212,175,55,.35),0 14px 34px rgba(90,50,0,.35);margin:4.4cqw 0 0}
+.a4-cover-meta{color:#4a3600}
+.a4-cover-sign{color:#2a1a52}
+.a4-cover-sign span{color:#4a3600}
+.a4-lucky-3col .lucky-card,
+.result-body .lucky-card:has(+.lucky-dir-card),
+.result-body .lucky-dir-card,
+.result-body .lucky-num-card{
+  background-image:linear-gradient(rgba(42,2,8,.62),rgba(42,2,8,.72)),url("paid-mirror-bg.webp");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  border:1.5px solid #d4af37;color:#fff3d6;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.a4-lucky-3col .lucky-card h3,
+.result-body .lucky-card:has(+.lucky-dir-card) h3,
+.result-body .lucky-dir-card h3,
+.result-body .lucky-num-card h3{color:#ffe9a8}
+.a4-lucky-3col .lucky-card p,
+.result-body .lucky-card:has(+.lucky-dir-card) p,
+.result-body .lucky-dir-card p,
+.result-body .lucky-num-card p{color:#fff3d6}
+.a4-lucky-3col .lucky-card .lucky-sub,
+.result-body .lucky-card .lucky-sub{color:#ffe9a8}
+
+/* ============================================================
+   2026-12-25e: ラッキーナンバーとシート見本をPDFに統一
+   ①ラッキーナンバーの数字は縁取り・影なしのシンプルな
+     黄色（#ffdf00）。サーバー生成PDFと同じ色で、紺の円の
+     上でも数字がはっきり読める。
+   ②A4シート見本（PDF保存オーバーレイ・見本頁）の地は
+     サーバー生成PDFと同じ透かしにする。龍鳳紋章は中央
+     86cqw・不透明度15%、印は右下25.5cqw・不透明度30%。
+     共通側の後付けで薄くなっていた分を有料側で戻す。
+   ============================================================ */
+.lucky-number-medal{color:#ffdf00}
+.lucky-number-medal span,.lucky-number-medal small{color:#ffdf00;text-shadow:none}
+.a4-page::before{opacity:.15}
+.a4-page::after{right:.8cqw;bottom:3cqw;width:25.5cqw;height:25.5cqw;opacity:.30}
+.a4-cover-page::before,.a4-cover-page::after{display:none}
+.a4-p1 .mirror{border:1.5px solid #d4af37;border-radius:.4cqw;box-sizing:border-box}
+
+/* ============================================================
+   2026-12-25f: 保存前シートをサーバー生成PDFと同じ見た目に
+   ①スコア帯（仕事・金運・恋愛・晩年・総合）: PDFは淡い地に
+     背景画30%＋左だけ濃い色味。シートは背景画が全面に出て
+     暗い地に暗い文字で読めなかったため、淡い薄膜（約72%）を
+     重ねてPDFと同じ明るさにし、ラベル・数字の色もPDFの
+     SCORE_BOX と同じ値にする。見本頁の #sample-root 側の
+     暗い文字指定にも負けないよう明示する。
+   ②ラッキー3カード本文: 見本頁で #sample-root の暗い文字
+     指定が勝ち、深紅の地に黒文字で読めなかった。PDFと同じ
+     クリーム色を明示する。
+   ③特殊格カード: PDF（画像＋紺の薄膜42%）に寄せて少し暗くし、
+     生成りの本文が画に負けないようにする。
+   ④ラッキーナンバー: 「4／7」を同じ大きさ・同じ行で丸の
+     中心に置く（WEB・シート・PDF共通。従来は主数が上・
+     副数が下にずれ、PDFでは副数が小さく浮いていた）。
+   ============================================================ */
+/* ①スコア帯 */
+.a4-page .money-score.bg-work{background-image:linear-gradient(90deg,rgba(30,63,122,.36),rgba(30,63,122,.10) 45%,rgba(255,253,244,.08) 85%),linear-gradient(rgba(227,236,251,.74),rgba(227,236,251,.74)),url("work-bg.webp");border-color:#a7bfe8}
+.a4-page .money-score.bg-money{background-image:linear-gradient(90deg,rgba(122,90,8,.36),rgba(122,90,8,.10) 45%,rgba(255,253,244,.08) 85%),linear-gradient(rgba(253,240,210,.74),rgba(253,240,210,.74)),url("wealth-bg.webp");border-color:#e0c078}
+.a4-page .money-score.bg-love{background-image:linear-gradient(90deg,rgba(138,32,68,.36),rgba(138,32,68,.10) 45%,rgba(255,253,244,.08) 85%),linear-gradient(rgba(251,227,236,.74),rgba(251,227,236,.74)),url("love-bg.webp");border-color:#e8a7bf}
+.a4-page .money-score.bg-late{background-image:linear-gradient(90deg,rgba(30,90,48,.36),rgba(30,90,48,.10) 45%,rgba(255,253,244,.08) 85%),linear-gradient(rgba(226,242,228,.74),rgba(226,242,228,.74)),url("late-bg.webp");border-color:#a3d2ab}
+.a4-page .money-score.bg-total{background-image:linear-gradient(90deg,rgba(61,33,112,.34),rgba(61,33,112,.04) 32%,rgba(61,33,112,.04) 68%,rgba(61,33,112,.34)),linear-gradient(rgba(236,228,250,.74),rgba(236,228,250,.74)),url("total-bg.webp");border-color:#bda7e8}
+.a4-page .money-score.bg-work,#sample-root .a4-page p.money-score.bg-work{color:#1e3f7a}
+.a4-page .money-score.bg-money,#sample-root .a4-page p.money-score.bg-money{color:#7a5a08}
+.a4-page .money-score.bg-love,#sample-root .a4-page p.money-score.bg-love{color:#8a2044}
+.a4-page .money-score.bg-late,#sample-root .a4-page p.money-score.bg-late{color:#1e5a30}
+.a4-page .money-score.bg-total,#sample-root .a4-page p.money-score.bg-total{color:#3d2170}
+.a4-page .money-score.bg-work span{color:#2f5fb8}
+.a4-page .money-score.bg-money span{color:#a87608}
+.a4-page .money-score.bg-love span{color:#c02747}
+.a4-page .money-score.bg-late span{color:#2e7d46}
+.a4-page .money-score.bg-total .score-before,.a4-page .money-score.bg-total .score-arrow{color:#5b34a8}
+/* ②ラッキー3カード本文 */
+.a4-lucky-3col .lucky-card p,#sample-root .a4-page .a4-lucky-3col .lucky-card p{color:#fff3d6}
+.a4-lucky-3col .lucky-card h3,#sample-root .a4-page .a4-lucky-3col .lucky-card h3{color:#ffe9a8}
+/* ③特殊格カード */
+.a4-page .special-kaku-card{box-shadow:inset 0 0 0 999px rgba(16,20,54,.30)}
+.a4-page .special-kaku-card.kaku-bad{box-shadow:inset 0 0 0 999px rgba(14,26,58,.30)}
+/* ④ラッキーナンバー: 同じ大きさで横一列、丸の中心に */
+.lucky-number-medal{flex-direction:row;align-items:center;justify-content:center;gap:0;padding:0}
+.lucky-number-medal span,.lucky-number-medal small{display:inline-block;width:auto;line-height:1;margin:0;font-weight:900}
+.lucky-number-medal span,.lucky-number-medal small{font-size:44px}
+.a4-page .lucky-number-medal span,.a4-page .lucky-number-medal small{font-size:calc(3.55cqw*max(var(--a4-scale,1),.84))}
+/* 特殊格カード（A4シート）の背景画像を元の形で表示する。
+   既存サンプルページ（有料側 sample.html）では有料側 style.css の
+   追記で背景を少し濃くして文字を読ませていたが、見本頁の inline
+   style にその分が無く、共通 style.css の薄い地が勝って背景画像が
+   ほぼ見えず白文字も読めなくなっていた。有料側と同じ指定を
+   この頁だけに置く（CSSで調整する方式。撮影画像は使わない）。 */
+.a4-page .special-kaku-card.kaku-img-01{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-01.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-02{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-02.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-03{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-03.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-04{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-04.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-05{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-05.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-06{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-06.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-07{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-07.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-08{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-08.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-09{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-09.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-10{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-10.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-11{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-11.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-12{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-12.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-13{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-13.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-14{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-14.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-15{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-15.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-16{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-16.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-17{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-17.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-18{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-18.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-19{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-19.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-20{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-20.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-21{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-21.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-22{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-22.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-23{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-23.webp");background-size:cover;background-position:center 38%}
+.a4-page .special-kaku-card.kaku-img-24{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-24.webp");background-size:cover;background-position:center 38%}
+
+/* 見本頁の背景画をはっきり出す（2026-12-29）:
+   カレンダーのセルは白84%で月別背景画がほぼ見えなかったため
+   半透明を強め、背景画が透けて見える形にする。文字は文字のまま。 */
+.sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.56)}
+.sample-cal .daily-cal-print .print-week.print-head .print-cell{background:rgba(255,253,244,.72)}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V6QJC72DJB"></script>
 <script>
@@ -25,35 +333,114 @@ gtag('config', 'G-V6QJC72DJB');
 </script>
 </head>
 <body id="top">
-<header class="hero small site-header site-header--home-link">
+<header class="hero small site-header site-header--no-home-link">
 <p class="kicker">中国式超本格占い</p>
-<p class="site-logo"><a href="index.html" aria-label="紫微斗JAPAN トップページへ戻る"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></a></p>
-<h1><a href="index.html" aria-label="トップページへ戻る">カレンダー見本</a></h1>
-<p class="catch">年間開運バイオリズム暦のカレンダー1枚をお手元に保存してご覧ください</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1 class="sample-title">サンプル鑑定書・見本</h1>
+<p class="catch">鑑定書も年間開運バイオリズム暦も、WEB見本とPDF見本をそのまま公開いたします</p>
 <div class="smoke" aria-hidden="true"></div>
 </header>
 <main class="wrap">
 <section class="frame">
-<h2>カレンダー見本PDF（1枚）</h2>
-<p class="sample-disclaimer">下記の見本は大まかな内容でございます。お使いの端末やブラウザにより、表示やデザインが変わることがありますので、正確な仕上がりはPDFをダウンロードしてご確認くださいませ。</p>
-<p class="lead">年間開運バイオリズム暦は、お申し込みの月から13ヶ月分（カレンダー13枚）をお渡しいたします。販売前の一部公開として、そのうち1枚分をPDFでお確かめいただけます。文字はそのまま読める形で入りますので、拡大しても荒れることはございません。残りの月も、月ごとの意匠とともに同じ佇まいでお届けいたします。※見本のため、年齢などの表示は架空の想定でございます。生年月日などの部分は伏せております。</p>
-<p class="center"><a class="btn" href="sample-calendar.pdf" download="紫微斗JAPAN_年間開運バイオリズム暦_見本1枚.pdf" data-server-pdf="calendar">カレンダーの見本PDF（1枚）を保存する</a></p>
-<p class="center" id="server-pdf-status" role="status" aria-live="polite"></p>
-<p><strong>カレンダー右上のQRコードについて：</strong>スマートフォンのカメラで読み取ると、中国式超本格占い 紫微斗JAPANの<a href="https://shibitojapan.com/">トップページ</a>が開きます。印刷したカレンダーを眺めながら、無料の<a class="term" href="glossary.html#meiban" data-tip="十二宮と星辰の配置図、宿命の設計図">命盤</a>鑑定や本日の運勢へすぐ戻れる入口でございます。このQRコードから開くのはトップページだけで、生年月日などの個人情報が入ることはございません。</p>
-<p>保存先は、iPhoneでは「ファイルに保存」を選ぶと「ファイル」アプリ、パソコンでは「ダウンロード」フォルダでございます。写真フォルダには入りません。</p>
-<div data-print-help-slot data-orientation="landscape"></div>
-<p>PDFが保存できない場合は、サーバーの調子により生成できないことがございます。少し時間を置いて、もう一度お試しくださいませ。それでも保存できない場合は、下のお問い合わせフォームからご連絡ください。PDF・jpgが開けず鑑定書データが入手できない場合は、購入者番号と専用URLを添えてご連絡ください。確認のうえ、PDFファイルをメールにてお送りいたします。メールはinfo@shibitojapan.comから送ります。迷惑メールのボックスに振り分けられていないか、アドレスの打ち間違えがないかなどご確認ください。</p>
-<p class="center"><a class="btn sub" href="paid.html">有料鑑定のご案内へ</a></p>
+<h2>見本のご案内</h2>
+<p class="lead">下のタグから、それぞれの見本へ飛べます。超詳細・個別運命鑑定書（約1万文字・全12宮・表紙＋A4全6枚）も、年間開運バイオリズム暦（13ヶ月分）も、WEB見本とPDF見本の両方を全部載せております。</p>
+<div class="sample-links sample-links--cert" aria-label="見本への案内">
+<a class="btn sub" href="sample-unmei-web.html#sample-unmei-web">超詳細・個別運命鑑定書 WEB見本を見る（全7章）</a>
+<a class="btn sub" href="#sample-unmei-pdf"><span class="pdf-icon" aria-hidden="true">PDF</span>超詳細・個別運命鑑定書 PDF見本を見る（表紙＋全6枚）</a>
+<a class="btn sub" href="sample-reki.html#sample-reki-web">年間開運バイオリズム暦 WEB見本を見る（月別占い13ヶ月分）</a>
+<a class="btn sub" href="sample-calendar.html#sample-cal-pdf"><span class="pdf-icon" aria-hidden="true">PDF</span>年間開運バイオリズム暦 PDF見本を見る（カレンダー13ヶ月分）</a>
+</div>
 </section>
-<section class="frame inquiry-frame" id="inquiry">
-<h2>お問い合わせ</h2>
-<p class="lead">購入者様向けのご連絡や、その他のお問い合わせは、種類をお選びのうえ本文をご記入ください。</p>
-<div data-inquiry-slot data-context="sample-calendar" data-default-category="pdf"></div>
+<section class="frame" id="sample-unmei-pdf">
+<h2 class="sample-h2"><span class="pdf-icon" aria-hidden="true">PDF</span>超詳細・個別運命鑑定書 PDF見本<span class="sample-h2-sub">表紙＋全6枚／ダウンロードをお試しいただけます</span></h2>
+<p class="sample-note"><strong>これはPDF見本でございます。</strong><br>購入者さまにお渡しするA4縦・表紙＋全6枚のPDFを、そのままダウンロードしてお試しいただけます。文字は文字データのまま入っておりますので、拡大しても崩れません。コンビニのマルチコピー機での印刷案内は、この頁の下部に置いております。</p>
+<div class="sample-links" aria-label="鑑定書PDF見本のダウンロード">
+<a class="btn" href="sample-unmei.pdf" download="紫微斗JAPAN_運命鑑定書_見本7枚.pdf" data-server-pdf="unmei"><span class="pdf-icon" aria-hidden="true">PDF</span>PDF見本をダウンロードする（表紙＋全6枚）</a>
+</div>
+<p class="center sample-pdf-status" data-server-pdf-status role="status" aria-live="polite"></p>
+<p class="center">WEB鑑定ページの形で読みたい方は、WEB見本へどうぞ。<br><a href="sample-unmei-web.html#sample-unmei-web">WEB見本を見る ›</a></p>
 </section>
+<section class="frame" id="sample-unmei-pdf-sheets">
+<span id="sample-unmei"></span>
+<h2 class="sample-h2"><span class="pdf-icon" aria-hidden="true">PDF</span>超詳細・個別運命鑑定書 PDF見本<span class="sample-h2-sub">表紙＋全6枚を画面で見る</span></h2>
+<p class="sample-disclaimer">下記はPDF見本（表紙＋全6枚）を画面でご覧いただく形でございます。お使いの端末やブラウザにより、表示やデザインが変わることがありますので、正確な仕上がりは上のPDF見本をダウンロードしてご確認くださいませ。WEB鑑定ページの形の見本は<a href="sample-unmei-web.html#sample-unmei-web">WEB見本</a>をご覧ください。</p>
+<p class="sample-note"><strong>これは見本でございます。</strong><br>占い師・祭 紅蝶本人の命盤（女性・A型・●●県）でお作りした鑑定書を、購入者さまにお渡しする形のまま、表紙＋全6枚公開いたします。生年月日・出生時刻の部分は、わかりやすく伏せ字（●）にしております。<br>※見本のため、年齢などの表示は架空の想定でございます。あなたの鑑定書は、あなたの命盤に刻まれた星々から、あなただけの内容でお作りいたします。</p>
+<div id="sample-root"><div class="a4-doc" data-resize-fit="1" data-font-fit="1"><section class="a4-page a4-cover-page" data-page="cover" id="sample-unmei-cover"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><div class="a4-cover-inner"><p class="a4-cover-brand-small">中国式超本格占い</p><p class="a4-cover-brand">紫微斗数JAPAN</p><p class="a4-cover-rule" aria-hidden="true"></p><h2 class="a4-cover-title">超詳細・個別<br>運命鑑定書</h2><p class="a4-cover-catch-top">全ての運命が映された全宿命の鏡</p><p class="a4-cover-sub">紫微斗数全12宮＆10年転機リスト</p><img class="a4-cover-emblem" src="pdf-emblem.jpg" alt="龍鳳八卦紋の八角鏡エンブレム"><p class="a4-cover-meta"><span>鑑定証番号：SB-0000-0000（見本）</span><span>発行日：2026.12.28</span></p><div class="a4-cover-signrow"><p class="a4-cover-sign"><span>紫微斗数鑑定師</span>祭 紅蝶</p><div class="a4-cover-seal" role="img" aria-label="紫微斗JAPANの印"></div></div></div><div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p1 a4-tight" data-page="1" id="sample-unmei-1" style="--a4-scale: 0.52;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div>
+  <h3>八角鏡に映る、あなたの命盤</h3>
+  <figure class="mirror-fig"><img class="mirror" src="sample-mirror.webp" alt="八角鏡・命盤画像" loading="lazy" decoding="async"></figure>
+  <p>数ある占術の中から、帝王学・秘伝の占術として受け継がれてきた紫微斗数に辿り着かれたあなたは、星の理（ことわり）を読み解く高い知性と審美眼をお持ちの特別な方でございます。ここからは、あなたの命盤に刻まれた十二宮すべてを、余すところなくお伝えいたします。</p>
+  <p>旧暦●●●●年●月●日生まれ（2026年12月28日現在 37歳・満年齢）。命主は武曲、身主は天同でございます。</p><p class="center"><span class="chip">金四局 ／ 命宮：未 ／ 納音：●●●</span></p><p>五行の巡りは金四局でございます。金の気は、決断と収穫の象徴でございます。磨かれるほど輝きを増し、勝負どころで実りを掴む力が際立ちます。命宮は未の宮に座し、未の宮は、包容と実りの場所でございます。納音は●●●で、生まれ持った気質の色を示します。</p>
+  <p><strong>四化の宿り</strong>：太陽化権（疾厄宮）、巨門化禄（疾厄宮）、文昌化忌（疾厄宮）、文曲化科（交友宮）。化禄は恵み、化権は力、化科は名声、化忌は課題を示し、宿る宮の領域にそれぞれの意味を与えます。ただし、化忌の宿る領域で焦って大きな勝負に出ることは厳禁です。星が整わぬ時期の決断は必ず裏目に出ます。迷わず手を引き、整える日に充てなさい。</p>
+  <div class="gogyo-graph" role="img" aria-label="五行の巡り"><h3>五行の巡り</h3><div class="bars"><div class="bar-row"><span>木の気</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span>2星</span></div><div class="bar-row"><span>火の気</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span>2星</span></div><div class="bar-row"><span>土の気</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span>3星</span></div><div class="bar-row"><span>金の気</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span>2星</span></div><div class="bar-row"><span>水の気</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>5星</span></div></div></div>
+  <div class="score-row">
+  <div class="score-box love"><span>恋愛運</span><strong>70</strong><small>点</small></div>
+  <div class="score-box work"><span>仕事運</span><strong>64</strong><small>点</small></div>
+  <div class="score-box money"><span>金運</span><strong>58</strong><small>点</small></div>
+  <div class="score-box late"><span>晩年運</span><strong>58</strong><small>点</small></div>
+  <div class="score-box total"><span>総合</span><strong>62</strong><small>点</small></div>
+  </div>
+  <section class="a4-sec a4-sec-one"><h3>一、総合運・生まれ持った宿命<span class="subtitle">――命宮と身宮が語る、あなたの設計図</span></h3>
+  <p>🔸 命宮は主星を持たない空宮であり、対宮（遷移宮）の『武曲・貪狼』の影響を受けてお読みいたします。生まれ持った宿命と性分の領域では、財と実行力の星・武曲の影響を受けるあなたは、真面目で頼りがいのある人でございます。約束を守り、結果で示す誠実さが魅力です。言葉が率直な分、柔らかい言い方を意識すると運が開けます。多才で好奇心旺盛、人生を楽しむ力にあふれた人でございます。人を惹きつける華やかさがあり、恋愛でも仕事でも刺激を求めます。あれこれ手を広げすぎず、一つを極めると大きく花開きます。この宮のキーワードは「財の星と欲望の星」。数字と実務を制し、決めた道をやり抜く才。宮の干支は乙未で、土の気が星の力に着実に積み重なる色を与えます。副星として地劫も同宮し、波乱を乗り越える力があり、逆境で真価を発揮します。巡りの波を味方につけることが、この宮の開運の要となります。</p>
+  <p>身宮は官禄宮に位置し、天府が宿ります。キーワードは「蔵の星」。命宮が「生まれ持った設計図」なら、身宮は「人生後半に実を結ぶ姿」でございます。仕事・天職・成功の法則の領域に、その実りが現れます。</p>
+  <p>つまり、あなたは誠実で頼りがいがあり、行動で示す優しさと、貪狼の「欲望の星」を備えた方でございます。恋愛では言葉よりも行いで愛を示し、共に生活を築ける相手を求めます。この性質は恋愛だけでなく、仕事や人間関係のあらゆる場面で、あなただけの色として現れます。</p>
 
+  <div class="ryunen-box"><h4>流年運（今年と来年の主な運勢の流れ）<span class="subtitle">――二年の主題と、具体的な心がけ</span></h4><p>流年運とは、一年ごとに巡ってくる運勢の流れのことでございます。生まれ持った命盤に、その年の星の巡りが重なって「今年の主題」が決まります。主題に沿って動く年は追い風が吹き、逆らう年は空回りしやすくなります。今年と来年の二年分を並べてお読みください。</p><p class="ryunen-year"><strong>今年（2026年・丙午）は、</strong><br>流年命宮が兄弟宮に重なる年で、身近な仲間との連携が一年の主題となります。具体的には、旧友や同僚へ近況を伝える連絡を月に一度は入れることが開運の鍵でございます。恵みの化禄天同は交友宮に宿りますので、人の輪と紹介の縁の場面では思い切って動いてよろしい年。反対に試練の化忌廉貞が宿る福徳宮では、楽しみを後回しにし続けることは厳禁です。約束や契約は文書に残し、確認を二重になさい。金四局と流年午宮の火は相剋で、葛藤を越えた分だけ伸びしろが開く鍛錬の巡りでございます。</p><p class="ryunen-year"><strong>来年（2027年・丁未）は、</strong><br>流年命宮が命宮に重なる年で、自分の軸と生き方が一年の主題となります。具体的には、自分の名前で始める小さな挑戦を一つ決め、朝にその日の優先順位を定めることが開運の鍵でございます。恵みの化禄太陰は交友宮に宿りますので、人の輪と紹介の縁の場面では思い切って動いてよろしい年。反対に試練の化忌巨門が宿る疾厄宮では、無理な夜更かしと、不調の放置は厳禁です。約束や契約は文書に残し、確認を二重になさい。金四局と流年未宮の土は相生で、動くほど次の流れが生まれる育ちの巡りでございます。今年の主題に丁寧に向き合うほど、来年の巡りは穏やかに開けてまいります。</p></div>
+  </section><div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p2 a4-tight" data-page="2" id="sample-unmei-2" style="--a4-scale: 0.655;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><h3>特別な星の組み合わせ<span class="subtitle">――あなたの命盤に現れた格局</span></h3><p class="kaku-intro"><strong>特別格が現れたあなたには、特殊な才能や能力など、通常の人物には現れない力を秘めております。</strong><br>格局とは、星々が偶然ではなく必然の形を成した証でございます。50万通り以上の星配置の中でも、古典が名を付けて語り継いできた組み合わせは、ごく限られた命盤にだけ現れます。あなたの命盤には、その特別な星の組み合わせが4件刻まれておりました。一つひとつが、あなたの才能の在り処と、人生の要所で力を発揮する場面を教えてくれます。どうか、ご自身の力を疑わずにお読みください。星は、あなたにしかできない役目を用意しております。</p><div class="a4-kaku-grid"><article class="special-kaku-card kaku-good kaku-img-03"><h3><span class="special-kaku-badge">特殊格</span>紫殺格（夫妻宮）</h3><p>皇帝の星・紫微と将軍の星・七殺が同宮する、非常に強い配置でございます。古来「武后格」とも呼ばれ、中国史上唯一の女帝・則天武后（武則天、624〜705年。唐の高宗の皇后を経て自ら皇帝に即位し、武周を建てた人物）の命盤に刻まれたと伝えられる配置でございます。権威と決断力を併せ持ち、組織を率いる力は格別です。その分、周囲との衝突は厳禁です。平穏な日々では、その力は眠ったままかもしれません。けれど危機や混乱の只中に放り込まれたとき、あなたは誰よりも速く決断し、誰よりも強く人を率います。則天武后がそうであったように、逆境こそが玉座への階段となる、劇的な運命の持ち主でございます。</p><p>この格の才能は、混乱の中でこそ冴える決断力と、人を率いる威厳でございます。開運の心得は、力を振るう場面を選ぶことでございます。日常の小さな争いに力を使わず、人生の要所に温存しなさい。その一点突破が、玉座への道を開きます。</p></article><article class="special-kaku-card kaku-good kaku-img-06"><h3><span class="special-kaku-badge">特殊格</span>同陰格（交友宮）</h3><p>福の星・天同と月の星・太陰が同宮する、穏やかで恵まれた配置でございます。人に愛され、家庭や日常の幸せに恵まれる命盤とされます。派手な成功譚とは無縁に見えて、あなたの人生には静かな幸福が満ちていきます。誰かの優しさに救われ、家庭や日常の温もりが運気を育てるのでございます。月明かりのように穏やかなその輝きは、年月とともに周囲の人々をも照らし、かけがえのない縁を結びます。</p><p>この格の才能は、人を和ませ、日常の中に幸せを見つける感性でございます。開運の心得は、住まいと食卓を整え、身近な縁を大切にすることでございます。穏やかな日々の積み重ねが、やがて大きな福となって返ってまいります。</p></article><article class="special-kaku-card kaku-good kaku-img-17"><h3><span class="special-kaku-badge">特殊格</span>府相朝垣格（命宮の三方四正）</h3><p>蔵の星・天府と宰相の星・天相が揃う、王道・安定の吉格でございます。衣食住や経済基盤に恵まれ、周囲からの厚い信頼を集めて、着実に財産と地位を築いていきます。蔵を守る天府と、政を整える天相が揃う姿は、堅固な城に優秀な宰相が仕える光景そのものです。あなたの人生は、着実な蓄えと周囲の信頼によって守られます。派手さはなくとも、危機のときにこそ真価を発揮する、王道の強さを持っています。</p><p>この格の才能は、蓄えと信頼で人生の城を築く、王道の堅実さでございます。開運の心得は、形に残る資産と、長く付き合える人間関係を育てることでございます。危機の時にこそ真価を発揮する、揺るがぬ強さでございます。</p></article><article class="special-kaku-card kaku-bad kaku-img-23"><h3><span class="special-kaku-badge">特殊格</span>命無正曜格（命宮）</h3><p>命宮に主星が入らない空宮の配置でございます。自分の色に固執せず、環境や相手の求めに合わせて自在に変化できる、高い柔軟性と適応力の持ち主でございます。対宮・遷移宮の星の力を引き出して活躍する方でございます。主星を持たない命宮は、空の器のように何にでもなれる可能性を秘めています。環境や出会う相手によって姿を変え、どんな場でも自分の居場所を作れる柔軟さが武器です。その自由さこそが、型にはまらない人生の物語を紡ぎます。</p><p>この格の才能は、空の器のように何にでもなれる柔軟さと適応力でございます。開運の心得は、環境や出会う相手の力を素直に借りることでございます。型にはまらぬ自由さこそが、あなただけの物語を紡いでまいります。</p></article></div>
+  <p>命宮に主星を持たない空宮であり、対宮（遷移宮）の『武曲・貪狼』の影響を強く受ける女性は、古い読み方では「強すぎる」と言われた配置でございます。しかし現代では、仕事や人生を自分の力で切り開く女性の星として、むしろ大きな強みとお読みいたします。対等に歩める相手を選ぶことで、その強さは魅力として輝きます。</p><p>A型の几帳面さと気配りが、星の巡りを安定させる力になります。計画的に進めることで運気が整います。</p>
+  <div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p3 a4-tight" data-page="3" id="sample-unmei-3" style="--a4-scale: 0.565;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><section class="a4-sec"><h3>二、仕事・天職・成功の法則<span class="subtitle">――官禄宮が示す、輝ける場所と勝ち方</span></h3>
+  <p class="money-score bg-work">仕事運スコア<span>64<small>点</small></span></p>
+  <p>🔸 官禄宮を見れば、天府の姿が浮かび上がります。仕事・天職・成功の法則の領域では、官禄宮の天府は、管理職・金融・不動産・公務員など、基盤を守る仕事に向く配置でございます。組織の中で信頼を積み重ね、要の立場を任されやすいでしょう。着実な仕事ぶりが、安定した出世につながります。この宮のキーワードは「蔵の星」。守り、蓄え、信頼を積み上げる堅実の才。宮の干支は己亥で、水の気が星の力にしなやかに巡る色を与えます。副星として天馬と火星も同宮し、移動や変化の中で運が開け、動くほど好機が訪れます。また、情熱的で瞬発力がありますが、熱くなりすぎには慎みが求められます。天府は輝度「得」で、力を得て、安定して働きます。この宮の力は、日常の小さな選択の積み重ねで大きく育ちます。</p>
+  <p><strong>天職</strong>として向いているのは、金融、経理、技術職、職人、軍・警察など、実務と専門性の仕事でございます。星の性質に合った場を選ぶことが、遠回りに見えて最短の道となります。</p>
+  <p><strong>成功の法則</strong>は、数字と結果で示し、約束を守り抜くことでございます。反対に、言葉が率直すぎて誤解を招くことは厳禁です。この二つを守り抜くことで、仕事運の巡りは大きく変わってまいります。</p>
+
+  </section><section class="a4-sec"><h3>三、金運・財を築くルート<span class="subtitle">――財帛宮が示す、お金との付き合い方</span></h3>
+  <p class="money-score bg-money">金運スコア<span>58<small>点</small></span></p>
+  <p>🔸 財帛宮の星辰を司るのは天相でございます。金運・財を築くルートの領域では、信頼が仕事を呼び、安定した収入につながる金運でございます。人のために動くことが巡り巡って財となります。保証人や連帯責任など、人のお金の責任は慎重に。お金の流れを見える化すると安定します。この宮のキーワードは「宰相の星」。全体の調和を取り、信頼を集める調整の才。宮の干支は辛卯で、木の気が星の力に伸びやかに育つ色を与えます。副星として地空も同宮し、発想が自由で独創的ですが、形に残す工夫が鍵です。天相は輝度「陥」で、力を抑えられていますが、経験を重ねるほどに輝きを取り戻します。星の示す方向へ素直に進むことで、運気は静かに開けていきます。</p>
+  <p>堅実な積み立てと専門技術による収入が最も安定します。金運を良くする行動は、収入の柱を一つに絞らず、星の示す稼ぎ方を軸に小さな副収入を育てることでございます。</p>
+  <p>感情で財布の紐を緩めることは厳禁です。良い行動は、毎月の蓄えを先に確保し、残りで楽しむ習慣でございます。これらを一年続ければ、金運スコアは75点ほどまで伸びる巡りとなります。</p>
+
+  </section><section class="a4-sec"><h3>四、恋愛・結婚・パートナー像<span class="subtitle">――夫妻宮が示す、縁の形と愛され方</span></h3>
+  <p class="money-score bg-love">恋愛運スコア<span>70<small>点</small></span></p>
+  <p>🔸 夫妻宮を映す星は紫微・七殺。この配置が、あなたの巡りの色を決めるのでございます。恋愛・結婚・パートナー像の領域では、紫微が夫妻宮にあると、品格があり頼りがいのあるパートナーに惹かれます。相手は仕事でも家庭でも主導権を持ちたがる方でございます。互いの立場を尊重し合えば、格の高い夫婦関係を築けます。恋愛は情熱的で一途、惹かれたら一直線に進む配置でございます。束縛を嫌い、対等に歩める相手を求めます。結婚は焦らず、自分の基盤が整ってからが吉。相手の自由を尊重し合える関係なら、長く熱い絆を育てられます。この宮のキーワードは「帝王の星と将軍の星」。人を束ね、場の格を引き上げる統率の才。宮の干支は癸巳で、火の気が星の力に明るく広がる色を与えます。副星として左輔も同宮し、周囲の助けに恵まれ、支えられながら力を発揮します。紫微は輝度「旺」で、輝きが強く、力強く働きます。七殺は輝度「平」で、穏やかに均され、静かに働きます。この配置は、焦らず育てるほどに実を結ぶ巡りです。</p>
+  <p>あなたご自身の佇まいとしては、引き締まった体つきで、凛とした佇まいが魅力の傾向でございます。お相手が惹かれるのは、まさにこの雰囲気と佇まいでございます。無理に飾らずとも、星の色が自然と魅力として表れる方でございます。</p>
+  <p>恋愛の進み方としては、言葉よりも行いで愛を示し、共に生活を築ける相手を求めます。具体的な恋愛期は、大限や流年が夫妻宮に巡る時期に訪れやすく、その頃の出会いは結婚へ進みやすい縁となります。焦って縁を定めることは厳禁です。流れの整った刻の出会いを大切になさい。</p>
+  <p>結婚に向いたパートナーは、あなたの性質を理解し、対等に歩める方でございます。結婚後の生活では、感謝を言葉にすることと、二人の時間を意識して作ることが、仲良くいるための何よりの秘訣でございます。日常の小さな約束を守り合うほど、二人の縁は深まってまいります。</p>
+
+  </section><div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p4 a4-tight" data-page="4" id="sample-unmei-4" style="--a4-scale: 0.685;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><h3>五、健康・対人・その他8宮のワンポイント鑑定<span class="subtitle">――残りの宮が語る、日常の巡り</span></h3>
+  <div class="a4-point-grid"><p class="point-item"><strong>◆ 兄弟宮――兄弟姉妹・身近な仲間との縁</strong><br>兄弟宮は主星を持たない空宮であり、対宮（交友宮）の『天同・太陰』の影響を受けてお読みいたします。兄弟姉妹・身近な仲間との縁の領域では、天同の影響は、兄弟姉妹や身近な仲間との関係が和やかであることを示します。争いごとを好まず、場を和ませる役割を自然に担います。頼られると断れないところがあるので、自分の時間も大切にすると、関係はさらに長続きします。太陰の影響は、兄弟姉妹や身近な仲間との関係が静かで穏やかな配置でございます。特に女性の身近な存在との縁が深く、支え合える関係を築けます。言葉少なでも心が通じ合う、温かい絆に恵まれます。副星の天魁により、目上や年長者からの引き立てに恵まれます。鍵となる星の色は「福の星」です。</p><p class="point-item"><strong>◆ 子女宮――子ども・後進・楽しみとの縁</strong><br>子女宮には天機・天梁が宿ります。子ども・後進・楽しみとの縁の領域では、天機が子女宮にあると、子どもや後進は好奇心旺盛で、学ぶことを心から愛しておられます。あなたも一緒に楽しみながら育てる方でございます。飽きっぽさを責めず、興味の芽を摘まないことが大切です。子どもや後進とは、温かく見守る関係になりやすい配置でございます。教え育てることに向いていて、若い世代から慕われます。趣味や楽しみも、誰かと分かち合うことで喜びが倍増します。干渉しすぎず、そっと背中を押す関わり方が合っています。鍵となる星の色は「知恵の星」です。</p><p class="point-item"><strong>◆ 疾厄宮――健康・心身の整え方</strong><br>疾厄宮の巡りは太陽・巨門が司っております。健康・心身の整え方の領域では、太陽が疾厄宮にあると、活力に満ちていますが、無理をすると目や心臓まわりに負担が出やすい傾向です。強い日差しや睡眠不足には注意しなさい。定期的な休息が健康を守ります。ストレスが胃腸や喉、口腔に現れやすい配置でございます。考えすぎて眠れなくなることもあります。言葉で発散する場を持ち、規則正しい食事と睡眠を心がけなさい。無理のない習慣が何よりの薬です。副星の文昌により、学びと文書の才能が光り、資格や知識が武器になります。四化の巡りでは、太陽が化権を受け、力と主導権が強まります。また、巨門が化禄を受け、恵みと財の巡りが集まります。また、文昌が化忌を受け、課題と向き合うことで大きく育ちます。鍵となる星の色は「光明の星」です。</p><p class="point-item"><strong>◆ 遷移宮――外の世界・移動・出会いの運</strong><br>あなたの命盤の中で遷移宮に位置するのは武曲・貪狼でございます。外の世界・移動・出会いの運の領域では、武曲が遷移宮にあると、外の世界で実力を認められ、仕事の移動が運を開きます。知らない土地でも地道に信頼を積み上げられます。約束を守る姿勢が、どこでも評価されます。外の世界でこそ輝く星でございます。旅行や出張、新しい環境で良い出会いに恵まれます。人当たりの良さが評価され、遠方との縁が仕事や恋愛の好機を運んできます。一歩外へ出る勇気が運を開きます。鍵となる星の色は「財の星」です。</p><p class="point-item"><strong>◆ 交友宮――友人・部下・人脈の巡り</strong><br>天同・太陰が交友宮に宿る命盤でございます。その意味を、ここにお明かしいたします。友人・部下・人脈の巡りの領域では、交友宮の天同は、友人や部下との関係が穏やかで、争いの少ない人脈に恵まれる配置でございます。誰とでも分け隔てなく付き合えるため、自然と人が集まります。ただし、流されやすい面もあるので、付き合う相手は選ぶことも大切です。交友宮の太陰は、友人や部下との関係が穏やかで、女性の仲間との縁が深い配置でございます。大人数よりも、少数の信頼できる相手との付き合いが心地よいでしょう。細やかな気配りが、静かな信頼を集めます。副星の文曲により、芸術的感性と表現力に恵まれ、言葉で人を動かします。四化の巡りでは、文曲が化科を受け、名声と学びの縁が開きます。鍵となる星の色は「福の星」です。</p><p class="point-item"><strong>◆ 田宅宮――住まい・家庭の基盤・不動産運</strong><br>田宅宮は主星を持たない空宮であり、対宮（子女宮）の『天機・天梁』の影響を受けてお読みいたします。住まい・家庭の基盤・不動産運の領域では、天機の影響を受けると、住まいや引っ越しに変化が多く、環境を変えることで運が動きます。家の中の模様替えも開運につながります。不動産の契約は、条件をよく確認してから進めなさい。住まい運は安定していて、落ち着ける家に恵まれやすい配置でございます。実家や家族との縁も深く、不動産を持つことで安心感が増します。古い家や歴史のある土地とも相性が良く、住環境を整えることが運気アップにつながります。副星の擎羊により、勢いと勝負強さがありますが、衝突には慎みが求められます。鍵となる星の色は「知恵の星」です。</p><p class="point-item"><strong>◆ 福徳宮――心の豊かさ・趣味・精神の安らぎ</strong><br>福徳宮に座するのは廉貞・破軍でございます。心の豊かさ・趣味・精神の安らぎの領域では、福徳宮の廉貞は、趣味や楽しみに情熱を注ぎ、心を満たす配置でございます。没頭できる対象があると精神が安定し、人生が豊かになります。のめり込みすぎて生活の均衡を崩さないよう、ほどほども大切です。心は常に新しい刺激を求め、現状維持が苦手な配置でございます。趣味や学びを絶やさないことで精神が安定します。晩年も若々しく、挑戦を続ける人生になります。時には静かに自分と向き合う時間も大切です。副星の右弼により、陰で支えてくれる存在が現れやすく、縁に助けられます。鍵となる星の色は「情熱の星」です。</p><p class="point-item"><strong>◆ 父母宮――目上・親・学びとの縁</strong><br>父母宮は主星を持たない空宮であり、対宮（疾厄宮）の『太陽・巨門』の影響を受けてお読みいたします。目上・親・学びとの縁の領域では、太陽の影響を受けると、親や目上は明るく活動的で、あなたを応援してくれる存在でございます。特に父親的な存在との縁が強いでしょう。素直に感謝を伝えることで、引き立てが増えます。親や目上とは意見の相違が起きやすい配置ですが、知的な刺激を与え合う関係でございます。反発するより、話し合いで理解を深める姿勢が、引き立て運を呼びます。感謝の言葉が縁を強くします。副星の陀羅により、粘り強さがある反面、物事が長引きやすい面もあります。鍵となる星の色は「光明の星」です。</p></div>
+
+  <div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p5 a4-tight" data-page="5" id="sample-unmei-5" style="--a4-scale: 0.61;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><h3>六、人生全体の大限バイオリズム<span class="subtitle">――生まれてから晩年まで、十年ごとの転機と開運アクション</span></h3>
+  <p class="money-score bg-late">晩年運スコア<span>58<small>点</small></span></p>
+  <p>晩年の巡りは福徳宮が示します。廉貞・破軍が宿り、キーワードは「情熱の星」でございます。年齢を重ねるほど心の豊かさが増し、穏やかな晩年へ向かう命盤でございます。若い頃の積み重ねが、晩年の安らぎとして実を結びます。</p>
+  <p class="graph-legend"><span class="lg-love">■ 恋愛運</span> <span class="lg-money">■ 金運</span> <span class="lg-all">■ 全体運</span></p>
+  <img src="sample-biorhythm.webp" alt="人生全体の大限バイオリズム（恋愛運・金運・全体運の波）" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; margin: 0px auto;">
+  <div class="table-wrap"><table class="decade-table decade-table-h" style="table-layout:fixed;width:100%"><colgroup><col style="width:11%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"><col style="width:7.417%"></colgroup><tbody><tr class="decade-row-0"><th>年齢（歳）</th><td>4〜13</td><td>14〜23</td><td>24〜33</td><td class="now">34〜43</td><td class="">44〜53</td><td>54〜63</td><td>64〜73</td><td>74〜83</td><td>84〜93</td><td>94〜103</td><td>104〜113</td><td>114〜123</td></tr><tr class="decade-row-1"><th>大限の宮</th><td>命宮</td><td>父母宮</td><td>福徳宮</td><td class="now">田宅宮</td><td class="">官禄宮</td><td>交友宮</td><td>遷移宮</td><td>疾厄宮</td><td>財帛宮</td><td>子女宮</td><td>夫妻宮</td><td>兄弟宮</td></tr><tr class="decade-row-2"><th>主星</th><td>空宮（武曲・<wbr>貪狼）</td><td>空宮（太陽・<wbr>巨門）</td><td>廉貞・<wbr>破軍</td><td class="now">空宮（天機・<wbr>天梁）</td><td class="">天府</td><td>天同・<wbr>太陰</td><td>武曲・<wbr>貪狼</td><td>太陽・<wbr>巨門</td><td>天相</td><td>天機・<wbr>天梁</td><td>紫微・<wbr>七殺</td><td>空宮（天同・<wbr>太陰）</td></tr><tr class="decade-row-3"><th>恋愛</th><td>50%</td><td>50%</td><td>80%</td><td class="now">55%</td><td class="">50%</td><td>60%</td><td>60%</td><td>60%</td><td>50%</td><td>55%</td><td>85%</td><td>55%</td></tr><tr class="decade-row-4"><th>金運</th><td>50%</td><td>50%</td><td>50%</td><td class="now">85%</td><td class="">80%</td><td>60%</td><td>60%</td><td>60%</td><td>80%</td><td>55%</td><td>55%</td><td>55%</td></tr><tr class="decade-row-5"><th>全体</th><td>75%</td><td>50%</td><td>50%</td><td class="now">55%</td><td class="">75%</td><td>60%</td><td>85%</td><td>60%</td><td>50%</td><td>55%</td><td>55%</td><td>55%</td></tr></tbody></table></div>
+  <div class="a4-decade-grid"><p class="decade-item"><strong>◆ 4〜13歳：命宮の大限</strong>（空宮であり、対宮（遷移宮）の『武曲・貪狼』の影響を受ける配置）。生まれ持った宿命と性分が中心テーマとなります。自分自身の在り方を見つめ直し、生き方の軸を定める十年です。本来の性質を磨くほど、運の巡りは力強くなります。開運の鍵は、数字と結果で示し、約束を守り抜くことです。</p><p class="decade-item"><strong>◆ 14〜23歳：父母宮の大限</strong>（空宮であり、対宮（疾厄宮）の『太陽・巨門』の影響を受ける配置）。目上・親・学びとの縁が中心テーマとなります。目上の人や先輩との縁、学び直しがテーマとなる十年です。素直に教えを受ける姿勢が、道を開きます。開運の鍵は、明るく発信し、人を照らす役割を引き受けることです。</p><p class="decade-item"><strong>◆ 24〜33歳：福徳宮の大限</strong>（廉貞・破軍）。心の豊かさ・趣味・精神の安らぎが中心テーマとなります。心の豊かさと楽しみを味わう十年です。趣味や学びに時間を使うほど、人生の満足度が上がります。開運の鍵は、情熱を注げる対象を絞り、徹底的に磨くことです。</p><p class="decade-item now"><strong>◆ 34〜43歳：田宅宮の大限</strong>（空宮であり、対宮（子女宮）の『天機・天梁』の影響を受ける配置）。住まい・家庭の基盤・不動産運が中心テーマとなります。住まいや家庭の基盤を整える十年です。暮らしの環境を良くすることが、心の安定と財の守りにつながります。開運の鍵は、情報を集めて計画を立て、柔軟に方向転換することです。今まさにこの大限の中におられます。</p><p class="decade-item"><strong>◆ 44〜53歳：官禄宮の大限</strong>（天府）。仕事・天職・成功の法則が中心テーマとなります。仕事で実績を積み、社会的な立場を築く十年です。責任を引き受けるほど、評価と収入がついてきます。開運の鍵は、蓄えと仕組みを作り、着実に積み上げることです。今まさにこの大限の中におられます。</p><p class="decade-item"><strong>◆ 54〜63歳：交友宮の大限</strong>（天同・太陰）。友人・部下・人脈の巡りが中心テーマとなります。人脈が広がり、紹介や協力の縁に恵まれる十年です。誰と組むかを見極める眼が、成果を分けます。開運の鍵は、楽しみながら続けられる環境を選ぶことです。</p><p class="decade-item"><strong>◆ 64〜73歳：遷移宮の大限</strong>（武曲・貪狼）。外の世界・移動・出会いの運が中心テーマとなります。外の世界へ出て、新しい出会いと経験を重ねる十年です。移動や環境の変化が、運の扉を開きます。開運の鍵は、やはり数字と結果で示し、約束を守り抜くことです。</p><p class="decade-item"><strong>◆ 74〜83歳：疾厄宮の大限</strong>（太陽・巨門）。健康・心身の整え方が中心テーマとなります。体と心の声に耳を澄まし、無理のない生活リズムを作る十年です。健康への投資が、後半生の大きな財産となります。開運の鍵は、やはり明るく発信し、人を照らす役割を引き受けることです。</p><p class="decade-item"><strong>◆ 84〜93歳：財帛宮の大限</strong>（天相）。金運・財を築くルートが中心テーマとなります。お金との付き合い方を整え、財の柱を太くする十年です。収入の形を見直し、蓄えの習慣を作る好機となります。開運の鍵は、調整力と誠実さで信頼を積み重ねることです。</p><p class="decade-item"><strong>◆ 94〜103歳：子女宮の大限</strong>（天機・天梁）。子ども・後進・楽しみとの縁が中心テーマとなります。子どもや後輩、創作や趣味の実りがテーマとなる十年です。育てる喜びが、そのまま自分の成長へ返ってきます。開運の鍵は、やはり情報を集めて計画を立て、柔軟に方向転換することです。</p><p class="decade-item"><strong>◆ 104〜113歳：夫妻宮の大限</strong>（紫微・七殺）。恋愛・結婚・パートナー像が中心テーマとなります。パートナーとの関係や、深い縁がテーマとなる十年です。相手と向き合う時間を大切にするほど、人生の土台が安定します。開運の鍵は、責任ある立場を引き受け、全体を見渡して決断することです。</p><p class="decade-item"><strong>◆ 114〜123歳：兄弟宮の大限</strong>（空宮であり、対宮（交友宮）の『天同・太陰』の影響を受ける配置）。兄弟姉妹・身近な仲間との縁が中心テーマとなります。身近な仲間との縁が運を左右する十年です。信頼できる人との関係を丁寧に育てることが、思わぬ助けを呼びます。開運の鍵は、やはり楽しみながら続けられる環境を選ぶことです。</p></div>
+  <p class="note">※100歳以降は、命盤の巡りが一巡し、福徳宮の穏やかな気が人生全体を包む時期でございます。長寿の星の恵みを受け、心豊かに過ごす晩年でございます。</p>
+
+  <div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section><section class="a4-page a4-p6 a4-tight" data-page="6" id="sample-unmei-6" style="--a4-scale: 0.52;"><div class="a4-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="m t"></i><i class="m b"></i><i class="m l"></i><i class="m r"></i></div><section class="a4-sec"><h3>七、総合スコア<span class="subtitle">――命盤全体の巡りと、伸びしろ</span></h3>
+  <p class="money-score bg-total">総合スコア<span class="total-score-line"><span class="score-before">62<small>点</small></span><span class="score-arrow">→</span><em class="max-score">79<small>点</small></em></span><span class="score-note">努力と心がけで、ここまで伸びる巡りでございます</span></p>
+  <p>総合スコアは、命宮・官禄宮・財帛宮・夫妻宮・福徳宮の巡りを合わせた、あなたの命盤全体の力でございます。62点という数字は、派手さよりも積み重ねで実を結ぶ、堅実な命盤であることを示しております。されど、これは宿命の上限ではございません。矢印の先の79点は、日々の暮らしの中で星の巡りを味方につけたとき、あなたが届きうる姿でございます。</p>
+  <p>あなたの命盤で最も力強く巡るのは、夫妻宮――パートナーや身近な人との縁でございます。この領域は、日常の場面で申せば「力を入れずとも自然と上手くいく場所」でございます。朝起きて身支度を整えるひととき、仕事の合間の何気ない会話、休日にほっと一息つく時間。そのような当たり前の営みの中で、パートナーや身近な人との縁に関する物事は不思議と流れに乗り、周囲からも頼られる場面が増えてまいります。迷ったときは、まずこの強い巡りの領域から手をつけること。それが、運気の歯車を回し始める確かな一歩となります。</p>
+  <p>反対に、伸びしろが最も大きいのは財帛宮――お金の巡りでございます。ここは「意識して整えるほど、見返りが大きい場所」でございます。たとえば、予定を詰め込みすぎて疲れを溜めてしまう日、財布の中身を確認せずに買い物をしてしまう日、身近な人への一言を後回しにしてしまう日。そのような小さな綻びが重なると、この宮の巡りは静かに滞ってまいります。逆に言えば、暮らしの小さな整えを続けるだけで、滞りはほどけ、総合スコア全体を押し上げる原動力へと変わるのでございます。</p>
+  <p>星の巡りは、大きな決断の場面だけで働くものではございません。食事をゆっくり味わうこと、住まいの空気を入れ替えること、眠る前に一日の出来事を振り返ること。そのような生活の土台が整うほど、命盤の力は日常の中で発揮されやすくなります。パートナーや身近な人との縁の強みを活かしながら、お金の巡りを少しずつ整えていく。その積み重ねが一年を経た頃、あなたの暮らしの景色は今とは違って見えるはずでございます。星は、歩く人の背を静かに押してまいります。</p>
+  </section><section class="a4-sec"><h3>開運アクションまとめ<span class="subtitle">――今日からできる、小さな一歩</span></h3>
+  <p>あなたの開運キーワードは「財の星」でございます。今日からできる一歩は、暮らしのリズムに沿って三つございます。朝は、数字と結果で示し、約束を守り抜くことを一日の目標に定めること。お金の巡りでは、給料日や収入の入る日に、使う前にまず蓄えへ回す「先取り」を習慣にすること。そして夜は、身近な人へ感謝の言葉を一つ届けてから眠ること。朝・収入の日・夜という三つの節目を整えるだけで、命盤に刻まれた力は味方につき、総合スコアは矢印の先へと伸びてまいります。</p>
+  <div class="a4-lucky-3col"><div class="lucky-card"><div class="swatch" style="background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),rgba(255,255,255,0) 46%),linear-gradient(145deg,rgb(241,234,222),#efe6d8 52%,rgb(131,127,119))" role="img" aria-label="人生のテーマカラー 真珠ホワイト の色見本"></div><div><h3>人生のテーマカラー<br><span class="lucky-dot" style="background:#efe6d8;border-color:rgb(120,115,108)" role="img" aria-label="人生のテーマカラー 真珠ホワイト"></span>真珠ホワイト</h3><p>対宮（遷移宮）の主星の五行から導いた、あなただけの人生のテーマカラーでございます。命盤から決まる一生変わらない色ですので、装いの主役として長くお使いください。その日の巡りに添える日替わりのサブカラーは、年間開運バイオリズム暦の日別カレンダーでお伝えいたします。品格と信頼を映す色でございます。大切な面会や挨拶の日に身につけなさい。</p></div></div><article class="lucky-card lucky-dir-card"><div class="lucky-compass-wrap"><div class="lucky-compass" role="img" aria-label="方位磁石（羅盤）。針は西を指しています"><svg class="compass-needle-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(270 50 50)"><polygon points="50,4 59,50 41,50" fill="#e0344e"></polygon><polygon points="50,96 59,50 41,50" fill="#cfd6e4"></polygon></g><circle cx="50" cy="50" r="8" fill="#d4af37" stroke="#6a4d00" stroke-width="2"></circle></svg></div><span class="compass-dir">西</span></div><div><h3>人生のラッキー方位<br>西 <span class="lucky-sub">／ 副方位 南西</span></h3><p>色に人生のテーマカラーがあるように、方位にも、あなたの命盤と響き合う「人生のラッキー方位」がございます。主方位は金四局の金から、副方位は命宮（未）の位置から導きました。羅盤の針が指す西は、実りと収穫の方位でございます。お金の判断や、成果を受け取る場面では西向きを意識しなさい。引っ越しや旅行先、デスクや寝具の向き、大切な面会の席選びなど、方位を選べる場面では、まず西を思い出してください。日々の小さな選択に方位の追い風を重ねることが、運の巡りを太くいたします。</p></div></article><article class="lucky-card lucky-num-card"><div class="lucky-number-medal" aria-hidden="true"><span>4</span><small>／7</small></div><div><h3>人生のラッキーナンバー<br>4 と 7</h3><p>数字にも、命盤と響き合う「人生のラッキーナンバー」がございます。あなたの金四局の数「4」を主数、命宮（未）の位置から導いた「7」を副数といたします。数字は毎日目に入るもの。日付や時刻、席の番号、暗証番号の並びなど、選べる場面でこの二つの数をそっと寄せるだけで、命盤の巡りと日常が響き合います。大切な決断の日取りや勝負どころの時刻にも、4と7の入る日・時刻を意識なさい。</p></div></article></div>
+  
+  <p>命盤は宿命の設計図でございますが、歩き方を選ぶのはあなたご自身でございます。進むべき時と待つべき時を見極め、星の巡りと共に人生をお紡ぎなさい。星の理を読み解く知性と審美眼をお持ちのあなたであれば、この鑑定書は必ずや人生の羅針盤となるでございましょう。</p>
+  </section><div class="sample-mark" aria-hidden="true"><span class="sample-mark-brand">紫微斗JAPAN</span><span class="sample-mark-main">見本サンプル</span></div></section></div></div>
+<p class="sample-note">ご覧いただいた見本と同じ分量・同じ豪華さで、あなたの命盤だけの鑑定書をお届けいたします。八角形の命盤をもとに映し出された約1万文字の特大ボリュームを、発行日と鑑定証番号を刻んだ表紙＋A4全6枚に納めた、紫微斗JAPANだけのオリジナル命盤鑑定書でございます。運命の星を映した鏡を、あなたの手に。</p>
+<p class="center"><a class="btn" href="paid.html#unmei">有料鑑定のご案内・お申し込みへ</a></p>
+</section>
+<section class="frame" id="sample-print-help">
+<h2 class="sample-h2">コンビニ印刷と、保存できない場合のご案内</h2>
+<div data-print-help-slot data-orientation="portrait"></div>
+<p>PDFが保存できない場合は、上に表示されるシートの画像をそのままご覧いただけます。ただし、サーバーの調子によりPDFを生成できないことがございますので、少し時間を置いて、もう一度お試しくださいませ。それでも保存できない場合は、<a href="paid.html#inquiry">有料鑑定のご案内ページのお問い合わせフォーム</a>からご連絡ください。PDF・jpgが開けず鑑定書データが入手できない場合は、購入者番号と専用URLを添えてご連絡ください。確認のうえ、PDFファイルをメールにてお送りいたします。メールはinfo@shibitojapan.comから送ります。迷惑メールのボックスに振り分けられていないか、アドレスの打ち間違えがないかなどご確認ください。</p>
+</section>
 </main>
 <p class="center to-top"><a class="btn ghost" href="#top">▲ ページ上部へ戻る</a></p>
-<nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="index.html">トップページ</a></li><li aria-current="page">カレンダー見本</li></ol></nav>
+<nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="index.html">トップページ</a></li><li><a href="paid.html">有料鑑定のご案内</a></li><li aria-current="page">サンプル鑑定書・見本</li></ol></nav>
 <footer>
 <p class="brand-declaration">紫微斗数は古来より占いの帝王学として、数千年という膨大な歳月をかけ中国の皇帝達に代々受け継がれた特別な占術です。50万通り以上の星配置から、あなた専用の人生の羅針盤を紐解きます。</p>
   <nav class="footer-map" aria-label="サイトマップ">
@@ -64,6 +451,6 @@ gtag('config', 'G-V6QJC72DJB');
   <p>鑑定は、人生の岐路に立つあなたの背を押すためのものです。医療・法律・投資など専門の判断は、各分野の専門家へご相談ください。</p>
   <p>© 中国式超本格占い 紫微斗JAPAN</p>
 </footer>
-<script src="app.js?v=20261229c"></script>
+<script src="app.js?v=20261229k"></script>
 </body>
 </html>
