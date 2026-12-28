@@ -285,14 +285,65 @@ function emptyPalacePhrase(chart,pal){
 }
 const HOUR_UNKNOWN_NOTE="※出生時間が不明な場合は標準時刻（午の刻）での算出となります。母子手帳などでお分かりになると、さらに精度が高まります。";
 function hourUnknownNote(ch){return ch.hourUnknown?`<p class="center muted">${HOUR_UNKNOWN_NOTE}</p>`:""}
-// 年間開運バイオリズム暦のメリットバッジ（共通部品）。
+// 年間開運バイオリズム暦の特長バッジ（共通部品）。
+// 鑑定書の特長バッジと同じ形式（横幅100%・絵文字左揃え・
+// 縦並び4件）で出す（2026-12-29）。
 // 無料鑑定結果の直下・有料案内・購入完了画面の相互案内で同じ
-// 3点（2名様分・13ヶ月分・専用URLでスマホ閲覧）を強調する。
+// 4点（2名様分・13ヶ月分・PDF保存印刷・専用URL）を強調する。
 // 公開用 app.js と有料側 app.js の両方に同じ内容を置く。
 function rekiMeritBadgesHtml(){
-  return `<ul class="reki-merits" aria-label="年間開運バイオリズム暦の特長"><li><span class="reki-merit-icon" aria-hidden="true">👥</span><span><strong>2名様分</strong>まで作成可能</span></li><li><span class="reki-merit-icon" aria-hidden="true">🌙</span><span><strong>13ヶ月分</strong>（購入月＋12ヶ月）</span></li><li><span class="reki-merit-icon" aria-hidden="true">📱</span><span><strong>専用URL</strong>でいつでもスマホ閲覧</span></li></ul>`;
+  return `<ul class="reki-merits paid-merits" aria-label="年間開運バイオリズム暦の特長"><li><span class="reki-merit-icon" aria-hidden="true">👥</span><span><strong>2名様分</strong>を作成できる</span></li><li><span class="reki-merit-icon" aria-hidden="true">🌙</span><span>購入月＋12ヶ月の計<strong>13ヶ月分</strong></span></li><li><span class="reki-merit-icon" aria-hidden="true">🖨️</span><span><strong>A4横1枚／月</strong>のPDF保存・印刷</span></li><li><span class="reki-merit-icon" aria-hidden="true">📱</span><span><strong>専用URL</strong>でいつでもスマホ閲覧</span></li></ul>`;
 }
-
+// 年間暦の誘導ボックス頭部（共通部品・2026-12-28）。
+// 黒地・横いっぱいの帯「13ヶ月分の美麗カレンダー」（ヶ月は小さく、
+// 白文字）→実際のカレンダー見本画像→画像の下に「2名様分」
+// （2は大きく、赤地に太い白の袋文字）→「家族やご友人と
+// お楽しみください」。無料結果下の導線・購入後/購入完了の
+// 相互案内・有料案内の年間暦節（静的コピー）で同じ形を使う。
+// 片方だけ直さないこと。公開用 app.js と有料側 app.js の
+// 両方に同じ内容を置く。
+function rekiFunnelHeadHtml(){
+  return `<div class="reki-funnel-head"><p class="reki-funnel-band">13<span class="rf-months">ヶ月</span>分の美麗カレンダー</p><figure class="reki-funnel-visual"><img src="paid-reki-pages.webp" alt="年間開運バイオリズム暦の実際のカレンダー見本3枚（7月・4月・8月）を重ね、バイオリズムの波とリボンのギフトボックスを添えた見本" loading="lazy" decoding="async"></figure><p class="reki-funnel-two"><span class="rf-two-num">2</span><span class="rf-two-unit">名様</span><span class="rf-two-bun">分</span></p><p class="reki-funnel-family">家族やご友人とお楽しみください</p></div>`;
+}
+// 有料導線ボックス（共通部品）。
+// 無料鑑定結果の下から有料案内へ誘導する箱は、この部品だけを使う。
+// 鑑定書と年間暦は同じ雰囲気の visual 型（見本ページを並べた画像＋
+// 大きな文字＋商品名を大きく）。年間暦は見本PDFから切り抜いた
+// 実際のカレンダー3枚（7月・4月・8月）を大きく重ね、
+// バイオリズムの波（総合運=緑・金運=金・勝負運=桃）と
+// ゴージャスなギフトボックスを添えた画像で、実物の良さと
+// 黒帯「13ヶ月分の美麗カレンダー」＋画像の下の「2名様分」で示す。
+// 架空のカレンダーは描かない。
+// 相性完全版だけ compact 型。
+// 枠は角丸＋金の二重枠。公開用 app.js と有料側 app.js の両方に
+// 同じ内容を置く。
+const PAID_FUNNEL={
+  unmei:{kind:"visual",href:"paid.html#unmei",kicker:"超詳細・個別運命鑑定書",
+    img:"paid-report-pages.webp",alt:"超詳細・個別運命鑑定書の表紙と本文ページを並べた見本",
+    big:'<span class="pf-yellow">圧巻</span><span class="pf-red">1万文字</span><span class="pf-yellow">超え</span>',
+    lead:"十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書",
+    title:"紫微斗数 全12宮＆10年転機リスト",price:"3,580円（売り切り）"},
+  reki:{kind:"visual",href:"paid.html#reki",kicker:"年間開運バイオリズム暦",funnelHead:true,
+    lead:"日々の運勢と最強開運日を、13ヶ月先まで見渡す暦",
+    title:"計13ヶ月分・勝負日カレンダー",price:"2,580円（売り切り）"},
+  aisho:{kind:"compact",href:"paid.html#aisho",kicker:"あの人との相性完全版",
+    lead:"あの人との夜の相性、心の奥に秘めた好み、今後の進展までを読み解く",
+    title:"あの人との相性完全版（全8項目・恋愛徹底解剖）",price:"2,980円（売り切り）"}
+};
+function paidFunnelHtml(key,lead){
+  const f=PAID_FUNNEL[key]; if(!f)return "";
+  const note='<p class="paid-funnel-note">お申し込みの受付は支度を整えております。</p>';
+  const btn=`<p class="paid-funnel-cta"><a class="btn" href="${f.href}">有料鑑定のご案内を見る</a></p>`;
+  const merits=key==="reki"?rekiMeritBadgesHtml():"";
+  if(f.kind==="visual"){
+    const visual=f.funnelHead?rekiFunnelHeadHtml():`<figure class="paid-funnel-visual"><img src="${f.img}" alt="${f.alt}" loading="lazy" decoding="async"><figcaption class="paid-funnel-big">${f.big}</figcaption></figure>`;
+    return `<aside class="paid-funnel paid-funnel--visual paid-funnel--${key}" aria-label="${f.kicker}のご案内">
+${visual}
+<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}</div></aside>`;
+  }
+  return `<aside class="paid-funnel paid-funnel--compact paid-funnel--${key}" aria-label="${f.kicker}のご案内">
+<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}</div></aside>`;
+}
 function starLabel(p){
 const list=p.stars.filter(st=>st.kind!=="adj");
 if(!list.length)return "—";
@@ -1327,8 +1378,8 @@ headline:chart.borrowed?"命宮は空宮":"命宮主星「"+chart.mainStars.join
 sub:chart.borrowed?"対宮主星「"+chart.mainStars.join("・")+"」":infos.map(i=>i.key).join("・"),
 lines:["命主 "+chart.soulStar+" ／ 身主 "+chart.bodyStar,chart.fiveElementsClass+" ／ 納音 "+nayinFormal(chart)],
 lucky:themeColor,luckyLabel:"人生のテーマカラー",url:SITE_URL+"#meiban"})}
-<div class="hook"><p>十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書</p><p><strong>超詳細・個別運命鑑定書（紫微斗数全12宮＆10年転機リスト）</strong></p><p class="price">3,580円（売り切り）</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html#unmei">有料鑑定のご案内を見る</a></p></div>
-<div class="hook hook--reki"><p>日々の運勢と最強開運日を、13ヶ月先まで見渡す暦</p><p><strong>年間開運バイオリズム暦</strong></p>${rekiMeritBadgesHtml()}<p class="price">2,580円（売り切り）</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html#reki">有料鑑定のご案内を見る</a></p></div>
+${paidFunnelHtml("unmei")}
+${paidFunnelHtml("reki")}
 </section>`;
 }
 
@@ -1428,7 +1479,7 @@ headline:aStar+" × "+bStar,sub:"二人の命宮主星",
 score:score,scoreLabel:"縁の深さ",lines:[],lucky:themeColor,luckyLabel:"二人のテーマカラー",url:SITE_URL+"#aisho"})}
 <h3>二人の命盤が重なる時</h3>
 <p>夫妻宮に宿る星、三方四正の巡り、大限と流年の交わり、そして化禄と化忌の重なり――二人の宿命が強く交わる時期は、すでに二つの命盤に刻まれております。その時期がいつ訪れ、どう動けば縁が実りへ変わるのか。ここから先は、相性完全版にて余すところなくお明かしいたします。</p>
-<div class="hook"><p>あの人との夜の相性、心の奥に秘めた好み、今後の進展までを読み解く</p><p><strong>あの人との相性完全版（全8項目・恋愛徹底解剖・2,980円）</strong>はこちら</p><p class="small">お申し込みの受付は支度を整えております。</p><p><a class="btn" href="paid.html">有料鑑定のご案内を見る</a></p></div>
+${paidFunnelHtml("aisho")}
 </section>`;
 }
 
@@ -1486,7 +1537,7 @@ sub:(now.getMonth()+1)+"月"+now.getDate()+"日・"+ROKUYO[rokuyo]+" ／ 勝負�
 score:score,scoreLabel:"本日の総合運",
 lines:chart?[(chart.borrowed?"対宮主星「":"命宮主星「")+chart.mainStars.join("・")+"」"]:[],
 lucky:subColor,luckyLabel:"今日のサブカラー",url:SITE_URL+"#daily"})}
-<div class="hook"><p>明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦は</p><p><strong>年間開運バイオリズム暦（専用URL売り切り・月ごとの印刷対応・2,580円）</strong>にてお明かしいたします。</p>${rekiMeritBadgesHtml()}<p><a class="btn" href="paid.html#reki">有料鑑定のご案内を見る</a></p></div>
+${paidFunnelHtml("reki","明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦はこちら")}
 </section>`;
 }
 
@@ -1529,6 +1580,7 @@ ${luckyItemCard(lucky)}
 ${shareButtons(shareText,{kind:"fengshui",label:"無料・風水／開運",
 headline:"住まいの気",sub:room+"・"+dir,
 score:score,scoreLabel:"住まいの気",lines:[],lucky:lucky,luckyLabel:"今日の吉色（サブカラー）",url:SITE_URL+"#fengshui"})}
+${paidFunnelHtml("reki","住まいの気とあわせて、日々の運勢と最強開運日を13ヶ月先まで見渡す暦はこちら")}
 </section>`;
 }
 
@@ -1894,6 +1946,17 @@ function conveniPrintHtml(orientation){
   const links=CONVENI_PRINT_LINKS.map(l=>`<a class="print-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${l.stores}</strong><span>${l.service}（別窓で開きます）</span><span>${l.note}</span></a>`).join("");
   return `<div class="print-help"><h3>コンビニのマルチコピー機で印刷できます</h3><p>保存したPDFを、各コンビニの印刷サービスへ登録すると、店頭のマルチコピー機から印刷できます。用紙は${dir}、カラー印刷がおすすめです。鑑定書・暦にはあなただけの内容が入っておりますので、登録先の保存期間をご確認のうえ、印刷後は登録ファイルを削除してくださいませ。料金・保存期間・対応店舗は各サービスの案内をご確認ください。</p><div class="print-links">${links}</div></div>`;
 }
+// 相互リンク申込のタグ選択（共通部品）。掲載時に相手サイトの
+// ジャンルが分かるよう、最大10個まで選べる。候補は募集頁の
+// 対象ジャンルに合わせる。公開用・有料側 app.js 両方に同じ内容。
+const LINK_TAG_OPTIONS=["紫微斗数","四柱推命","西洋占星術","タロット","占い全般","風水・家相","開運","スピリチュアル","暦・吉日","恋愛・結婚","金運","仕事運","健康・美容","子育て・家庭","自己啓発","女性向け","その他"];
+const LINK_TAG_MAX=10;
+function linkTagFieldHtml(){
+  const boxes=LINK_TAG_OPTIONS.map(t=>`<label class="link-tag-choice"><input type="checkbox" name="siteTags" value="${t}" aria-label="タグ ${t}"><span>${t}</span></label>`).join("");
+  return `<fieldset class="link-tag-field"><legend>貴サイトのタグ（任意・最大${LINK_TAG_MAX}個まで）</legend><p class="field-note">掲載の際の分類に使います。当てはまるものを${LINK_TAG_MAX}個までお選びください。</p><div class="link-tag-choices">${boxes}</div><p class="field-note" data-link-tag-count aria-live="polite">選択中 0／${LINK_TAG_MAX}個</p></fieldset>`;
+}
+// タグは相互リンク申込のときだけ送る（他の種類では空）。
+function payloadCategoryTags(category,tags){return category==="link"?tags:[];}
 const INQUIRY_CATEGORIES=[
   {value:"media",label:"取材・掲載などのお問い合わせ"},
   {value:"link",label:"相互リンクのご希望"},
@@ -1903,15 +1966,20 @@ const INQUIRY_CATEGORIES=[
   ]},
   {value:"other",label:"その他"}
 ];
+// template は種類を選んだ時に本文へ自動で入る文例（追記・書き換え自由）。
+// 送信データの category（media/link/pdf/fix/other）で種類が機械的に分かるため、
+// 受付側の仕分け・自動化にそのまま使える。本文も文例の定型文で始まる。
 const INQUIRY_GUIDES={
   media:{
     note:"取材・掲載のご相談は、媒体名、内容、ご希望の時期などを本文にご記入ください。内容を確認のうえ、順にご返信いたします。",
     placeholder:"媒体名、取材・掲載の内容、ご希望の時期などをご記入ください。",
+    template:"取材・掲載のご相談です。\n媒体名：\n内容：\nご希望の時期：\nその他・追記：",
     purchase:false,product:false
   },
   pdf:{
-    note:"メールに記載された購入者番号もしくはURLをご記入ください。ご入力のメールアドレス宛に、鑑定書データをメールにてお送りいたします。※サーバー全体が落ちている場合は、復旧次第お送りいたします。",
+    note:"PDF・jpgが開けず鑑定書データが入手できない場合は、購入者番号と専用URLを添えてご連絡ください。確認のうえ、PDFファイルをメールにてお送りいたします。メールはinfo@shibitojapan.comから送ります。迷惑メールのボックスに振り分けられていないか、アドレスの打ち間違えがないかなどご確認ください。※サーバー全体が落ちている場合は、復旧次第お送りいたします。",
     placeholder:"開けない鑑定書の種類と、お使いの端末・ブラウザ、どの画面で止まるかをご記入ください。",
+    template:"PDF・jpgが開けず、鑑定書データが入手できません。PDFファイルをメールで送ってください。\nお使いの端末・ブラウザ（任意）：\nその他・追記：",
     purchase:true,product:true,
     purchaseLabel:"購入者番号もしくはURL（必須）",
     purchasePlaceholder:"例：購入者番号／メールに記載されたURL"
@@ -1919,23 +1987,40 @@ const INQUIRY_GUIDES={
   fix:{
     note:"購入番号もしくは専用URLをご記入ください。記入を修正した後のページURLを、ご入力のメールアドレス宛にメールにて送信いたします。",
     placeholder:"間違えた入力内容と、正しい内容（生年月日・出生時間など）をご記入ください。",
+    template:"入力内容を間違えて入力しました。正しい内容は次のとおりです。\n購入日（年間暦の場合）：\nカレンダーの名前（年間暦の場合）：\n生年月日：\n出生時間：\n性別：\n血液型：\n出身地：\nその他・追記：",
+    templateByProduct:{
+      unmei:"超詳細・個別運命鑑定書の入力内容を間違えて入力しました。正しい内容は次のとおりです。\n生年月日：\n出生時間：\n性別：\n血液型：\n出身地：\nその他・追記：",
+      reki:"年間開運バイオリズム暦の入力内容を間違えて入力しました。正しい内容は次のとおりです。\n購入日：\nカレンダーの名前：\n生年月日：\n出生時間：\n性別：\n血液型：\n出身地：\nその他・追記："
+    },
     purchase:true,product:true,
     purchaseLabel:"購入番号もしくは専用URL（必須）",
     purchasePlaceholder:"例：購入番号／専用URL"
   },
   link:{
-    note:"相互リンクのご希望ありがとうございます。サイト名・サイトURL・紹介文・当サイトへのリンク設置頁URLをご記入ください。内容を確認のうえ、順にご返信いたします。掲載は相互リンク頁の「相互リンク先一覧」に行います。",
+    note:"相互リンクのご希望ありがとうございます。サイト名・サイトURL・紹介文・当サイトへのリンク設置頁URLをご記入ください。タグは最大10個までお選びいただけます。内容を確認のうえ、順にご返信いたします。掲載は相互リンク頁の「相互リンク先一覧」に行います。",
     placeholder:"貴サイトの内容や、相互リンクについてのご希望をご記入ください。",
+    template:"相互リンクを希望します。よろしくお願いいたします。\nその他・追記：",
     purchase:false,product:false,link:true
   },
   other:{
     note:"内容を確認のうえ、順にご返信いたします。購入者様は、対象の鑑定もお選びください。",
     placeholder:"お問い合わせの内容をご記入ください。",
+    template:"",
     purchase:false,product:true
   }
 };
 function inquiryGuide(cat){
   return INQUIRY_GUIDES[cat]||INQUIRY_GUIDES.other;
+}
+// 文例は対象の鑑定でも切り替える（誤記入は鑑定書／年間暦で
+// 項目が違うため、選んだ商品の項目を全部入れる）。
+function inquiryTemplate(cat,product){
+  const guide=inquiryGuide(cat);
+  return (guide.templateByProduct&&guide.templateByProduct[product])||guide.template||"";
+}
+function inquiryTemplates(cat){
+  const guide=inquiryGuide(cat);
+  return [guide.template||"",...Object.values(guide.templateByProduct||{})].filter(Boolean);
 }
 function inquiryFormHtml(context,defaultCategory){
   const flat=INQUIRY_CATEGORIES.flatMap(c=>c.items||[c]);
@@ -1945,7 +2030,7 @@ function inquiryFormHtml(context,defaultCategory){
   const options=INQUIRY_CATEGORIES.map(c=>c.items
     ?`<optgroup label="${c.group}">${c.items.map(option).join("")}</optgroup>`
     :option(c)).join("");
-  return `<form class="inquiry-form" data-inquiry-form data-context="${esc(context||"")}" novalidate>
+  return `<form class="inquiry-form" data-inquiry-form data-context="${esc(context||"")}" data-inquiry-category="${cat}" novalidate>
 <label>お問い合わせの種類（選択してください）<select name="category" required aria-label="お問い合わせの種類">${options}</select></label>
 <label data-inquiry-product${guide.product?"":" hidden"}>対象の鑑定<select name="product" aria-label="対象の鑑定"><option value="">選択してください（任意）</option><option value="unmei">超詳細・個別運命鑑定書（3,580円）</option><option value="reki">年間開運バイオリズム暦（2,580円）</option><option value="sample">見本について</option><option value="none">まだ購入していない</option></select></label>
 <div data-inquiry-purchase${guide.purchase?"":" hidden"}><label><span data-inquiry-purchase-label>${guide.purchaseLabel||"購入者番号もしくはURL"}</span><input type="text" name="purchaseInfo" maxlength="300" placeholder="${guide.purchasePlaceholder||""}" aria-label="購入者番号もしくはURL"><span class="field-note">購入者様の確認に使います。カード番号は入力しないでください。</span></label></div>
@@ -1954,10 +2039,11 @@ function inquiryFormHtml(context,defaultCategory){
 <label>サイトURL（必須）<input type="url" name="siteUrl" maxlength="300" placeholder="例：https://example.com/" aria-label="サイトURL"></label>
 <label>紹介文（掲載を希望する紹介文・任意）<textarea name="siteIntro" rows="2" maxlength="500" placeholder="相互リンク先一覧に載せる紹介文のご希望があればご記入ください（100文字程度まで）" aria-label="紹介文"></textarea></label>
 <label>当サイトへのリンク設置頁URL（必須）<input type="url" name="linkPageUrl" maxlength="300" placeholder="例：https://example.com/links.html" aria-label="当サイトへのリンク設置頁URL"><span class="field-note">当サイトへのリンクを設置してくださった頁のURLをご記入ください。設置がこれからの場合は、設置予定の頁URLで構いません。</span></label>
+${linkTagFieldHtml()}
 </div>
 <label>お名前（任意）<input type="text" name="name" maxlength="80" autocomplete="name" aria-label="お名前"></label>
 <label>返信先メールアドレス（必須）<input type="email" name="email" maxlength="200" autocomplete="email" required aria-label="返信先メールアドレス"></label>
-<label>お問い合わせ本文（必須）<textarea name="body" rows="6" maxlength="4000" required aria-label="お問い合わせ本文" placeholder="${guide.placeholder}"></textarea></label>
+<label>お問い合わせ本文（必須）<textarea name="body" rows="6" maxlength="4000" required aria-label="お問い合わせ本文" placeholder="${guide.placeholder}">${esc(guide.template||"")}</textarea><span class="field-note">種類を選ぶと文例が自動で入ります。そのまま送信しても、追記・書き換えも自由です。</span></label>
 <p class="inquiry-note" data-inquiry-note>${guide.note}</p>
 <button type="submit" class="btn">お問い合わせを送信する</button>
 <p class="inquiry-status" role="status" aria-live="polite"></p>
@@ -1978,7 +2064,26 @@ function applyInquiryGuide(form,cat){
   const note=form.querySelector("[data-inquiry-note]");
   if(note)note.textContent=guide.note;
   const body=form.elements.body;
-  if(body)body.placeholder=guide.placeholder;
+  if(body){
+    body.placeholder=guide.placeholder;
+    // 文例の自動入力。未入力・文例そのまま・文例＋追記の時だけ
+    // 新しい種類の文例へ差し替え、追記分は残す。自分で書き換えた
+    // 本文は消さない。
+    const productSel=form.elements.product;
+    const product=productSel?productSel.value:"";
+    const prevCat=form.dataset.inquiryCategory||"";
+    const prevTemplates=prevCat?inquiryTemplates(prevCat):[];
+    const nextTemplate=inquiryTemplate(cat,product);
+    const exactPrev=prevTemplates.find(t=>body.value===t);
+    const prefixPrev=prevTemplates.find(t=>body.value.startsWith(t));
+    if(!body.value||exactPrev){
+      body.value=nextTemplate;
+    }else if(prefixPrev){
+      body.value=nextTemplate+body.value.slice(prefixPrev.length);
+    }
+    form.dataset.inquiryProduct=product;
+  }
+  form.dataset.inquiryCategory=cat;
 }
 // ===== ご購入者様からの声（有料鑑定のご案内ページ・共通部品） =====
 // 掲載同意のあるご感想だけを、鑑定の種類別に分けて見せる。
@@ -2148,9 +2253,24 @@ function mountHelpSlots(){
   mountVoicesSlots();
 }
 delegateOnce("inquiry-change",document,"change",e=>{
-  const sel=e.target.closest&&e.target.closest("[data-inquiry-form] select[name=category]");
-  if(!sel)return;
-  applyInquiryGuide(sel.closest("form"),sel.value);
+  const form=e.target.closest&&e.target.closest("[data-inquiry-form]");
+  if(!form)return;
+  const sel=e.target.closest("select[name=category]");
+  if(sel){applyInquiryGuide(form,sel.value);return;}
+  if(e.target.closest("select[name=product]")){
+    const catSel=form.elements.category;
+    if(catSel)applyInquiryGuide(form,catSel.value);
+    return;
+  }
+  if(e.target.matches&&e.target.matches('input[name="siteTags"]')){
+    const boxes=Array.from(form.querySelectorAll('input[name="siteTags"]'));
+    const checked=boxes.filter(el=>el.checked);
+    if(checked.length>LINK_TAG_MAX){e.target.checked=false;}
+    const count=boxes.filter(el=>el.checked).length;
+    boxes.forEach(el=>{el.disabled=!el.checked&&count>=LINK_TAG_MAX;});
+    const label=form.querySelector("[data-link-tag-count]");
+    if(label)label.textContent=`選択中 ${count}／${LINK_TAG_MAX}個`+(count>=LINK_TAG_MAX?"（上限です。変更する場合は選んだタグを外してください）":"");
+  }
 });
 delegateOnce("inquiry-submit",document,"submit",async e=>{
   const form=e.target.closest&&e.target.closest("[data-inquiry-form]");
@@ -2159,7 +2279,8 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
   const status=form.querySelector(".inquiry-status");
   const btn=form.querySelector("button[type=submit]");
   const value=n=>{const el=form.elements[n];return el?String(el.value||"").trim():"";};
-  const payload={category:value("category"),product:value("product"),purchaseInfo:value("purchaseInfo"),siteName:value("siteName"),siteUrl:value("siteUrl"),siteIntro:value("siteIntro"),linkPageUrl:value("linkPageUrl"),name:value("name"),email:value("email"),body:value("body"),context:form.dataset.context||"",page:gaFromPage()};
+  const siteTags=Array.from(form.querySelectorAll('input[name="siteTags"]:checked')).map(el=>el.value).slice(0,LINK_TAG_MAX);
+  const payload={category:value("category"),product:value("product"),purchaseInfo:value("purchaseInfo"),siteName:value("siteName"),siteUrl:value("siteUrl"),siteIntro:value("siteIntro"),linkPageUrl:value("linkPageUrl"),siteTags:payloadCategoryTags(value("category"),siteTags),name:value("name"),email:value("email"),body:value("body"),context:form.dataset.context||"",page:gaFromPage()};
   const fail=msg=>{if(status)status.textContent=msg;};
   if(!payload.category){fail("お問い合わせの種類をお選びください。");return;}
   if(payload.category==="link"){
@@ -2188,10 +2309,13 @@ delegateOnce("inquiry-submit",document,"submit",async e=>{
       return;
     }
     form.reset();
+    form.querySelectorAll('input[name="siteTags"]').forEach(el=>{el.disabled=false;});
+    const tagCount=form.querySelector("[data-link-tag-count]");
+    if(tagCount)tagCount.textContent=`選択中 0／${LINK_TAG_MAX}個`;
     const sel=form.elements.category;
     if(sel)applyInquiryGuide(form,sel.value);
     if(status)status.textContent=payload.category==="pdf"
-      ?"お問い合わせを受け付けました。ご入力のメールアドレス宛に、鑑定書データをメールにてお送りいたします。サーバー全体が落ちている場合は、復旧次第お送りいたします。"
+      ?"お問い合わせを受け付けました。確認のうえ、PDFファイルをメールにてお送りいたします。メールはinfo@shibitojapan.comから送ります。届かない場合は、迷惑メールのボックスに振り分けられていないか、アドレスの打ち間違えがないかなどご確認ください。サーバー全体が落ちている場合は、復旧次第お送りいたします。"
       :payload.category==="fix"
       ?"お問い合わせを受け付けました。記入を修正した後のページURLを、ご入力のメールアドレス宛にメールにて送信いたします。"
       :payload.category==="link"
