@@ -304,3 +304,15 @@
    半透明を強め、背景画が透けて見える形にする。文字は文字のまま。 */
 .sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.38)}
 .sample-cal .daily-cal-print .print-week.print-head .print-cell{background:rgba(255,253,244,.52)}
+
+/* カレンダー月背景画を確実に見せる（2026-12-29）:
+   実サイトで白落ちしていた主因は月背景画（month-12／month-b-*）が
+   未公開で404だったこと。あわせて、画像が遅れても白地にならないよう
+   下地を濃紫にし、セルの白をさらに薄くして画が透ける形にする。 */
+.daily-cal-print{background-color:#241640}
+.sample-cal .daily-cal-print{background-color:#241640}
+.daily-cal-print .print-cell{background:rgba(255,255,255,.30)}
+.daily-cal-print .print-cell.blank{background:rgba(255,255,255,.12)}
+.daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
+.sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.30)}
+.sample-cal .daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
