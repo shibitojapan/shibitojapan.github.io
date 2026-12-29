@@ -299,23 +299,24 @@
 .a4-page .special-kaku-card.kaku-img-23{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-23.webp");background-size:cover;background-position:center 38%}
 .a4-page .special-kaku-card.kaku-img-24{background-image:linear-gradient(160deg,rgba(24,12,48,.50),rgba(16,20,66,.62)),url("kaku-24.webp");background-size:cover;background-position:center 38%}
 
-/* 見本頁の背景画をはっきり出す（2026-12-29）:
-   カレンダーのセルは白84%で月別背景画がほぼ見えなかったため
-   半透明を強め、背景画が透けて見える形にする。文字は文字のまま。 */
-.sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.38)}
-.sample-cal .daily-cal-print .print-week.print-head .print-cell{background:rgba(255,253,244,.52)}
-
-/* カレンダー月背景画を確実に見せる（2026-12-29）:
-   実サイトで白落ちしていた主因は月背景画（month-12／month-b-*）が
-   未公開で404だったこと。あわせて、画像が遅れても白地にならないよう
-   下地を濃紫にし、セルの白をさらに薄くして画が透ける形にする。 */
+/* カレンダーPDFの白濃さ・本文の太さ・金色強調を見本PDFに合わせる
+   （2026-12-29夜）。白を30%まで薄くしたため有料PDFだけ背景が透け
+   すぎて見本と違っていた。見本PDFの白68%へ戻す（背景画は薄く透ける）。
+   曜日見出しは style.css の濃紫をそのまま使う（白で上書きしない）。
+   本文（助言文・干支・月齢）は少し太くして読みやすくする。
+   透かしは変更しない：見本は「紫微斗JAPAN／見本サンプル」24%、
+   有料は不可視ウォーターマークのまま。 */
 .daily-cal-print{background-color:#241640}
 .sample-cal .daily-cal-print{background-color:#241640}
-.daily-cal-print .print-cell{background:rgba(255,255,255,.30)}
-.daily-cal-print .print-cell.blank{background:rgba(255,255,255,.12)}
-.daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
-.sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.30)}
-.sample-cal .daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
+.daily-cal-print .print-cell,.daily-cal-print .print-cell.sat,.daily-cal-print .print-cell.sun,
+.sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.68)}
+.daily-cal-print .print-cell.blank{background:rgba(255,255,255,.30)}
+.daily-cal-print .print-advice{font-weight:600;color:#161616}
+.daily-cal-print .print-gz,.daily-cal-print .print-moon{font-weight:600}
+.daily-cal-print .print-score{font-weight:800}
+/* 最強開運日1位の金色強調（見本PDF・静的見本と同じ） */
+.daily-cal-print .print-rank .best-day-date{color:#ffd700;text-shadow:0 0 6px rgba(255,215,0,.65),0 1px 4px rgba(0,0,0,.7)}
+.daily-cal-print .print-cell.best-day .print-date b{color:#c99700;text-shadow:0 0 .3cqw rgba(255,205,0,1),0 0 .8cqw rgba(255,215,0,.95),0 0 1.5cqw rgba(255,190,0,.6)}
 
 /* WEB版カレンダー：月間1位開運日を黄色表示（2026-12-29）
    PDF側（print-cell.best-day）と揃え、WEB日別行でもその月1位の日を
