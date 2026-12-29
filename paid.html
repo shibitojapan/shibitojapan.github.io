@@ -78,7 +78,7 @@ gtag('config', 'G-V6QJC72DJB');
 <button type="button" class="toc-close-btn">閉じる</button>
 </details>
 <p class="price">3,580円 <small>売り切り</small></p>
-<p class="center">お申し込み受付は準備中です。受付を開始する際は、この頁にてお知らせいたします。</p>
+<div class="buy-box" data-product="unmei" data-name="超詳細・個別運命鑑定書" data-price="3580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div>
 </section>
 <section class="frame paid-product card--paid-reki" id="reki">
 <h2>年間開運バイオリズム暦</h2>
@@ -105,7 +105,7 @@ gtag('config', 'G-V6QJC72DJB');
 <button type="button" class="toc-close-btn">閉じる</button>
 </details>
 <p class="price">2,580円 <small>売り切り</small></p>
-<p class="center">お申し込み受付は準備中です。受付を開始する際は、この頁にてお知らせいたします。</p>
+<div class="buy-box" data-product="reki" data-name="年間開運バイオリズム暦" data-price="2580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div>
 </section>
 <section class="frame paid-product card--paid-aisho" id="aisho">
 <h2>あの人との相性完全版</h2>
@@ -145,5 +145,20 @@ gtag('config', 'G-V6QJC72DJB');
   <p>© 中国式超本格占い 紫微斗JAPAN</p>
 </footer>
 <script src="app.js?v=20261229k"></script>
+<script>
+document.querySelectorAll(".buy-box").forEach(function(box){
+ box.querySelector(".buy-btn").addEventListener("click",function(){
+  var qty=Number(box.querySelector(".buy-qty").value);
+  var total=Number(box.dataset.price)*qty;
+  if(!confirm(box.dataset.name+"を"+qty+"点、合計"+total.toLocaleString()+"円で購入いたします。\n決済画面へ進みます。よろしいですか？"))return;
+  var btn=this;btn.disabled=true;btn.textContent="決済画面へ進んでおります…";
+  fetch("https://shibitojapan-api.shibitojapan.workers.dev/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({product:box.dataset.product,quantity:qty})})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+   .then(function(d){location.href=d.url;})
+   .catch(function(){btn.disabled=false;btn.textContent="購入する";var m=box.querySelector(".buy-msg");m.hidden=false;m.textContent="申し訳ございません。決済画面を開けませんでした。もう一度お試しください。";});
+ });
+});
+</script>
 </body>
 </html>
