@@ -311,9 +311,16 @@
 .daily-cal-print .print-cell,.daily-cal-print .print-cell.sat,.daily-cal-print .print-cell.sun,
 .sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.68)}
 .daily-cal-print .print-cell.blank{background:rgba(255,255,255,.30)}
-.daily-cal-print .print-advice{font-weight:600;color:#161616}
-.daily-cal-print .print-gz,.daily-cal-print .print-moon{font-weight:600}
-.daily-cal-print .print-score{font-weight:800}
+/* タグと本文をさらに太く（2026-12-29夜・実寸目視の指摘）。
+   サーバー生成フォントは太字1段階のため、font-weightだけでは
+   600→700で見た目が変わらない。同色の微小な縁取り
+   (-webkit-text-stroke) を足して確実に太くする。文字は文字データのまま。
+   はみ出し対策：本文は最大24字で2行（上限4行）に収まり、
+   タグは最長11字で折り返し可のため、マスからはみ出さない。 */
+.daily-cal-print .print-tag{font-weight:900;-webkit-text-stroke:.012cqw currentColor}
+.daily-cal-print .print-advice{font-weight:700;color:#161616;-webkit-text-stroke:.018cqw currentColor}
+.daily-cal-print .print-gz,.daily-cal-print .print-moon{font-weight:700;-webkit-text-stroke:.012cqw currentColor}
+.daily-cal-print .print-score{font-weight:900}
 /* 最強開運日1位の金色強調（見本PDF・静的見本と同じ） */
 .daily-cal-print .print-rank .best-day-date{color:#ffd700;text-shadow:0 0 6px rgba(255,215,0,.65),0 1px 4px rgba(0,0,0,.7)}
 .daily-cal-print .print-cell.best-day .print-date b{color:#c99700;text-shadow:0 0 .3cqw rgba(255,205,0,1),0 0 .8cqw rgba(255,215,0,.95),0 0 1.5cqw rgba(255,190,0,.6)}
