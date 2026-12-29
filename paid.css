@@ -316,3 +316,13 @@
 .daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
 .sample-cal .daily-cal-print .print-cell{background:rgba(255,255,255,.30)}
 .sample-cal .daily-cal-print .print-cell.head{background:rgba(255,253,244,.45)}
+
+/* WEB版カレンダー：月間1位開運日を黄色表示（2026-12-29）
+   PDF側（print-cell.best-day）と揃え、WEB日別行でもその月1位の日を
+   黄色で示す。土日の青・赤より優先する。見本・有料共通。 */
+.day-row.best-day{background:linear-gradient(90deg,rgba(255,215,0,.20),rgba(255,215,0,.07) 55%,rgba(255,215,0,.03));box-shadow:inset 4px 0 0 #ffd700,inset 0 0 0 1px rgba(255,215,0,.55)}
+.day-row.best-day .day-num{background:none;-webkit-text-fill-color:#ffe600;color:#ffe600;text-shadow:0 0 10px rgba(255,215,0,.75),0 2px 10px rgba(0,0,0,.65)}
+.day-row.best-day .day-wd{color:#ffe600}
+.day-row.best-day .day-score{color:#ffe600;text-shadow:0 0 8px rgba(255,215,0,.55)}
+.kaku-tag.best-day-badge{background:linear-gradient(135deg,#ffeaa6,#ffd700 55%,#d4af37);border-color:#ffe600;color:#241a05;font-weight:900}
+.month-rank-list li.best strong{color:#ffe600;text-shadow:0 0 8px rgba(255,215,0,.55)}
