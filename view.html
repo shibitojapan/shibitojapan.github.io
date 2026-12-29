@@ -37,7 +37,7 @@
     var kind=d.product==="reki"?"reki":"unmei";
     document.body.dataset.page="premium-"+kind;
     document.getElementById("view-title").textContent=kind==="reki"?"年間開運バイオリズム暦":"超詳細・個別運命鑑定書";
-    var rec={date:d.date,hour:d.hour||"",gender:d.gender,blood:d.blood||"",pref:d.pref||"日本",calName:d.calName||d.name||"",buyDate:d.buyDate||""};
+    var rec={date:d.date,hour:d.hour||"",gender:d.gender,blood:d.blood||"",pref:d.pref||"日本",calName:d.calName||"開運Calendar",buyDate:d.buyDate||""};
     var v=btoa(unescape(encodeURIComponent(JSON.stringify(rec)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     history.replaceState(null,"",location.pathname+"?view="+v);
     return fetch(API+"/api/result-app"+qs).then(function(r){if(!r.ok)throw 0;return r.text();});
