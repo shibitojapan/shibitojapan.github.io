@@ -1,5 +1,10 @@
 "use strict";
 const SITE_URL="https://shibitojapan.com/";
+const FREE_SHARE_API="https://shibitojapan-api.shibitojapan.workers.dev/api/free-share";
+// シェア用カード／X／コピーから開かれた結果ページ（?s=）では、
+// 生年月日・年齢・旧暦・四柱などを表示しない。保存はカード作成・
+// シェアのボタンを押した時だけ行い、鑑定しただけでは保存しない。
+let SHARED_VIEW=false,SHARED_ASOF="",SHARED_URL="",SHARED_DATA=null;
 const STEMS=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
 const BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
 const PALACES=["命宮","兄弟宮","夫妻宮","子女宮","財帛宮","疾厄宮","遷移宮","交友宮","官禄宮","田宅宮","福徳宮","父母宮"];
@@ -582,7 +587,7 @@ bagLabel(bottomLabelText,cy+176,crimson?30:(bottomLabelText.length>8?28:34),crim
 }
 ctx.shadowBlur=0;
 ctx.textBaseline="alphabetic";
-drawQR(ctx,cx,cy,268,data?resultUrl(data):null);
+drawQR(ctx,cx,cy,268,SHARED_VIEW?(SHARED_URL||SITE_URL):(data?resultUrl(data):null));
 return cv.toDataURL("image/png");
 }
 
@@ -633,8 +638,10 @@ function dotStyle(css){
 // ===== シェア用カード（無料結果の要約画像 1080x1350） =====
 // 命盤鑑定・相性鑑定・本日の運勢・風水/開運の4ページ共通。
 // カードに入れるのは無料結果の要約だけ（星・スコア・ラッキーカラー）。
-// 生年月日・出生時間・出身地・血液型・名前は入れず、QRも入力を符号化した
-// 結果URLではなく公開用の入口URL（トップの該当アンカー）にする。
+// 生年月日・出生時間・出身地・血液型・名前はカード画像に入れない。
+// QRはこの鑑定結果ページ（?s=）へ進み、開いた先でも生年月日は
+// 表示しない。結果の保存（Worker→D1）はカード作成・Xシェア・
+// コピーのボタンを押した時だけ行う。
 // 有料本文・鑑定結果・購入後案内も入れない。
 // 描画は canvas の固定px指定のみで、文字拡大ボタンにもPDF専用CSSにも
 // 干渉しない。背景は占いごとに、各占いのバナー画像（無料4種）を
@@ -665,11 +672,36 @@ function preloadShareImages(kind){
   }
   return __shareImgs[bg.src];
 }
-function shareCardButton(card){
-  if(!card)return "";
+function registerShareCard(card){
+  if(!card)return -1;
+  if(SHARED_VIEW&&SHARED_URL)card.shareUrl=SHARED_URL; // 閲覧側では再保存しない
   const i=__shareCards.push(card)-1;
   preloadShareImages(card.kind);
+  return i;
+}
+function shareCardButton(card,i){
+  if(!card)return "";
   return `<button type="button" class="btn sub save-share-card" data-share-card="${i}">シェア用カードを保存</button>`;
+}
+// 結果ページURLを発行する（初回だけWorkerへ保存し、以後は使い回す）。
+// 保存に失敗した場合はトップの該当アンカーへ落とし、カード自体は作れるようにする。
+function ensureFreeShare(card){
+  if(!card)return Promise.resolve(SITE_URL);
+  if(card.shareUrl)return Promise.resolve(card.shareUrl);
+  if(card.sharePromise)return card.sharePromise;
+  const fallback=card.fallbackUrl||SITE_URL;
+  if(!card.payload){card.shareUrl=fallback;return Promise.resolve(fallback);}
+  card.sharePromise=fetch(FREE_SHARE_API,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({kind:card.kind,data:card.payload,asOf:todayKey()})})
+    .then(r=>{if(!r.ok)throw new Error("share save "+r.status);return r.json();})
+    .then(j=>{
+      if(!j||!j.url)throw new Error("share save empty");
+      card.shareUrl=j.url;card.url=j.url;
+      if(card.shareTextBase)card.shareText=card.shareTextBase+" "+j.url;
+      return j.url;
+    })
+    .catch(()=>{card.shareFailed=true;card.shareUrl=fallback;card.url=fallback;return fallback;});
+  return card.sharePromise;
 }
 function drawShareCard(card,bgImg){
   const W=1080,H=1350,cx=W/2;
@@ -794,10 +826,10 @@ function drawShareCard(card,bgImg){
     ctx.fillText(card.lucky.color,left+blockH+gap,top+30+16+colorSize/2);
     ctx.textAlign="center";
   }
-  // QR（公開用の入口URLのみ。入力は符号化しない）
-  drawQR(ctx,cx,1152,180,card.url||SITE_URL);
+  // QRは鑑定結果ページへ（生年月日は表示されない）
+  drawQR(ctx,cx,1152,180,card.shareUrl||card.url||SITE_URL);
   ctx.fillStyle="#f1d98a";ctx.font="30px "+SERIF;
-  ctx.fillText("無料で占う ― shibitojapan.com",cx,1282);
+  ctx.fillText(card.shareFailed?"無料で占う ― shibitojapan.com":"鑑定結果はこちら ― shibitojapan.com",cx,1282);
   return cv;
 }
 delegateOnce("save-share-card",document,"click",async e=>{
@@ -809,6 +841,7 @@ delegateOnce("save-share-card",document,"click",async e=>{
   gaEvent("share_card_save",{from_page:gaFromPage(),result_kind:card.kind||""});
   b.textContent="シェア用カードを生成しております…";
   try{
+    await ensureFreeShare(card);
     const bgImg=await preloadShareImages(card.kind);
     const cv=drawShareCard(card,bgImg);
     const dataUrl=cv.toDataURL("image/png");
@@ -824,7 +857,7 @@ delegateOnce("save-share-card",document,"click",async e=>{
     ov.innerHTML=`<div class="share-card-sheet">
 <p class="share-card-title">シェア用カード</p>
 <img class="share-card-img" src="${dataUrl}" alt="シェア用カード画像">
-<p class="share-card-guide">下のボタンで保存できます（iPhoneは共有シートの「写真に保存」／「ファイルに保存」）。画像の長押しでも保存できます。Xへポストする場合は、保存した画像を添付してください。</p>
+<p class="share-card-guide">下のボタンで保存できます（iPhoneは共有シートの「写真に保存」／「ファイルに保存」）。画像の長押しでも保存できます。カードのQRコードを読み取ると、この鑑定結果のページが開きます（生年月日は表示されません）。Xへポストする場合は、保存した画像を添付してください。</p>
 <div class="share-card-actions">
 <a class="btn share-card-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(xText)}">𝕏にポストする</a>
 <button type="button" class="btn share-card-share">画像を保存・送る</button>
@@ -962,20 +995,36 @@ if(status){
 document.title=`${tag}｜紫微斗数コラム｜紫微斗JAPAN`;
 }
 function shareButtons(text,card){
-const shareText=text+" "+SITE_URL;
-if(card)card.shareText=shareText; // シェア用カード画面のXポストボタン用
+const i=registerShareCard(card);
+if(card){card.shareTextBase=text;card.shareText=text+" "+(card.shareUrl||SITE_URL);}
+const shareText=card?card.shareText:(text+" "+SITE_URL);
 return `<div class="actions share-actions">
-${shareCardButton(card)}
-<a class="btn sub" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}">鑑定結果を分かち合う</a>
-<button type="button" class="btn sub copy-btn" data-copy="${esc(shareText)}">鑑定結果のページを写し取る</button>
+${shareCardButton(card,i)}
+<a class="btn sub share-x-btn" data-share-card="${i}" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}">鑑定結果を分かち合う</a>
+<button type="button" class="btn sub copy-btn" data-share-card="${i}" data-copy="${esc(shareText)}">鑑定結果のページを写し取る</button>
 </div>
-<p class="share-card-note">シェア用カードには生年月日などの個人情報は入りません。</p>
+<p class="share-card-note">シェア用カードのQRコードと、X・コピーのリンクは、この鑑定結果のページへ進みます。開いた先で生年月日は表示されません。結果は、カード作成・シェアのボタンを押した時にだけ保存されます。</p>
 <div class="x-follow x-follow--result">
 <p class="x-follow-text">星の戒めと開運の便りは、Xでもお届けしております🦋</p>
 <a class="x-follow-btn" href="https://x.com/shibitojapan" target="_blank" rel="noopener noreferrer">𝕏で祭紅蝶をフォロー @shibitojapan</a>
 </div>
 ${otherFortunesHtml(card&&card.kind)}`;
 }
+// Xシェア: 先に結果ページURLを発行してから、そのURL入りで投稿画面を開く。
+// ポップアップ遮断を避けるため、空のタブは押した瞬間に開いておく。
+delegateOnce("share-x",document,"click",async e=>{
+  const a=e.target.closest&&e.target.closest(".share-x-btn");if(!a)return;
+  const cards=(typeof window!=="undefined"&&window.__SHIBITO_SHARE_CARDS__)||__shareCards;
+  const card=cards[Number(a.dataset.shareCard)];
+  if(!card||card.shareUrl)return; // 発行済みなら通常のリンク動作
+  e.preventDefault();
+  const win=window.open("about:blank","_blank");
+  const url=await ensureFreeShare(card);
+  const text=(card.shareTextBase||"")+" "+url;
+  const intent="https://twitter.com/intent/tweet?text="+encodeURIComponent(text);
+  a.href=intent;
+  if(win)win.location.href=intent;else window.open(intent,"_blank");
+});
 delegateOnce("toc-close",document,"click",e=>{const b=e.target.closest(".toc-close-btn");if(!b)return;const d=b.closest("details");if(d){d.open=false;d.scrollIntoView({behavior:"smooth",block:"start"});}});
 // 見本頁のWEB日別カレンダー（2026-12-29j）：月カードのボタンで、その場に
 // 縦軸バイオリズム付きの日別詳細カレンダーを開く（元の状態）。中身は見本頁に
@@ -1067,8 +1116,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 addEventListener("hashchange",revealHashTarget);
 delegateOnce("copy-btn",document,"click",async e=>{
 const b=e.target.closest(".copy-btn");if(!b)return;
-try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="写し取りました"}
-catch(_){const ta=document.createElement("textarea");ta.value=b.dataset.copy;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();b.textContent="写し取りました"}
+let text=b.dataset.copy;
+const cards=(typeof window!=="undefined"&&window.__SHIBITO_SHARE_CARDS__)||__shareCards;
+const card=b.dataset.shareCard!==undefined?cards[Number(b.dataset.shareCard)]:null;
+if(card&&!card.shareUrl){
+  const url=await ensureFreeShare(card);
+  text=(card.shareTextBase||"")+" "+url;b.dataset.copy=text;
+}
+try{await navigator.clipboard.writeText(text);b.textContent="写し取りました"}
+catch(_){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();b.textContent="写し取りました"}
 });
 
 
@@ -1095,7 +1151,7 @@ const LUCKY_COLORS=[
 {color:"真珠ホワイト",css:"#efe6d8",el:"金",advice:"品格と信頼を映す色でございます。大切な面会や挨拶の日に身につけなさい。"},
 {color:"深海ネイビー",css:"#16294d",el:"水",advice:"静かな集中と洞察を深める色でございます。判断を迫られる日に傍らへ置きなさい。"}
 ];
-function todayKey(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`}
+function todayKey(){if(SHARED_ASOF)return SHARED_ASOF;const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`}
 function colorPool(element){
   const pool=element?LUCKY_COLORS.filter(c=>c.el===element):LUCKY_COLORS;
   return pool.length?pool:LUCKY_COLORS;
@@ -1296,6 +1352,7 @@ try{sessionStorage.setItem(key,JSON.stringify(data))}catch(e){}
 location.href=url;
 }
 function loadData(key){
+if(SHARED_VIEW&&SHARED_DATA)return SHARED_DATA;
 try{const v=sessionStorage.getItem(key);if(v)return JSON.parse(v)}catch(e){}
 try{const d=new URLSearchParams(location.search).get("d");if(d)return decodeData(d)}catch(e){}
 return null;
@@ -1316,7 +1373,7 @@ function decadeTimeline(chart,age){
 const items=[...chart.palaces].sort((a,b)=>a.ageStart-b.ageStart);
 return `<h3>大限の巡り（十年運）</h3><div class="timeline">`+items.map(p=>{
 const now=age>=p.ageStart&&age<=p.ageEnd;
-return `<div class="decade${now?" now":""}"><b>${palaceLink(p.name)}</b><br>${p.ageStart}〜${p.ageEnd}歳<br><span class="muted">${esc(p.main.join("・")||"空宮")}</span>${now?"<br>◆ 現在の大限":""}</div>`;
+return `<div class="decade${now&&!SHARED_VIEW?" now":""}"><b>${palaceLink(p.name)}</b>${SHARED_VIEW?"":`<br>${p.ageStart}〜${p.ageEnd}歳`}<br><span class="muted">${esc(p.main.join("・")||"空宮")}</span>${now&&!SHARED_VIEW?"<br>◆ 現在の大限":""}</div>`;
 }).join("")+`</div>`;
 }
 function sihuaChips(chart){
@@ -1421,7 +1478,7 @@ const hualu=findSihua("化禄"),huaji=findSihua("化忌");
 const dedicatedMing=(typeof STAR_PALACE!=="undefined"&&(STAR_PALACE[chart.mainStars[0]]||{})["命宮"])||"";
 const fateShort=((chart.borrowed?`命宮に主星を持たない空宮であり、対宮（遷移宮）の『${chart.mainStars.join("・")}』の影響を強く受ける命盤でございます。`:"")+(dedicatedMing||firstSentences(infos.map(i=>i.fate).join(""),3)).replace(/命宮に[^を]+を宿すあなた/g,"その星の影響を受けるあなた").replace(/が命宮に宿るあなた/g,"の影響を受けるあなた").replace(/が命宮にあるあなた/g,"の影響を受けるあなた"))+
 `${zai.main.length?`財帛宮には${zai.main.join("・")}が宿ります`:`財帛宮は${emptyPalacePhrase(chart,zai)}`}。${kan.main.length?`官禄宮には${kan.main.join("・")}が宿ります`:`官禄宮は${emptyPalacePhrase(chart,kan)}`}。`+
-`現在は${currentDecade.ageStart}歳から${currentDecade.ageEnd}歳までの大限にあり、${currentDecade.name}の星々が人生の中心を照らしております。`+
+(SHARED_VIEW?`現在は${currentDecade.name}の星々が人生の中心を照らしております。`:`現在は${currentDecade.ageStart}歳から${currentDecade.ageEnd}歳までの大限にあり、${currentDecade.name}の星々が人生の中心を照らしております。`)+
 (hualu?`化禄は${hualu.p.name}の${hualu.st.name}に宿り、その分野に縁と実りが集まります。`:"")+
 (huaji?`化忌は${huaji.p.name}の${huaji.st.name}にあり、その分野で執着に囚われることは厳禁です。迷わず手放すことが、開運の鍵となります。`:"")+
 (BLOOD_TONE[data.blood]||BLOOD_TONE[""]);
@@ -1432,7 +1489,7 @@ const gridOrder=[5,6,7,8,4,null,9,3,null,10,2,1,0,11];
 const cells=gridOrder.map(b=>{
 if(b===null)return "";
 const p=chart.palaces.find(q=>q.branch===b);
-return `<div class="palace"><b>${palaceLink(p.name)}</b>${p.isShen?"（身宮）":""} <span class="gz">${STEMS[p.stem]}${BRANCHES[p.branch]}・${p.ageStart}〜${p.ageEnd}歳</span><br>${starLabel(p)}</div>`;
+return `<div class="palace"><b>${palaceLink(p.name)}</b>${p.isShen?"（身宮）":""} <span class="gz">${STEMS[p.stem]}${BRANCHES[p.branch]}${SHARED_VIEW?"":`・${p.ageStart}〜${p.ageEnd}歳`}</span><br>${starLabel(p)}</div>`;
 });
 const gridHtml=`<div class="palaces" role="table" aria-label="十二宮の命盤">
 ${cells.slice(0,5).join("")}
@@ -1447,10 +1504,10 @@ const shareText=`${chart.borrowed?`私の命宮は空宮で、対宮の主星は
 root.innerHTML=`
 <section class="frame">
 <h2>八角鏡に映る、あなたの命盤</h2>
-<p class="center muted">${esc(chart.lunarDateText)}生まれ／四柱 ${esc(chart.chineseDate)}／${palaceLink("命宮")} ${STEMS[chart.ming.stem]}${BRANCHES[chart.ming.branch]}${chart.borrowed?"（空宮のため"+palaceLink("遷移宮")+"の主星を読みます）":""}${chart.hourUnknown?"／"+HOUR_UNKNOWN_NOTE:""}${chart.genderAssumed?"／大限の巡りは女性として計算":""}</p>
-<p class="center"><span class="chip">命主 ${esc(chart.soulStar)}</span> <span class="chip">身主 ${esc(chart.bodyStar)}</span> <span class="chip">${esc(chart.fiveElementsClass)} ／ 命宮：${BRANCHES[chart.ming.branch]} ／ 納音：${esc(nayinFormal(chart))}</span> <span class="chip">${ageLabel(data.date)}（満年齢）</span></p>
+<p class="center muted">${SHARED_VIEW?"":`${esc(chart.lunarDateText)}生まれ／四柱 ${esc(chart.chineseDate)}／`}${palaceLink("命宮")} ${STEMS[chart.ming.stem]}${BRANCHES[chart.ming.branch]}${chart.borrowed?"（空宮のため"+palaceLink("遷移宮")+"の主星を読みます）":""}${chart.hourUnknown?"／"+HOUR_UNKNOWN_NOTE:""}${chart.genderAssumed?"／大限の巡りは女性として計算":""}</p>
+<p class="center"><span class="chip">命主 ${esc(chart.soulStar)}</span> <span class="chip">身主 ${esc(chart.bodyStar)}</span> <span class="chip">${esc(chart.fiveElementsClass)} ／ 命宮：${BRANCHES[chart.ming.branch]} ／ 納音：${esc(nayinFormal(chart))}</span>${SHARED_VIEW?"":` <span class="chip">${ageLabel(data.date)}（満年齢）</span>`}</p>
 <p class="center">これは、中国占星術の帝王・紫微斗数により、50万通り以上の組み合わせの中から導き出された、あなただけの命盤でございます。<br><a href="about.html">紫微斗数とは ›</a></p>
-<p>数ある占術の中から、帝王学・秘伝の占術として受け継がれてきた紫微斗数に辿り着かれたあなたは、星の理（ことわり）を読み解く高い知性と審美眼をお持ちの特別な方でございます。ここからは、あなたの命盤に刻まれた星々の巡りの核心を、お伝えいたします。</p><img class="mirror" src="${imgUrl}" alt="中国式超本格占い紫微斗JAPANの八角鏡の命盤画像。十二宮の主星と、トップページへアクセスできるQRコードを中央に配置">
+<p>数ある占術の中から、帝王学・秘伝の占術として受け継がれてきた紫微斗数に辿り着かれたあなたは、星の理（ことわり）を読み解く高い知性と審美眼をお持ちの特別な方でございます。ここからは、あなたの命盤に刻まれた星々の巡りの核心を、お伝えいたします。</p><img class="mirror" src="${imgUrl}" alt="中国式超本格占い紫微斗JAPANの八角鏡の命盤画像。十二宮の主星と、鑑定結果ページへアクセスできるQRコードを中央に配置">
 <div class="actions"><a class="btn save-mirror" href="${imgUrl}" download="shibitojapan-meiban-hakkaku-kagami.png">八角鏡の命盤を保存する</a></div>
 ${gridHtml}
 ${sihuaChips(chart)}
@@ -1469,7 +1526,7 @@ ${shareButtons(shareText,{kind:"meiban",label:"無料・命盤鑑定",
 headline:chart.borrowed?"命宮は空宮":"命宮主星「"+chart.mainStars.join("・")+"」",
 sub:chart.borrowed?"対宮主星「"+chart.mainStars.join("・")+"」":infos.map(i=>i.key).join("・"),
 lines:["命主 "+chart.soulStar+" ／ 身主 "+chart.bodyStar,chart.fiveElementsClass+" ／ 納音 "+nayinFormal(chart)],
-lucky:themeColor,luckyLabel:"人生のテーマカラー",url:SITE_URL+"#meiban"})}
+lucky:themeColor,luckyLabel:"人生のテーマカラー",payload:data,fallbackUrl:SITE_URL+"#meiban"})}
 ${paidFunnelHtml("unmei")}
 ${paidFunnelHtml("reki")}
 </section>`;
@@ -1530,7 +1587,7 @@ const ch=buildChart(date,hour||"",gender||"other");
 const img=drawMirror(ch,{date,hour:hour||"",gender:gender||"female",blood:blood||"",pref:pref||""},document.createElement("canvas"));
 const dp=date.split("-").map(Number);
 const dateJp=dp.length===3?`${dp[0]}年${dp[1]}月${dp[2]}日`:"";
-return `<figure class="mirror-fig"><figcaption>${label}<span class="mirror-caption-date">${dateJp}（${ch.borrowed?"命宮は空宮・対宮主星":"命宮主星"} ${esc(ch.mainStars.join("・"))}）</span></figcaption><img class="mirror" src="${img}" alt="${label}の八角鏡・命盤画像"><p class="center"><a class="btn sub save-mirror" href="${img}" download="shibitojapan-meiban-${label==="あなたの命盤"?"you":"partner"}.png">命盤画像を保存する</a></p></figure>`;
+return `<figure class="mirror-fig"><figcaption>${label}<span class="mirror-caption-date">${SHARED_VIEW?"":dateJp}（${ch.borrowed?"命宮は空宮・対宮主星":"命宮主星"} ${esc(ch.mainStars.join("・"))}）</span></figcaption><img class="mirror" src="${img}" alt="${label}の八角鏡・命盤画像"><p class="center"><a class="btn sub save-mirror" href="${img}" download="shibitojapan-meiban-${label==="あなたの命盤"?"you":"partner"}.png">命盤画像を保存する</a></p></figure>`;
 };
 const personalityHtml="<h3>"+partnerCall+"の性格</h3><p>"+esc(PARTNER_PERSONALITY[bStar]||"")+"</p>";
 let fuHtmlA="",fuHtmlB="",kakuHtmlA="",kakuHtmlB="";
@@ -1568,7 +1625,7 @@ ${luckyItemCard(themeColor)}
 <p class="center"><a href="glossary.html">詳しい紫微斗数の用語集はこちら</a></p>
 ${shareButtons(shareText,{kind:"aisho",label:"無料・相性鑑定",
 headline:aStar+" × "+bStar,sub:"二人の命宮主星",
-score:score,scoreLabel:"縁の深さ",lines:[],lucky:themeColor,luckyLabel:"二人のテーマカラー",url:SITE_URL+"#aisho"})}
+score:score,scoreLabel:"縁の深さ",lines:[],lucky:themeColor,luckyLabel:"二人のテーマカラー",payload:data,fallbackUrl:SITE_URL+"#aisho"})}
 <h3>二人の命盤が重なる時</h3>
 <p>夫妻宮に宿る星、三方四正の巡り、大限と流年の交わり、そして化禄と化忌の重なり――二人の宿命が強く交わる時期は、すでに二つの命盤に刻まれております。その時期がいつ訪れ、どう動けば縁が実りへ変わるのか。ここから先は、相性完全版にて余すところなくお明かしいたします。</p>
 ${paidFunnelHtml("aisho")}
@@ -1578,7 +1635,7 @@ ${paidFunnelHtml("aisho")}
 // 本日の運勢の結果ページ
 function renderDaily(){
 const root=$("result-root");const data=loadData("shibito:daily")||{date:"",gender:"female",hour:""};
-const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+const now=SHARED_ASOF?new Date(SHARED_ASOF+"T12:00:00+09:00"):new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
 const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 const lunar=lunarOf(todayStr);
 const rokuyo=mod(lunar.month+lunar.day,6);
@@ -1628,7 +1685,7 @@ headline:"本日の総合運",
 sub:(now.getMonth()+1)+"月"+now.getDate()+"日・"+ROKUYO[rokuyo]+" ／ 勝負の刻 "+hours[luckyIdx]+"の刻",
 score:score,scoreLabel:"本日の総合運",
 lines:chart?[(chart.borrowed?"対宮主星「":"命宮主星「")+chart.mainStars.join("・")+"」"]:[],
-lucky:subColor,luckyLabel:"今日のサブカラー",url:SITE_URL+"#daily"})}
+lucky:subColor,luckyLabel:"今日のサブカラー",payload:data,fallbackUrl:SITE_URL+"#daily"})}
 ${paidFunnelHtml("reki","明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦はこちら")}
 </section>`;
 }
@@ -1638,7 +1695,7 @@ function renderFengshui(){
 const root=$("result-root");const data=loadData("shibito:fengshui");
 if(!data){root.innerHTML=noDataHtml();return}
 const{room,dir,air}=data;
-const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+const now=SHARED_ASOF?new Date(SHARED_ASOF+"T12:00:00+09:00"):new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
 const todayStr=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
 const lucky=subColorFor("fengshui|"+room+"|"+dir,"",null,todayStr,null);
 const goodDir={"玄関":["北","東","南東"],"寝室":["北","西","北西"],"リビング":["南","南東","東"],"仕事部屋":["北西","西","北"],"台所":["東","南東","北"]}[room]||[];
@@ -1671,7 +1728,7 @@ ${colorCardHtml({label:"今日の吉色（サブカラー）",color:lucky},null,
 ${luckyItemCard(lucky)}
 ${shareButtons(shareText,{kind:"fengshui",label:"無料・風水／開運",
 headline:"住まいの気",sub:room+"・"+dir,
-score:score,scoreLabel:"住まいの気",lines:[],lucky:lucky,luckyLabel:"今日の吉色（サブカラー）",url:SITE_URL+"#fengshui"})}
+score:score,scoreLabel:"住まいの気",lines:[],lucky:lucky,luckyLabel:"今日の吉色（サブカラー）",payload:data,fallbackUrl:SITE_URL+"#fengshui"})}
 ${paidFunnelHtml("reki","住まいの気とあわせて、日々の運勢と最強開運日を13ヶ月先まで見渡す暦はこちら")}
 </section>`;
 }
@@ -2473,10 +2530,33 @@ mountColumnTagFilter();
 // STAR_PALACE / BLOOD_TEXT / detectKakkyoku など後方の定義を使うため。
 // 途中で呼ぶと const の TDZ で ReferenceError になる）。
 const resultPage=document.body?.dataset?.result;
-if(resultPage==="meiban")renderMeiban();
-else if(resultPage==="aisho")renderAisho();
-else if(resultPage==="daily")renderDaily();
-else if(resultPage==="fengshui")renderFengshui();
+const renderResultPage=()=>{
+  if(resultPage==="meiban")renderMeiban();
+  else if(resultPage==="aisho")renderAisho();
+  else if(resultPage==="daily")renderDaily();
+  else if(resultPage==="fengshui")renderFengshui();
+};
+const __shareId=(()=>{try{return new URLSearchParams(location.search).get("s")||"";}catch(e){return "";}})();
+const __legacyD=(()=>{try{return new URLSearchParams(location.search).get("d")||"";}catch(e){return "";}})();
+if(resultPage&&__shareId){
+  // シェアされた結果ページ: 保存済み結果を取得して、生年月日を伏せて表示する
+  SHARED_VIEW=true;
+  SHARED_URL=SITE_URL+"result-"+resultPage+".html?s="+encodeURIComponent(__shareId);
+  fetch(FREE_SHARE_API+"?id="+encodeURIComponent(__shareId))
+    .then(r=>{if(!r.ok)throw new Error("share "+r.status);return r.json();})
+    .then(j=>{
+      if(!j||j.kind!==resultPage||!j.data)throw new Error("share kind");
+      SHARED_DATA=j.data;SHARED_ASOF=j.asOf||"";
+      renderResultPage();
+    })
+    .catch(()=>{
+      const root=$("result-root");
+      if(root)root.innerHTML=`<section class="frame"><h2>鑑定の頁が見つかりませんでした</h2><p class="center">シェアされた鑑定結果の保存が見つかりませんでした。トップページから、無料鑑定をお試しください。</p><div class="actions"><a class="btn" href="index.html#${resultPage}">無料で占う</a></div></section>`;
+    });
+}else{
+  if(resultPage&&__legacyD){SHARED_VIEW=true;SHARED_URL=location.href;}
+  renderResultPage();
+}
 
 // 命盤画像の保存。iPhoneでは共有シート（写真に保存）、不可ならダウンロード。
 // 既定動作の停止とBlob化は同期的に行い、ユーザー操作の有効期限を切らさない。
