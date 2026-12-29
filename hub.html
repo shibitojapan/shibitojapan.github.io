@@ -77,7 +77,7 @@
   function slotEl(p,n,slot){
     var box=document.createElement("div");box.className="hub-slot";
     if(slot&&slot.locked_at){
-      box.innerHTML="<h3>"+n+"名様分</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p>";
+      box.innerHTML="<h3>"+n+"名様分</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p><p class=\"center\"><a class=\"btn\" href=\"view.html?token="+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+"\">鑑定結果を見る</a></p>";
       return box;
     }
     var hourOpts=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");

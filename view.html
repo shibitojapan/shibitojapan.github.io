@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鑑定結果｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d24">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<script src="https://cdn.jsdelivr.net/npm/iztro@2.7.1/dist/iztro-v2.7.1.min.js"></script>
+</head>
+<body id="top" class="after-purchase">
+<header class="hero small site-header site-header--no-home-link">
+<p class="kicker">中国式超本格占い</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1 id="view-title">鑑定結果</h1>
+<div class="smoke" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<section class="frame">
+<p id="view-status">鑑定を開いております。少々お待ちくださいませ…</p>
+<div id="premium-root"></div>
+<div id="premium-cross-slot"></div>
+<p id="view-error" hidden>申し訳ございません。このURLでは鑑定を確認できませんでした。URLが途中で切れていないかご確認ください。</p>
+</section>
+</main>
+<footer><p>© 中国式超本格占い 紫微斗JAPAN</p></footer>
+<script>
+(function(){
+  var API="https://shibitojapan-api.shibitojapan.workers.dev";
+  var q=new URLSearchParams(location.search);
+  var token=q.get("token"),pid=q.get("purchase_id"),slot=q.get("slot_no");
+  function fail(){document.getElementById("view-status").hidden=true;document.getElementById("view-error").hidden=false;}
+  if(!token){fail();return;}
+  var qs="?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):"");
+  fetch(API+"/api/result"+qs).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var kind=d.product==="reki"?"reki":"unmei";
+    document.body.dataset.page="premium-"+kind;
+    document.getElementById("view-title").textContent=kind==="reki"?"年間開運バイオリズム暦":"超詳細・個別運命鑑定書";
+    var rec={date:d.date,hour:d.hour||"",gender:d.gender,blood:d.blood||"",pref:d.pref||"日本",calName:d.name||"",buyDate:d.buyDate||""};
+    var v=btoa(unescape(encodeURIComponent(JSON.stringify(rec)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    history.replaceState(null,"",location.pathname+"?view="+v);
+    return fetch(API+"/api/result-app"+qs).then(function(r){if(!r.ok)throw 0;return r.text();});
+  }).then(function(code){
+    document.getElementById("view-status").hidden=true;
+    var s=document.createElement("script");s.textContent=code;document.body.appendChild(s);
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@
 <p class="center"><button type="button" class="btn" id="f-submit">この内容で確定する</button></p>
 <p class="gift-note" id="f-msg" hidden></p>
 </div>
-<p class="gift-note" id="gift-done" hidden>入力が確定いたしました。このURLがあなた専用の閲覧URLでございます。大切に保存してください。</p>
+<p class="gift-note" id="gift-done" hidden>入力が確定いたしました。このURLがあなた専用の閲覧URLでございます。大切に保存してください。</p><p class="center" id="gift-view" hidden><a class="btn" id="gift-view-link">鑑定結果を見る</a></p>
 </div>
 <p id="gift-error" class="gift-note" hidden>申し訳ございません。このURLでは贈り物を確認できませんでした。URLが途中で切れていないかご確認ください。</p>
 </section>
@@ -60,7 +60,7 @@
       document.getElementById("gift-body").hidden=false;
       document.getElementById("gift-head").textContent=(d.sender?d.sender+" 様より、":"")+(PRODUCTS[d.product]||"有料鑑定")+"のプレゼントが届いております。";
       if(d.message)document.getElementById("gift-message").textContent="「"+d.message+"」";
-      if(d.locked){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;}
+      if(d.locked){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;document.getElementById("gift-view").hidden=false;document.getElementById("gift-view-link").href="view.html?token="+encodeURIComponent(token);}
     }).catch(fail);
   document.getElementById("f-submit").addEventListener("click",function(){
     var name=document.getElementById("f-name").value.trim();
@@ -74,7 +74,7 @@
     fetch(API+"/api/gift/input",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({token:token,name:name,date:date,hour:hour,gender:gender})})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;})
+      .then(function(){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;document.getElementById("gift-view").hidden=false;document.getElementById("gift-view-link").href="view.html?token="+encodeURIComponent(token);})
       .catch(function(){btn.disabled=false;btn.textContent="この内容で確定する";msg.hidden=false;msg.textContent="申し訳ございません。確定できませんでした。もう一度お試しください。";});
   });
 })();
