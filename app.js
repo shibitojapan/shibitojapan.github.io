@@ -1019,9 +1019,45 @@ delegateOnce("sample-daily",document,"click",e=>{
 });
 // hash の指す要素が閉じた details の中にある場合（カレンダー見本の各月シート等）は、
 // 開いてからその位置へ進む。開かないと頁の先頭に戻ったように見えるため。
+// カレンダー見本で「この月のカレンダー」を押した時は、その月1枚だけを表示する。
+// 全13ヶ月分が一気に開くと、押した月がどこか分からなくなるため。
+function focusSampleCalMonth(id){
+  if(!/^sample-cal-\d{4}-\d{2}$/.test(id||""))return false;
+  const target=document.getElementById(id);
+  const root=document.getElementById("sample-cal-root");
+  const months=document.getElementById("sample-cal-months");
+  if(!target||!root||!months)return false;
+  root.style.display=root.contains(target)?"":"none";
+  months.style.display=months.contains(target)?"":"none";
+  months.querySelectorAll(".sample-cal-month").forEach(w=>{w.style.display=w.contains(target)?"":"none";});
+  const details=months.querySelector("details.sample-cal-details");
+  if(details){details.open=true;const s=details.querySelector("summary");if(s)s.style.display="none";}
+  let bar=document.getElementById("sample-cal-focus-bar");
+  if(!bar){
+    bar=document.createElement("p");bar.id="sample-cal-focus-bar";bar.className="center";
+    bar.innerHTML='<a class="btn sub" href="sample-calendar.html#sample-cal-pdf">全13ヶ月分のカレンダー見本を見る ›</a>';
+    months.parentNode.insertBefore(bar,months.nextSibling);
+  }
+  bar.style.display="";
+  setTimeout(()=>target.scrollIntoView({block:"start"}),60);
+  return true;
+}
+function clearSampleCalFocus(){
+  const root=document.getElementById("sample-cal-root");
+  const months=document.getElementById("sample-cal-months");
+  if(!root||!months)return;
+  root.style.display="";months.style.display="";
+  months.querySelectorAll(".sample-cal-month").forEach(w=>{w.style.display="";});
+  const details=months.querySelector("details.sample-cal-details");
+  if(details){details.open=false;const s=details.querySelector("summary");if(s)s.style.display="";}
+  const bar=document.getElementById("sample-cal-focus-bar");
+  if(bar)bar.style.display="none";
+}
 function revealHashTarget(){
   const id=location.hash&&decodeURIComponent(location.hash.slice(1));
   if(!id)return;
+  if(focusSampleCalMonth(id))return;
+  if(id==="sample-cal-pdf"||id==="sample-cal")clearSampleCalFocus();
   const el=document.getElementById(id);if(!el)return;
   let d=el.closest("details");let opened=false;
   while(d){if(!d.open){d.open=true;opened=true;}d=d.parentElement&&d.parentElement.closest("details");}
