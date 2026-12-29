@@ -452,3 +452,41 @@ body.pdf-printing .a4-page:last-child{break-after:auto}
 .daily-cal-print.weeks-6 .print-advice{font-size:.64cqw;line-height:1.3}
 .daily-cal-print .print-wave{height:2.3cqw;background:rgba(255,255,255,.45)}
 .daily-cal-print.weeks-6 .print-wave{height:1.75cqw}
+
+/* カレンダー指示の総点検（2026-12-30）前戻しではなく全指示の両立:
+   ①ヘッダーはQRの上端=鑑定番号・年/ブランド、下端=要注意日・月タイトルに揃え
+     縦幅を稼ぐ ②稼いだ分はカレンダー行と波帯へ回す
+   ③曜日見出しは背景が少し透ける ④本文は全文・読める大きさ
+   ⑤波は帯を高く・線は細め・金運は濃い金色で見やすく
+   ⑥DL前の印刷見本（オーバーレイ）はスマホでも潰れない幅で横スクロール */
+.pdf-overlay .daily-cal-print,.sample-cal .daily-cal-print{padding:1.2cqw 1.8cqw}
+.daily-cal-print .print-head-band{align-items:stretch;padding:.05cqw .1cqw .45cqw;margin-bottom:.35cqw}
+.daily-cal-print .print-head-main{display:flex;flex-direction:column;justify-content:space-between}
+.daily-cal-print .print-brandline{line-height:1.15;margin:0}
+.daily-cal-print .print-year{font-size:1.45cqw}
+.daily-cal-print .print-brand{font-size:1.32cqw}
+.daily-cal-print .print-title{font-size:3.9cqw;line-height:1.02;margin:0}
+.daily-cal-print .print-title .cal-name{font-size:2.4cqw}
+.daily-cal-print .print-head-side{align-items:stretch;gap:1.2cqw}
+.daily-cal-print .print-head-text{display:flex;flex-direction:column;justify-content:space-between;gap:0;text-align:right}
+.daily-cal-print .print-serial-top{font-size:1cqw;line-height:1.15;margin:0}
+.daily-cal-print .print-legend{font-size:1cqw;line-height:1.15;margin:0}
+.daily-cal-print .print-ranks{margin:0}
+.daily-cal-print .print-rank{font-size:.95cqw;line-height:1.35;margin:0}
+.daily-cal-print .print-qr img,.daily-cal-print .print-qr svg{width:5.2cqw;height:5.2cqw}
+.daily-cal-print .print-cell.head{background:rgba(43,6,77,.86);font-size:1.05cqw;padding:.28cqw 0}
+.daily-cal-print .print-cell.head.sat{background:rgba(125,190,235,.88)}
+.daily-cal-print .print-cell.head.sun{background:rgba(244,160,180,.90)}
+.daily-cal-print .print-cell{padding:.3cqw .45cqw}
+.daily-cal-print .print-date b{font-size:1.8cqw}
+.daily-cal-print.weeks-6 .print-date b{font-size:1.6cqw}
+.daily-cal-print .print-tag{font-size:.65cqw}
+.daily-cal-print.weeks-6 .print-tag{font-size:.6cqw}
+.daily-cal-print .print-advice{display:block;font-size:.76cqw;line-height:1.3;max-height:none;overflow:visible;-webkit-line-clamp:unset}
+.daily-cal-print.weeks-6 .print-advice{font-size:.70cqw;line-height:1.28}
+.daily-cal-print .print-wave{flex:none;height:2.7cqw;background:rgba(255,255,255,.55)}
+.daily-cal-print.weeks-6 .print-wave{height:2.1cqw}
+@media(max-width:700px){
+.pdf-overlay{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pdf-overlay .daily-cal-print{width:760px;max-width:none;margin:0 0 18px}
+}
