@@ -490,3 +490,23 @@ body.pdf-printing .a4-page:last-child{break-after:auto}
 .pdf-overlay{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .pdf-overlay .daily-cal-print{width:760px;max-width:none;margin:0 0 18px}
 }
+
+/* 印刷見本はみ出し・余白白統一・波と文字重なり（2026-12-30）
+   シートだけ横スクロール枠に入れ、ボタン・案内は画面幅に収める。
+   余白日は通常セルと同じ白68%。本文は少し小さくして波帯へ
+   はみ出さない。見本・有料共通、全月同じ指定。 */
+.pdf-overlay{overflow-x:hidden;max-width:100vw;box-sizing:border-box}
+.pdf-overlay .pdf-toolbar,.pdf-overlay .pdf-guide,.pdf-overlay .conveni-print,.pdf-overlay .pdf-rescue-toggle,.pdf-overlay .pdf-rescue-slot,.pdf-overlay .sample-disclaimer{max-width:100%;box-sizing:border-box}
+.pdf-sheet-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 auto 18px}
+.pdf-sheet-scroll .daily-cal-print{margin:0 auto}
+@media(max-width:700px){
+.pdf-overlay{overflow-x:hidden}
+.pdf-sheet-scroll .daily-cal-print{width:760px;max-width:none}
+}
+.daily-cal-print .print-cell.blank{background:rgba(255,255,255,.68)}
+.daily-cal-print .print-week{min-height:0}
+.daily-cal-print .print-cell{overflow:hidden;min-height:0}
+.daily-cal-print .print-advice{font-size:.72cqw;line-height:1.24}
+.daily-cal-print.weeks-6 .print-advice{font-size:.66cqw;line-height:1.22}
+.daily-cal-print .print-wave{margin-top:.18cqw}
+body.pdf-printing .pdf-overlay .pdf-sheet-scroll{display:block!important;overflow:visible!important;max-width:none!important;margin:0!important}
