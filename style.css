@@ -3304,3 +3304,11 @@ h1.sample-title{font-size:clamp(20px,6.8vw,44px)}
 .review-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.7}
 .review-consent input[type="checkbox"]{width:22px;height:22px;flex:0 0 auto;margin:2px 0 0;accent-color:#d4af37}
 .review-form input::placeholder,.review-form textarea::placeholder{color:#b8a6dd;opacity:1}
+
+/* 四化の宿り（無料鑑定）: タイトル左寄せ、チップは同寸固定で2列（2026-12-29y） */
+h3.sihua-title{text-align:left}
+.chips.sihua-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:stretch;max-width:680px;margin:14px 0}
+.chips.sihua-chips .chip{display:flex;align-items:center;justify-content:center;width:100%;height:54px;min-height:54px;margin:0;padding:6px 4px;box-sizing:border-box;font-size:15px;font-weight:700;letter-spacing:0;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:break-word}
+/* Xボタン: 黒地・白文字でXと分かる配色（フォローボタンと共通） */
+.btn.btn-x{background:#000;border-color:#536471;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.btn.btn-x:hover,.btn.btn-x:focus-visible{background:#16181c;border-color:#fff;color:#fff}

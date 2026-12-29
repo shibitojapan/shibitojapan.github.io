@@ -859,7 +859,7 @@ delegateOnce("save-share-card",document,"click",async e=>{
 <img class="share-card-img" src="${dataUrl}" alt="シェア用カード画像">
 <p class="share-card-guide">下のボタンで保存できます（iPhoneは共有シートの「写真に保存」／「ファイルに保存」）。画像の長押しでも保存できます。カードのQRコードを読み取ると、この鑑定結果のページが開きます（生年月日は表示されません）。Xへポストする場合は、保存した画像を添付してください。</p>
 <div class="share-card-actions">
-<a class="btn share-card-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(xText)}">𝕏にポストする</a>
+<a class="btn btn-x share-card-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(xText)}">𝕏にポストする</a>
 <button type="button" class="btn share-card-share">画像を保存・送る</button>
 <button type="button" class="btn sub share-card-close">閉じる</button>
 </div></div>`;
@@ -1000,7 +1000,7 @@ if(card){card.shareTextBase=text;card.shareText=text+" "+(card.shareUrl||SITE_UR
 const shareText=card?card.shareText:(text+" "+SITE_URL);
 return `<div class="actions share-actions">
 ${shareCardButton(card,i)}
-<a class="btn sub share-x-btn" data-share-card="${i}" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}">鑑定結果を分かち合う</a>
+<a class="btn btn-x share-x-btn" data-share-card="${i}" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}">𝕏で鑑定結果を分かち合う</a>
 <button type="button" class="btn sub copy-btn" data-share-card="${i}" data-copy="${esc(shareText)}">鑑定結果のページを写し取る</button>
 </div>
 <p class="share-card-note">シェア用カードのQRコードと、X・コピーのリンクは、この鑑定結果のページへ進みます。開いた先で生年月日は表示されません。結果は、カード作成・シェアのボタンを押した時にだけ保存されます。</p>
@@ -1382,7 +1382,7 @@ chart.palaces.forEach(p=>p.stars.forEach(st=>{if(st.sihua)found.push({p,st})}));
 const order={"化禄":0,"化権":1,"化科":2,"化忌":3};
 found.sort((a,b)=>order[a.st.sihua]-order[b.st.sihua]);
 if(!found.length)return "";
-return `<h3 class="center">四化の宿り</h3><div class="chips">`+found.map(({p,st})=>
+return `<h3 class="sihua-title">四化の宿り</h3><div class="chips sihua-chips">`+found.map(({p,st})=>
 `<span class="chip">${esc(st.name)} ${esc(st.sihua)}（${palaceLink(p.name)}）</span>`).join("")+`</div>`;
 }
 function firstSentences(text,n){
