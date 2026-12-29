@@ -3312,3 +3312,18 @@ h3.sihua-title{text-align:left}
 /* Xボタン: 黒地・白文字でXと分かる配色（フォローボタンと共通） */
 .btn.btn-x{background:#000;border-color:#536471;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .btn.btn-x:hover,.btn.btn-x:focus-visible{background:#16181c;border-color:#fff;color:#fff}
+
+/* 月タイル同寸・12月落ち防止／感想フォーム閉鎖／暦PDF見本合わせ（2026-12-30）
+   月タイルは文字拡大(--fs-scale)に連動させず少し小さく固定し、
+   3列同寸・改行なしで「2027/12月」が落ちないようにする。
+   感想は送信後 form[hidden] を確実に閉じる（display:grid が
+   hidden を上書きしていたのがフォーム残りの原因）。
+   暦PDFは見本PDFに合わせ、鑑定番号を冒頭右上へ、カレンダー名を
+   月と並ぶ大きさにし、下部の鑑定証番号行を無くして格子を広げる。 */
+.month-nav-tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.month-nav-tag{height:52px;min-height:52px;padding:0 2px;font-size:min(15px,3.8vw);letter-spacing:0;white-space:nowrap;box-sizing:border-box}
+.review-form[hidden]{display:none!important}
+.daily-cal-print .print-title .cal-name{font-size:2.6cqw;margin-left:1cqw;vertical-align:.06em;font-style:italic;color:#fff8e6}
+.daily-cal-print .print-serial-top{margin:0 0 .4cqw;font-size:1.05cqw;font-weight:700;letter-spacing:.04em;color:#fff8e6;white-space:nowrap;text-align:right}
+.daily-cal-print>.print-stamp{display:none!important}
+.daily-cal-print .print-advice{font-size:.78cqw;line-height:1.28}

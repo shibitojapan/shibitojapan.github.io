@@ -376,3 +376,10 @@ body.pdf-printing .a4-page-break{display:none!important}
 body.pdf-printing .a4-page{break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 body.pdf-printing .a4-page:last-child{break-after:auto}
 }
+
+/* 暦PDF見本合わせ・感想フォーム閉鎖（2026-12-30）文字の太さは維持 */
+.review-form[hidden]{display:none!important}
+.daily-cal-print .print-title .cal-name{font-size:2.6cqw;margin-left:1cqw;vertical-align:.06em;font-style:italic;color:#fff8e6}
+.daily-cal-print .print-serial-top{margin:0 0 .4cqw;font-size:1.05cqw;font-weight:700;letter-spacing:.04em;color:#fff8e6;white-space:nowrap;text-align:right}
+.daily-cal-print>.print-stamp{display:none!important}
+.daily-cal-print .print-advice{font-size:.78cqw;line-height:1.28}
