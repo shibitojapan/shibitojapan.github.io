@@ -89,7 +89,33 @@
       '<label>性別<select class="f-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>'+
       '<p class="hub-warn">確定後は入力内容を変更できません。生年月日・出生時刻・性別に誤りがないか、よくご確認のうえ確定してください。</p>'+
       '<p class="center"><button type="button" class="btn f-submit">この内容で確定する</button></p>'+
+      '<hr><h3>この枠をプレゼントする</h3>'+
+      '<label>贈り主のお名前<input type="text" class="g-sender" maxlength="40" autocomplete="off"></label>'+
+      '<label>一言メッセージ<input type="text" class="g-message" maxlength="200" autocomplete="off"></label>'+
+      '<p class="center"><button type="button" class="btn g-create">プレゼントURLを発行する</button></p>'+
+      '<div class="g-result" hidden><label>プレゼントURL<input type="text" class="g-url" readonly></label>'+
+      '<p class="center"><button type="button" class="btn g-copy">URLをコピー</button> <a class="btn g-line" target="_blank" rel="noopener" style="background:#06c755">LINEで送る</a></p>'+
+      '<p class="hub-note">相手の方がこのURLからご自身で入力し、確定後は入力欄が閉じます。入力内容はあなたには表示されません。入力期限はご購入から1年以内です。</p></div>'+
       '<p class="hub-note f-msg" hidden></p>';
+    box.querySelector(".g-create").addEventListener("click",function(){
+      var msg=box.querySelector(".f-msg");
+      fetch(API+"/api/gift/create",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({token:token,purchase_id:p.id,slot_no:n,
+          sender:box.querySelector(".g-sender").value.trim(),
+          message:box.querySelector(".g-message").value.trim()})})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(d){
+          box.querySelector(".g-result").hidden=false;
+          box.querySelector(".g-url").value=d.gift_url;
+          box.querySelector(".g-line").href="https://line.me/R/msg/text/?"+encodeURIComponent("贈り物が届いております。下記の専用URLより生年月日と出生時刻をご入力くださいませ。\n"+d.gift_url);
+        })
+        .catch(function(){msg.hidden=false;msg.textContent="申し訳ございません。発行できませんでした。もう一度お試しください。";});
+    });
+    box.querySelector(".g-copy").addEventListener("click",function(){
+      var u=box.querySelector(".g-url");u.select();
+      if(navigator.clipboard)navigator.clipboard.writeText(u.value);
+      this.textContent="コピーしました";
+    });
     box.querySelector(".f-submit").addEventListener("click",function(){
       var name=box.querySelector(".f-name").value.trim();
       var date=box.querySelector(".f-date").value;

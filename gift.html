@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贈り物が届いております｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d24">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<style>
+.gift-note{text-align:left;line-height:1.9}
+.gift-box{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:18px;margin:18px 0;background:rgba(13,10,26,.45)}
+.gift-box label{display:block;margin:14px 0;text-align:left}
+.gift-warn{color:#ffb3c2;font-weight:700;line-height:1.8}
+.gift-msg{font-size:18px;line-height:2;text-align:center}
+</style>
+</head>
+<body id="top">
+<header class="hero small site-header site-header--no-home-link">
+<p class="kicker">中国式超本格占い</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1>贈り物が届いております</h1>
+<div class="smoke" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<section class="frame">
+<p id="gift-status">読み込んでおります。少々お待ちくださいませ…</p>
+<div id="gift-body" hidden>
+<p class="gift-msg" id="gift-head"></p>
+<p class="gift-msg" id="gift-message"></p>
+<p class="gift-note">下記に生年月日と出生時刻をご入力くださいませ。入力が確定いたしますと、あなた専用の鑑定が開きます。ご入力いただいた内容は贈り主さまには表示されませんので、安心してご入力ください。</p>
+<div class="gift-box" id="gift-form">
+<label>お名前（ニックネーム可）<input type="text" id="f-name" maxlength="40" autocomplete="off"></label>
+<label>生年月日<input type="date" id="f-date" required></label>
+<label>出生時刻<select id="f-hour"></select></label>
+<label>性別<select id="f-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>
+<p class="gift-warn">入力期限はご購入から1年以内です。確定後は入力内容を変更できません。生年月日・出生時刻・性別に誤りがないか、よくご確認のうえ確定してください。</p>
+<p class="center"><button type="button" class="btn" id="f-submit">この内容で確定する</button></p>
+<p class="gift-note" id="f-msg" hidden></p>
+</div>
+<p class="gift-note" id="gift-done" hidden>入力が確定いたしました。このURLがあなた専用の閲覧URLでございます。大切に保存してください。</p>
+</div>
+<p id="gift-error" class="gift-note" hidden>申し訳ございません。このURLでは贈り物を確認できませんでした。URLが途中で切れていないかご確認ください。</p>
+</section>
+</main>
+<footer><p>© 中国式超本格占い 紫微斗JAPAN</p></footer>
+<script>
+(function(){
+  var API="https://shibitojapan-api.shibitojapan.workers.dev";
+  var token=new URLSearchParams(location.search).get("token");
+  var PRODUCTS={unmei:"超詳細・個別運命鑑定書",reki:"年間開運バイオリズム暦（開運Calendar）"};
+  var HOURS=[["","不明"],["0","0〜1時（早子時）"],["1","1〜3時（丑時）"],["2","3〜5時（寅時）"],["3","5〜7時（卯時）"],["4","7〜9時（辰時）"],["5","9〜11時（巳時）"],["6","11〜13時（午時）"],["7","13〜15時（未時）"],["8","15〜17時（申時）"],["9","17〜19時（酉時）"],["10","19〜21時（戌時）"],["11","21〜23時（亥時）"],["12","23〜24時（晩子時）"]];
+  document.getElementById("f-hour").innerHTML=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
+  function fail(){document.getElementById("gift-status").hidden=true;document.getElementById("gift-error").hidden=false;}
+  if(!token){fail();return;}
+  fetch(API+"/api/gift?token="+encodeURIComponent(token))
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      document.getElementById("gift-status").hidden=true;
+      document.getElementById("gift-body").hidden=false;
+      document.getElementById("gift-head").textContent=(d.sender?d.sender+" 様より、":"")+(PRODUCTS[d.product]||"有料鑑定")+"のプレゼントが届いております。";
+      if(d.message)document.getElementById("gift-message").textContent="「"+d.message+"」";
+      if(d.locked){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;}
+    }).catch(fail);
+  document.getElementById("f-submit").addEventListener("click",function(){
+    var name=document.getElementById("f-name").value.trim();
+    var date=document.getElementById("f-date").value;
+    var hour=document.getElementById("f-hour").value;
+    var gender=document.getElementById("f-gender").value;
+    var msg=document.getElementById("f-msg");
+    if(!date){msg.hidden=false;msg.textContent="生年月日をご入力ください。";return;}
+    if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\nお名前："+(name||"（未入力）")+"\n生年月日："+date+"\n\nよろしいですか？"))return;
+    var btn=document.getElementById("f-submit");btn.disabled=true;btn.textContent="確定しております…";
+    fetch(API+"/api/gift/input",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({token:token,name:name,date:date,hour:hour,gender:gender})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;})
+      .catch(function(){btn.disabled=false;btn.textContent="この内容で確定する";msg.hidden=false;msg.textContent="申し訳ございません。確定できませんでした。もう一度お試しください。";});
+  });
+})();
+</script>
+</body>
+</html>
