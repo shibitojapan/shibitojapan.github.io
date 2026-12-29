@@ -510,3 +510,30 @@ body.pdf-printing .a4-page:last-child{break-after:auto}
 .daily-cal-print.weeks-6 .print-advice{font-size:.66cqw;line-height:1.22}
 .daily-cal-print .print-wave{margin-top:.18cqw}
 body.pdf-printing .pdf-overlay .pdf-sheet-scroll{display:block!important;overflow:visible!important;max-width:none!important;margin:0!important}
+
+/* 印刷見本はみ出し・段数別縦分割・余白メモ模様（2026-12-30）
+   PDFを開いた下の印刷見本も画面幅からはみ出さない。月は4・5・6段で
+   行・波・文字の縦配分を変える。余白マスは薄白単色＋メモ帳の罫線模様。 */
+.pdf-overlay{width:100%;max-width:100%;overflow-x:hidden;box-sizing:border-box}
+.pdf-overlay>*{max-width:100%;box-sizing:border-box}
+.pdf-overlay .pdf-toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.pdf-overlay .pdf-toolbar .btn{max-width:100%;white-space:normal}
+.pdf-overlay .pdf-guide,.pdf-overlay .pdf-status,.pdf-overlay .sample-disclaimer,.pdf-overlay .conveni-print{overflow-wrap:anywhere}
+.pdf-sheet-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box}
+.pdf-sheet-scroll .daily-cal-print{flex:none}
+.daily-cal-print .print-week:not(.print-head){flex:1 1 0;min-height:0}
+.daily-cal-print .print-cell{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.daily-cal-print .print-cell.head{display:block}
+.daily-cal-print .print-advice{flex:none}
+.daily-cal-print .print-wave{flex:none;margin-top:.12cqw}
+.daily-cal-print.weeks-4 .print-wave{height:2.9cqw}
+.daily-cal-print.weeks-4 .print-advice{font-size:.80cqw;line-height:1.3}
+.daily-cal-print.weeks-4 .print-date b{font-size:1.95cqw}
+.daily-cal-print.weeks-5 .print-wave{height:2.45cqw}
+.daily-cal-print.weeks-5 .print-advice{font-size:.75cqw;line-height:1.27}
+.daily-cal-print.weeks-5 .print-date b{font-size:1.85cqw}
+.daily-cal-print.weeks-6 .print-wave{height:1.75cqw}
+.daily-cal-print.weeks-6 .print-advice{font-size:.64cqw;line-height:1.2}
+.daily-cal-print.weeks-6 .print-date b{font-size:1.55cqw}
+.daily-cal-print.weeks-6 .print-cell{padding:.22cqw .4cqw}
+.daily-cal-print .print-cell.blank{background-color:rgba(255,255,255,.46);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55cqw,rgba(255,255,255,.55) 1.55cqw,rgba(255,255,255,.55) calc(1.55cqw + 1px)),repeating-linear-gradient(to right,transparent 0,transparent 1.55cqw,rgba(255,255,255,.28) 1.55cqw,rgba(255,255,255,.28) calc(1.55cqw + 1px))}
