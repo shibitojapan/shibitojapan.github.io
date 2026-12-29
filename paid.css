@@ -219,8 +219,9 @@
    ============================================================ */
 .lucky-number-medal{color:#ffdf00}
 .lucky-number-medal span,.lucky-number-medal small{color:#ffdf00;text-shadow:none}
-.a4-page::before{opacity:.15}
-.a4-page::after{right:.8cqw;bottom:3cqw;width:25.5cqw;height:25.5cqw;opacity:.30}
+.a4-page::before{opacity:.10;z-index:0}
+.a4-page::after{right:.8cqw;bottom:3cqw;width:25.5cqw;height:25.5cqw;opacity:.17;z-index:0}
+/* 2026-12-30: 鑑定書4枚目最終段落が右下の印と重なり薄く抜けて見えたため、紋章・印を薄くし本文(z-index:1)の下に固定。文字データ自体は欠けていないことを抽出で確認済み。 */
 .a4-cover-page::before,.a4-cover-page::after{display:none}
 .a4-p1 .mirror{border:1.5px solid #d4af37;border-radius:.4cqw;box-sizing:border-box}
 
