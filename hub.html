@@ -6,7 +6,7 @@
 <title>購入者専用ページ｜中国式超本格占い 紫微斗JAPAN</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120d24">
-<link rel="stylesheet" href="style.css?v=20261229l">
+<link rel="stylesheet" href="style.css?v=20261229o">
 <style>
 .hub-note{text-align:left;line-height:1.9}
 .hub-slot{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:18px;margin:18px 0;background:rgba(13,10,26,.45)}
@@ -88,15 +88,15 @@
     if(slot&&slot.locked_at){
       if(slot.is_gift||slot.gift_sender){
         box.className="hub-slot hub-slot--gift";
-        box.innerHTML="<h3>"+n+"人目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 プレゼント済み</span></h3><p class=\"hub-gift-done\"><span class=\"gift-emoji\" aria-hidden=\"true\">🎁</span>プレゼントが<br>届きました</p><p class=\"hub-note center\">相手の方が入力を確定し、鑑定が作成されました。入力欄は閉じております。入力内容と鑑定結果は、相手の方だけがご覧いただけます。</p><p class=\"hub-guide-link\"><a href=\"gift-guide.html\" target=\"_blank\" rel=\"noopener\">プレゼントの説明ページを見る</a></p>";
+        box.innerHTML="<h3>"+n+"個目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 プレゼント済み</span></h3><p class=\"hub-gift-done\"><span class=\"gift-emoji\" aria-hidden=\"true\">🎁</span>プレゼントが<br>届きました</p><p class=\"hub-note center\">相手の方が入力を確定し、鑑定が作成されました。入力欄は閉じております。入力内容と鑑定結果は、相手の方だけがご覧いただけます。</p><p class=\"hub-guide-link\"><a href=\"gift-guide.html\" target=\"_blank\" rel=\"noopener\">プレゼントの説明ページを見る</a></p>";
         return box;
       }
-      box.innerHTML="<h3>"+n+"人目の枠</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p><p class=\"center\"><a class=\"btn\" href=\"view.html?token="+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+"\">鑑定結果を見る</a></p>";
+      box.innerHTML="<h3>"+n+"個目の枠</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p><p class=\"center\"><a class=\"btn\" href=\"view.html?token="+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+"\">鑑定結果を見る</a></p>";
       return box;
     }
     var hourOpts=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
     box.innerHTML=
-      "<h3>"+n+"人目の枠（未入力）</h3><p class=\"hub-note\">この枠は、ご自身で入力して使うか、下の赤い「この枠をプレゼントする」欄から大切な方へ贈ることができます。</p>"+
+      "<h3>"+n+"個目の枠（未入力）</h3><p class=\"hub-note\">この枠は、ご自身で入力して使うか、下の赤い「この枠をプレゼントする」欄から大切な方へ贈ることができます。</p>"+
       '<label>お名前（ニックネーム可）<input type="text" class="f-name" maxlength="40" autocomplete="off"></label>'+
       '<label>生年月日<input type="date" class="f-date" required></label>'+
       '<label>出生時刻<select class="f-hour">'+hourOpts+"</select></label>"+

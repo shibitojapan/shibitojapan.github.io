@@ -327,3 +327,18 @@
 .day-row.best-day .day-score{color:#ffe600;text-shadow:0 0 8px rgba(255,215,0,.55)}
 .kaku-tag.best-day-badge{background:linear-gradient(135deg,#ffeaa6,#ffd700 55%,#d4af37);border-color:#ffe600;color:#241a05;font-weight:900}
 .month-rank-list li.best strong{color:#ffe600;text-shadow:0 0 8px rgba(255,215,0,.55)}
+
+/* 感想フォーム（有料結果末尾・共通） */
+.review-section{margin-top:28px;padding:20px 16px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:rgba(20,16,48,.55);text-align:left}
+.review-section h3{margin:0 0 8px;color:#ffd700}
+/* PDF印刷保存（文字データのまま・全枚まとめて） */
+@media print{
+body.pdf-printing>*{display:none!important}
+body.pdf-printing>.pdf-overlay{display:block!important;position:static!important;overflow:visible!important;background:none!important;padding:0!important}
+body.pdf-printing .pdf-toolbar,body.pdf-printing .pdf-guide,body.pdf-printing .pdf-status,body.pdf-printing .pdf-rescue-toggle,body.pdf-printing .pdf-rescue-slot,body.pdf-printing .sample-disclaimer,body.pdf-printing .conveni-print,body.pdf-printing .a4-page-break{display:none!important}
+body.pdf-printing .pdf-overlay .daily-cal-print{display:block!important;max-width:none!important;margin:0!important;break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body.pdf-printing .pdf-overlay .daily-cal-print:last-child{break-after:auto}
+body.pdf-printing .a4-doc{width:100%!important}
+body.pdf-printing .a4-page{break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body.pdf-printing .a4-page:last-child{break-after:auto}
+}
