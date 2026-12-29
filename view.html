@@ -6,8 +6,8 @@
 <title>鑑定結果｜中国式超本格占い 紫微斗JAPAN</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120d24">
-<link rel="stylesheet" href="style.css?v=20261230b">
-<link rel="stylesheet" href="paid.css?v=20261230b">
+<link rel="stylesheet" href="style.css?v=20261230c">
+<link rel="stylesheet" href="paid.css?v=20261230c">
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.7.1/dist/iztro-v2.7.1.min.js"></script>
 </head>
 <body id="top" class="after-purchase">
@@ -31,6 +31,12 @@
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
   var q=new URLSearchParams(location.search);
   var token=q.get("token"),pid=q.get("purchase_id"),slot=q.get("slot_no");
+  // リロード・放置後の再表示でも同じURLで開けるよう、トークンは
+  // URLに残し、欠けている場合はこのタブに控えた分から復元する。
+  try{
+    if(token){sessionStorage.setItem("shibito-view-auth",JSON.stringify({token:token,pid:pid,slot:slot}));}
+    else{var saved=JSON.parse(sessionStorage.getItem("shibito-view-auth")||"null");if(saved&&saved.token){token=saved.token;pid=saved.pid;slot=saved.slot;}}
+  }catch(e){}
   function fail(){document.getElementById("view-status").hidden=true;document.getElementById("view-error").hidden=false;}
   if(!token){fail();return;}
   var qs="?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):"");
@@ -43,7 +49,7 @@
     document.getElementById("view-title").textContent=kind==="reki"?"年間開運バイオリズム暦":"超詳細・個別運命鑑定書";
     var rec={date:d.date,hour:d.hour||"",gender:d.gender,blood:d.blood||"",pref:d.pref||"日本",calName:d.calName||"開運Calendar",buyDate:d.buyDate||""};
     var v=btoa(unescape(encodeURIComponent(JSON.stringify(rec)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-    history.replaceState(null,"",location.pathname+"?view="+v);
+    history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):"")+"&view="+v);
     return fetch(API+"/api/result-app"+qs).then(function(r){if(!r.ok)throw 0;return r.text();});
   }).then(function(code){
     document.getElementById("view-status").hidden=true;
