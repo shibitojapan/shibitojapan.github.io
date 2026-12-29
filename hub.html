@@ -87,7 +87,10 @@
       '<label>生年月日<input type="date" class="f-date" required></label>'+
       '<label>出生時刻<select class="f-hour">'+hourOpts+"</select></label>"+
       '<label>性別<select class="f-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>'+
-      '<p class="hub-warn">確定後は入力内容を変更できません。生年月日・出生時刻・性別に誤りがないか、よくご確認のうえ確定してください。</p>'+
+      (p.product==="reki"?'<label>カレンダーの名前（プレゼント用など）<input type="text" class="f-calname" placeholder="開運Calendar" maxlength="16"><span class="field-note">カレンダーの名称は「開運Calendar」がデフォルトです。PDFカレンダーの見出しに反映されます。全角16文字までご記入いただけます。例：まつりちゃんのカレンダー</span></label>':"")+
+      '<label>血液型<select class="f-blood"><option value="">不明・答えない</option><option value="A">A型</option><option value="B">B型</option><option value="O">O型</option><option value="AB">AB型</option></select></label>'+
+      '<label>出身地<select class="f-pref"><option>日本</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option><option>その他（海外など）</option></select><span class="field-note">出身地：日本〜都道府県、その他の場合には自由に記載できますので、おおまかな国名もしくは地名をご記入ください。</span></label><label class="f-pref-other-wrap" hidden>出身地（自由記述）<input type="text" class="f-pref-other" placeholder="例：海外の都市名" maxlength="40"></label>'+
+      '<p class="hub-warn">確定後は入力内容を変更できません。生年月日・出生時刻・性別・血液型・出身地に誤りがないか、よくご確認のうえ確定してください。</p>'+
       '<p class="center"><button type="button" class="btn f-submit">この内容で確定する</button></p>'+
       '<hr><h3>この枠をプレゼントする</h3>'+
       '<label>贈り主のお名前<input type="text" class="g-sender" maxlength="40" autocomplete="off"></label>'+
@@ -97,6 +100,7 @@
       '<p class="center"><button type="button" class="btn g-copy">URLをコピー</button> <a class="btn g-line" target="_blank" rel="noopener" style="background:#06c755">LINEで送る</a></p>'+
       '<p class="hub-note">相手の方がこのURLからご自身で入力し、確定後は入力欄が閉じます。入力内容はあなたには表示されません。入力期限はご購入から1年以内です。</p></div>'+
       '<p class="hub-note f-msg" hidden></p>';
+    box.querySelector(".f-pref").addEventListener("change",function(){box.querySelector(".f-pref-other-wrap").hidden=this.value!=="その他（海外など）";});
     box.querySelector(".g-create").addEventListener("click",function(){
       var msg=box.querySelector(".f-msg");
       fetch(API+"/api/gift/create",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -121,14 +125,18 @@
       var date=box.querySelector(".f-date").value;
       var hour=box.querySelector(".f-hour").value;
       var gender=box.querySelector(".f-gender").value;
+      var blood=box.querySelector(".f-blood").value;
+      var prefSel=box.querySelector(".f-pref").value;
+      var pref=prefSel==="その他（海外など）"?(box.querySelector(".f-pref-other").value.trim()||prefSel):prefSel;
+      var calEl=box.querySelector(".f-calname");var calName=calEl?calEl.value.trim():"";
       var msg=box.querySelector(".f-msg");
       if(!date){msg.hidden=false;msg.textContent="生年月日をご入力ください。";return;}
       var gLabel=gender==="female"?"女性":gender==="male"?"男性":"その他・不明";
       var hLabel=(HOURS.find(function(h){return h[0]===hour;})||[])[1]||"不明";
-      if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\nお名前："+(name||"（未入力）")+"\n生年月日："+date+"\n出生時刻："+hLabel+"\n性別："+gLabel+"\n\nよろしいですか？"))return;
+      if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\nお名前："+(name||"（未入力）")+"\n生年月日："+date+"\n出生時刻："+hLabel+"\n性別："+gLabel+"\n血液型："+(blood?blood+"型":"不明・答えない")+"\n出身地："+pref+(calName?"\nカレンダーの名前："+calName:"")+"\n\nよろしいですか？"))return;
       var btn=box.querySelector(".f-submit");btn.disabled=true;btn.textContent="確定しております…";
       fetch(API+"/api/slots/"+n,{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({token:token,purchase_id:p.id,name:name,date:date,hour:hour,gender:gender})})
+        body:JSON.stringify({token:token,purchase_id:p.id,name:name,date:date,hour:hour,gender:gender,blood:blood,pref:pref,calName:calName})})
         .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
         .then(function(){load();})
         .catch(function(){
