@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>専用URLの復旧｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d24">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<style>
+.hub-note{text-align:left;line-height:1.9}
+.hub-slot{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:18px;margin:18px 0;background:rgba(13,10,26,.45)}
+.hub-slot h3{margin-top:0}
+.hub-slot label{display:block;margin:14px 0;text-align:left}
+.hub-warn{color:#ffb3c2;font-weight:700;line-height:1.8}
+.hub-done{color:#ffeaa6;font-weight:700}
+</style>
+</head>
+<body id="top">
+<header class="hero small site-header site-header--no-home-link">
+<p class="kicker">中国式超本格占い</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1>専用URLの復旧</h1>
+<div class="smoke" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<section class="frame">
+<h2>購入者専用URLの再発行</h2>
+<p class="hub-note">専用URLが開けない、または紛失した場合は、ご購入時のメールアドレスへ確認コードをお送りし、新しい専用URLを再発行いたします。</p>
+<p class="hub-warn">再発行いたしますと、以前の専用URLは使えなくなります。新しいURLは大切に保管してください。</p>
+<div class="hub-slot">
+<h3>1. 確認コードを受け取る</h3>
+<label>ご購入時のメールアドレス<input type="email" id="email" autocomplete="email" inputmode="email" required></label>
+<p class="center"><button type="button" class="btn" id="request">確認コードを送信する</button></p>
+<p class="hub-note" id="request-msg" hidden></p>
+</div>
+<div class="hub-slot" id="verify-box" hidden>
+<h3>2. 確認コードを入力する</h3>
+<p class="hub-note">メールに届いた6桁の確認コードをご入力ください。コードは10分間有効です。届かない場合は迷惑メールフォルダもご確認ください。</p>
+<label>確認コード<input type="text" id="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required></label>
+<p class="center"><button type="button" class="btn" id="verify">専用URLを再発行する</button></p>
+<p class="hub-note" id="verify-msg" hidden></p>
+</div>
+<p class="hub-note">メールアドレスが分からない、確認コードが届かない場合は、購入者番号とご購入時のメールアドレスを添えて、<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
+</section>
+</main>
+<footer>
+<p>© 中国式超本格占い 紫微斗JAPAN</p>
+</footer>
+<script>
+(function(){
+  var API="https://shibitojapan-api.shibitojapan.workers.dev";
+  var email=document.getElementById("email");
+  var code=document.getElementById("code");
+  var requestBtn=document.getElementById("request");
+  var verifyBtn=document.getElementById("verify");
+  var requestMsg=document.getElementById("request-msg");
+  var verifyMsg=document.getElementById("verify-msg");
+  var verifyBox=document.getElementById("verify-box");
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+  function show(el,text){el.hidden=false;el.textContent=text;}
+  requestBtn.addEventListener("click",function(){
+    var v=email.value.trim();
+    if(!validEmail(v)){show(requestMsg,"メールアドレスをご確認のうえ、もう一度ご入力ください。");email.focus();return;}
+    requestBtn.disabled=true;requestBtn.textContent="送信しております…";
+    fetch(API+"/api/recovery/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(){
+        verifyBox.hidden=false;
+        show(requestMsg,"ご購入時のメールアドレスに該当する購入記録がある場合、確認コードをお送りいたしました。メールをご確認ください。");
+        code.focus();
+      })
+      .catch(function(){show(requestMsg,"申し訳ございません。送信できませんでした。通信状態をご確認のうえ、もう一度お試しください。");})
+      .finally(function(){requestBtn.disabled=false;requestBtn.textContent="確認コードを再送信する";});
+  });
+  verifyBtn.addEventListener("click",function(){
+    var v=email.value.trim();
+    var c=code.value.trim();
+    if(!validEmail(v)){show(verifyMsg,"メールアドレスをご確認ください。");email.focus();return;}
+    if(!/^\d{6}$/.test(c)){show(verifyMsg,"6桁の確認コードをご入力ください。");code.focus();return;}
+    verifyBtn.disabled=true;verifyBtn.textContent="確認しております…";
+    fetch(API+"/api/recovery/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,code:c})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){
+        if(!d.purchaser_url)throw new Error("no url");
+        show(verifyMsg,"新しい専用URLを発行いたしました。購入者専用ページへ移動いたします。");
+        location.href=d.purchaser_url;
+      })
+      .catch(function(){
+        verifyBtn.disabled=false;verifyBtn.textContent="専用URLを再発行する";
+        show(verifyMsg,"申し訳ございません。確認コードが一致しないか、有効期限が切れております。最新のコードをご確認のうえ、もう一度お試しください。");
+      });
+  });
+  code.addEventListener("keydown",function(e){if(e.key==="Enter")verifyBtn.click();});
+  email.addEventListener("keydown",function(e){if(e.key==="Enter"&&verifyBox.hidden)requestBtn.click();});
+})();
+</script>
+</body>
+</html>
