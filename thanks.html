@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お申し込み完了｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d24">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<style>
+.thanks-url{word-break:break-all;background:rgba(13,10,26,.72);border:1px solid rgba(212,175,55,.5);border-radius:10px;padding:14px;color:#ffeaa6;font-size:15px;line-height:1.6;user-select:all;-webkit-user-select:all}
+.thanks-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.thanks-note{text-align:left;line-height:1.9}
+</style>
+</head>
+<body id="top">
+<header class="hero small site-header site-header--no-home-link">
+<p class="kicker">中国式超本格占い</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1>お申し込み完了</h1>
+<div class="smoke" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<section class="frame">
+<h2>ありがとうございます</h2>
+<p class="thanks-note">お申し込みありがとうございます。星々が、あなたの命盤を読み解く準備が整いました。下記の専用URLから、鑑定の入力へお進みください。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。専用URLはメールでもお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>
+<p id="thanks-status">専用URLを発行しております。少々お待ちくださいませ…</p>
+<div id="thanks-result" hidden>
+<p class="thanks-url" id="thanks-url"></p>
+<div class="thanks-actions">
+<button type="button" class="btn sub" id="thanks-copy">専用URLをコピーする</button>
+<a class="btn" id="thanks-open" href="#">専用URLを開く</a>
+</div>
+<p id="thanks-copied" class="center" hidden>コピーしました。大切に保管してくださいませ。</p>
+</div>
+<p id="thanks-error" class="thanks-note" hidden>申し訳ございません。専用URLの発行を確認できませんでした。お支払いが完了している場合は、少し時間をおいてこのページを再読み込みしてください。それでも表示されない場合は、購入者番号とご購入時のメールアドレスを添えて、<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
+</section>
+</main>
+<footer>
+<p>© 中国式超本格占い 紫微斗JAPAN</p>
+</footer>
+<script>
+(function(){
+  var API="https://shibitojapan-api.shibitojapan.workers.dev";
+  var sid=new URLSearchParams(location.search).get("session_id");
+  var status=document.getElementById("thanks-status");
+  if(!sid){status.hidden=true;document.getElementById("thanks-error").hidden=false;return;}
+  var tries=0;
+  function attempt(){
+    tries++;
+    fetch(API+"/api/thanks?session_id="+encodeURIComponent(sid))
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){
+        var url=d.purchaser_url||d.hub_url||(d.token?location.origin+"/hub.html?token="+encodeURIComponent(d.token):null);
+        if(!url)throw new Error("no url");
+        status.hidden=true;
+        document.getElementById("thanks-url").textContent=url;
+        document.getElementById("thanks-open").href=url;
+        document.getElementById("thanks-result").hidden=false;
+        document.getElementById("thanks-copy").addEventListener("click",function(){
+          function done(){document.getElementById("thanks-copied").hidden=false;}
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url).then(done,function(){fallback();});
+          }else{fallback();}
+          function fallback(){
+            var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);
+            ta.select();try{document.execCommand("copy");done();}catch(e){}
+            document.body.removeChild(ta);
+          }
+        });
+      })
+      .catch(function(){
+        if(tries<6){setTimeout(attempt,2500);}
+        else{status.hidden=true;document.getElementById("thanks-error").hidden=false;}
+      });
+  }
+  attempt();
+})();
+</script>
+</body>
+</html>

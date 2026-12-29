@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>購入者専用ページ｜中国式超本格占い 紫微斗JAPAN</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d24">
+<link rel="stylesheet" href="style.css?v=20261229k">
+<style>
+.hub-note{text-align:left;line-height:1.9}
+.hub-slot{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:18px;margin:18px 0;background:rgba(13,10,26,.45)}
+.hub-slot h3{margin-top:0}
+.hub-slot label{display:block;margin:14px 0;text-align:left}
+.hub-warn{color:#ffb3c2;font-weight:700;line-height:1.8}
+.hub-done{color:#ffeaa6;font-weight:700}
+.hub-meta{opacity:.85;font-size:14px;line-height:1.8}
+</style>
+</head>
+<body id="top">
+<header class="hero small site-header site-header--no-home-link">
+<p class="kicker">中国式超本格占い</p>
+<p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p>
+<h1>購入者専用ページ</h1>
+<div class="smoke" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<section class="frame">
+<h2>ご購入の鑑定</h2>
+<p class="hub-note">このページは購入者さま専用です。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。</p>
+<p id="hub-status">読み込んでおります。少々お待ちくださいませ…</p>
+<div id="hub-list"></div>
+<p id="hub-error" class="hub-note" hidden>申し訳ございません。この専用URLでは購入情報を確認できませんでした。URLが途中で切れていないかご確認のうえ、もう一度お試しください。それでも表示されない場合は、購入者番号とご購入時のメールアドレスを添えて、<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
+</section>
+</main>
+<footer>
+<p>© 中国式超本格占い 紫微斗JAPAN</p>
+</footer>
+<script>
+(function(){
+  var API="https://shibitojapan-api.shibitojapan.workers.dev";
+  var token=new URLSearchParams(location.search).get("token");
+  var status=document.getElementById("hub-status");
+  var list=document.getElementById("hub-list");
+  var PRODUCTS={unmei:"超詳細・個別運命鑑定書",reki:"年間開運バイオリズム暦"};
+  var HOURS=[["","不明"],["0","0〜1時（早子時）"],["1","1〜3時（丑時）"],["2","3〜5時（寅時）"],["3","5〜7時（卯時）"],["4","7〜9時（辰時）"],["5","9〜11時（巳時）"],["6","11〜13時（午時）"],["7","13〜15時（未時）"],["8","15〜17時（申時）"],["9","17〜19時（酉時）"],["10","19〜21時（戌時）"],["11","21〜23時（亥時）"],["12","23〜24時（晩子時）"]];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function fail(){status.hidden=true;document.getElementById("hub-error").hidden=false;}
+  if(!token){fail();return;}
+  function load(){
+    fetch(API+"/api/hub?token="+encodeURIComponent(token),{headers:{"Authorization":"Bearer "+token}})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(render)
+      .catch(fail);
+  }
+  function render(d){
+    status.hidden=true;
+    list.innerHTML="";
+    var purchases=d.purchases||[];
+    if(!purchases.length){
+      list.innerHTML='<p class="hub-note">ご購入の記録がまだ表示されておりません。お支払い直後の場合は、少し時間をおいて再読み込みしてください。</p>';
+      return;
+    }
+    purchases.forEach(function(p){
+      var sec=document.createElement("div");
+      var date=p.purchased_at?new Date(p.purchased_at).toLocaleDateString("ja-JP"):"";
+      var html="<h3>"+esc(PRODUCTS[p.product]||p.product||"有料鑑定")+"</h3>";
+      html+='<p class="hub-meta">購入者番号：'+esc(p.serial_id||"")+(date?"<br>ご購入日："+esc(date):"")+"</p>";
+      sec.innerHTML=html;
+      var max=p.slots_max||2;
+      for(var n=1;n<=max;n++){
+        sec.appendChild(slotEl(p,n,(p.slots||[]).find(function(s){return s.slot_no===n;})));
+      }
+      list.appendChild(sec);
+    });
+  }
+  function slotEl(p,n,slot){
+    var box=document.createElement("div");box.className="hub-slot";
+    if(slot&&slot.locked_at){
+      box.innerHTML="<h3>"+n+"名様分</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p>";
+      return box;
+    }
+    var hourOpts=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
+    box.innerHTML=
+      "<h3>"+n+"名様分（未入力）</h3>"+
+      '<label>お名前（ニックネーム可）<input type="text" class="f-name" maxlength="40" autocomplete="off"></label>'+
+      '<label>生年月日<input type="date" class="f-date" required></label>'+
+      '<label>出生時刻<select class="f-hour">'+hourOpts+"</select></label>"+
+      '<label>性別<select class="f-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>'+
+      '<p class="hub-warn">確定後は入力内容を変更できません。生年月日・出生時刻・性別に誤りがないか、よくご確認のうえ確定してください。</p>'+
+      '<p class="center"><button type="button" class="btn f-submit">この内容で確定する</button></p>'+
+      '<p class="hub-note f-msg" hidden></p>';
+    box.querySelector(".f-submit").addEventListener("click",function(){
+      var name=box.querySelector(".f-name").value.trim();
+      var date=box.querySelector(".f-date").value;
+      var hour=box.querySelector(".f-hour").value;
+      var gender=box.querySelector(".f-gender").value;
+      var msg=box.querySelector(".f-msg");
+      if(!date){msg.hidden=false;msg.textContent="生年月日をご入力ください。";return;}
+      var gLabel=gender==="female"?"女性":gender==="male"?"男性":"その他・不明";
+      var hLabel=(HOURS.find(function(h){return h[0]===hour;})||[])[1]||"不明";
+      if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\nお名前："+(name||"（未入力）")+"\n生年月日："+date+"\n出生時刻："+hLabel+"\n性別："+gLabel+"\n\nよろしいですか？"))return;
+      var btn=box.querySelector(".f-submit");btn.disabled=true;btn.textContent="確定しております…";
+      fetch(API+"/api/slots/"+n,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({token:token,purchase_id:p.id,name:name,date:date,hour:hour,gender:gender})})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(){load();})
+        .catch(function(){
+          btn.disabled=false;btn.textContent="この内容で確定する";
+          msg.hidden=false;
+          msg.textContent="申し訳ございません。確定できませんでした。通信状態をご確認のうえ、もう一度お試しください。すでに確定済みの場合は、このページを再読み込みすると確定済みと表示されます。";
+        });
+    });
+    return box;
+  }
+  load();
+})();
+</script>
+</body>
+</html>
