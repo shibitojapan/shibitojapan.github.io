@@ -3175,3 +3175,15 @@ button.topday-link{background:none;border:0;padding:0;font:inherit;color:inherit
 @media print{.month-nav,.month-back{display:none!important}}
 /* 見本頁タイトルは最長12文字でもスマホ幅で切れない大きさに */
 h1.sample-title{font-size:clamp(20px,6.8vw,44px)}
+
+/* ボタン幅統一・LINEボタン（2026-12-29l） */
+/* ボタンが並ぶ（縦積み・横並び）時は .btn-stack で包み、
+   全ボタンを幅100%・同じ高さに揃えて固定する共通ルール。
+   文字数で幅が変わる inline-block のまま並べない。 */
+.btn-stack{display:grid;grid-template-columns:1fr;gap:12px;width:100%;margin:16px 0}
+.btn-stack>.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin:0;padding:13px 18px;box-sizing:border-box;text-align:center;text-decoration:none}
+/* LINE公式ボタン風：LINEグリーン #06C755・白文字・白い吹き出しアイコン */
+.btn.btn-line{background:#06C755;border-color:#06C755;color:#fff;box-shadow:0 8px 24px rgba(6,199,85,.28)}
+.btn.btn-line:hover,.btn.btn-line:focus-visible{background:#05b34c;border-color:#05b34c;color:#fff}
+.line-icon{position:relative;flex:none;background:#fff;color:#06C755;border-radius:999px;padding:2px 8px 3px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:11px;font-weight:900;line-height:1.35;letter-spacing:.03em}
+.line-icon:after{content:"";position:absolute;left:9px;bottom:-4px;width:0;height:0;border:4px solid transparent;border-top-color:#fff;border-left-color:#fff}
