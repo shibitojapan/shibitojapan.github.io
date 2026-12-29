@@ -7,12 +7,12 @@
 /* gift common decoration: ribbon overlaps frame top edge; motif is frame background only, fading below ribbon */
 .gift-deco-main{padding-top:6px;--gift-ribbon-w:min(720px,116%)}
 .gift-deco-frame{position:relative;overflow:visible;margin-top:calc(var(--gift-ribbon-w)*.255);padding-top:18px;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.20),transparent 52%),linear-gradient(180deg,rgba(42,20,80,.90),rgba(18,13,36,.97) 42%,rgba(13,6,32,.98));border:2px solid #d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.16),0 24px 60px rgba(0,0,0,.65),inset 0 0 60px rgba(179,32,46,.16)}
-.gift-deco-frame:before{content:"";position:absolute;top:0;left:0;right:0;height:190px;border:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(18,13,36,.04),rgba(24,16,48,.34) 52%,rgba(18,13,36,.94)),url("wealth-bg.webp") center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 100%);pointer-events:none}
+.gift-deco-frame:before{content:"";position:absolute;top:0;left:0;right:0;height:calc(var(--gift-ribbon-w)*.42);border:0;border-radius:16px 16px 0 0;filter:blur(.6px) brightness(1.18) saturate(1.18);background:linear-gradient(180deg,rgba(18,13,36,.02),rgba(24,16,48,.08) 55%,rgba(18,13,36,.55) 100%),url("love-bg.webp") center bottom/115% auto no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);pointer-events:none}
 .gift-deco-frame>*{position:relative;z-index:1}
 .gift-deco-frame>.gift-deco-ribbon{display:block;position:relative;z-index:3;width:var(--gift-ribbon-w);max-width:none;height:auto;margin:calc(var(--gift-ribbon-w)*-.238 - 18px) 0 12px 50%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
 </style></head>
 <body id="top"><header class="hero small site-header"><p class="kicker">中国式超本格占い</p><p class="site-logo"><span class="site-logo-text" data-text="紫微斗JAPAN">紫微斗JAPAN</span></p><h1>プレゼントのご案内</h1><div class="smoke" aria-hidden="true"></div></header>
-<main class="wrap gg-main gift-deco-main"><section class="frame gg-frame gift-deco-frame"><img class="gg-ribbon gift-deco-ribbon" src="images/gift-ribbon.png" alt="赤いリボンの贈り物">
+<main class="wrap gg-main gift-deco-main"><section class="frame gg-frame gift-deco-frame"><img class="gg-ribbon gift-deco-ribbon" src="images/gift-ribbon.png?v=20261229b" alt="赤いリボンの贈り物">
 <p>年間開運バイオリズム暦（開運Calendar）や運命鑑定書は、大切な方へのプレゼントとしてもお贈りいただけます。相手の方がご自身で生年月日を入力する形ですので、誕生日を聞き出さなくても贈れるのが特長です。</p>
 <div class="gg-step"><b><span class="gg-num">①</span>購入する</b><br><a href="paid.html">有料鑑定のご案内</a>からお申し込みください。複数購入すれば、その分だけ複数の方へ贈れます。</div>
 <div class="gg-step"><b><span class="gg-num">②</span>プレゼントURLを発行する</b><br>購入者ページで贈り主のお名前と一言メッセージ（200文字まで）を入れると、プレゼント専用URLが発行されます。LINEで送るボタンやコピーボタンで、そのままお相手へ送れます。</div>
