@@ -342,3 +342,28 @@ body.pdf-printing .a4-doc{width:100%!important}
 body.pdf-printing .a4-page{break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 body.pdf-printing .a4-page:last-child{break-after:auto}
 }
+
+/* 感想送信後の完成版表示＋あわせていかがですか（2026-12-29） */
+.review-done-thanks{color:#ffd700;font-weight:700}
+.review-done .review-card{margin:12px 0}
+.review-done-consent{font-size:.92em;opacity:.9}
+.review-rewrite-link{color:#f1d98a;text-decoration:underline;text-underline-offset:3px}
+.cross-set{margin-top:28px}
+.cross-set-title{text-align:center;color:#ffd700;letter-spacing:.12em;margin:0 0 14px}
+.cross-set .premium-addbuy{text-align:center;margin-top:16px}
+.pdf-guide strong{color:#ffd700}
+
+/* PDF印刷：シート以外を全部除外し、横向きシートを1枚ずつ出す
+   （2026-12-29。コンビニ案内 .print-help 等が1ページ目に入っていた
+   ため、除外リスト方式をやめてシート以外を一律非表示にした） */
+@media print{
+body.pdf-printing>*{display:none!important}
+body.pdf-printing>.pdf-overlay{display:block!important;position:static!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important}
+body.pdf-printing .pdf-overlay>*:not(.daily-cal-print):not(.a4-doc){display:none!important}
+body.pdf-printing .pdf-overlay .daily-cal-print{display:flex!important;flex-direction:column;width:281mm;height:194mm;max-width:none!important;margin:0 auto!important;padding:5mm 6mm;box-sizing:border-box;break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body.pdf-printing .pdf-overlay .daily-cal-print:last-child{break-after:auto}
+body.pdf-printing .a4-doc{width:100%!important;left:auto!important;transform:none!important;margin:0!important}
+body.pdf-printing .a4-page-break{display:none!important}
+body.pdf-printing .a4-page{break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body.pdf-printing .a4-page:last-child{break-after:auto}
+}
