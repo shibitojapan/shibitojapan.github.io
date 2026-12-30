@@ -8,6 +8,10 @@
 <meta name="description" content="中国式超本格占い紫微斗JAPAN。本場中国式・紫微斗数で生年月日時から十二宮の命盤を開き、宿命を全て映す八角鏡の画像をお渡しします。無料相性占い、本日の運勢、風水の吉色も公開中。">
 <meta name="keywords" content="紫微斗数,占い,命盤,無料占い,相性占い,運勢,風水,紫微斗JAPAN">
 <link rel="canonical" href="https://shibitojapan.com/">
+<link rel="alternate" hreflang="ja" href="https://shibitojapan.com/">
+<link rel="alternate" hreflang="en" href="https://shibitojapan.com/en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://shibitojapan.com/zh-tw.html">
+<link rel="alternate" hreflang="x-default" href="https://shibitojapan.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="中国式超本格占い 紫微斗JAPAN">
 <meta property="og:title" content="中国式超本格占い 紫微斗JAPAN｜紫微斗数・無料命盤作成">
@@ -31,7 +35,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップページ","item":"https://shibitojapan.com/"}]}
 </script>
-<link rel="stylesheet" href="style.css?v=20261229o">
+<link rel="stylesheet" href="style.css?v=20261230hid">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V6QJC72DJB"></script>
 <script>
@@ -57,6 +61,7 @@ gtag('config', 'G-V6QJC72DJB');
 <nav aria-label="ページ内メニュー">
 <a href="#meiban">無料・命盤鑑定</a><a href="#aisho">無料・相性占い</a><a href="#daily">本日の運勢</a><a href="#fengshui">風水・開運</a><a href="#paid">有料鑑定</a><a href="column.html">紫微斗数コラム</a><a href="glossary.html">紫微斗数用語集</a>
 </nav>
+<p class="lang-switch" style="text-align:center;font-size:13px;letter-spacing:.08em;margin:14px 0 0"><a href="en.html" hreflang="en" style="color:var(--gold2);text-decoration:none;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:4px 14px;margin:0 4px;display:inline-block">English</a><a href="zh-tw.html" hreflang="zh-Hant" style="color:var(--gold2);text-decoration:none;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:4px 14px;margin:0 4px;display:inline-block">繁體中文</a></p>
 </div></div>
 <div class="smoke" aria-hidden="true"></div>
 </header>
@@ -99,14 +104,14 @@ gtag('config', 'G-V6QJC72DJB');
 <label id="prefecture-other-wrap" hidden>出身地（自由記述）<input type="text" id="prefecture-other" placeholder="例：海外の都市名"></label>
 </div>
 <div class="actions"><button class="btn" type="submit">命盤を開く</button></div>
-<p class="small muted center">生まれた時刻が分からぬ場合は「不明」のままで構いません。その場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。ただし、<a class="term" href="palaces.html#minggong" data-tip="その人の本質、性分、一生の土台を映す宮">命宮</a>の座する場所が移ることがあります。</p>
+<p class="small muted center">生まれた時刻が分からぬ場合は「不明」のままで構いません。その場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。ただし、<a class="term" href="palaces.html#minggong" data-tip="その人の本質、性分、一生の土台を映す宮">命宮</a>の座する場所が移ることがあります。出生時刻は、生まれた場所の現地時刻でご入力ください（日本時間への換算は不要です）。</p>
 </form>
 </section>
 
 <section id="aisho" class="frame" aria-labelledby="aisho-title">
 <h2 id="aisho-title">あの人との宿命が交差する<br>二人の命盤相性鑑定</h2>
 <p class="lead">『二つの命盤が交わる時、二人の縁と宿命の深さが浮かび上がる』</p>
-<p class="lead">二人の生年月日と生まれた時刻からそれぞれの命盤を開き、縁の深さと心の通い方を読み解きます。生まれた時刻が分からぬ場合は「不明」のままで構いません。その場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。</p>
+<p class="lead">二人の生年月日と生まれた時刻からそれぞれの命盤を開き、縁の深さと心の通い方を読み解きます。生まれた時刻が分からぬ場合は「不明」のままで構いません。その場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。出生時刻は、生まれた場所の現地時刻でご入力ください（日本時間への換算は不要です）。</p>
 <form id="aisho-form">
 <div class="grid">
 <label>自分の生年月日<input type="date" id="a-date"></label>
@@ -145,7 +150,7 @@ gtag('config', 'G-V6QJC72DJB');
       <label>性別<select id="daily-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>
 </div>
 <div class="actions"><button class="btn" type="submit">本日の運勢を占う</button></div>
-<p class="small muted center">生まれた時刻が不明な場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。</p>
+<p class="small muted center">生まれた時刻が不明な場合は標準時刻（午の刻）での算出となります（母子手帳などでお分かりになると、さらに精度が高まります）。出生時刻は、生まれた場所の現地時刻でご入力ください（日本時間への換算は不要です）。</p>
 </form>
 </section>
 
@@ -164,8 +169,8 @@ gtag('config', 'G-V6QJC72DJB');
 
 <section id="paid" class="frame" aria-labelledby="paid-title">
 <h2 id="paid-title">有料鑑定メニュー</h2>
-<p class="lead">約1万文字・全12宮の完全鑑定書と、13ヶ月分・2名様分の開運暦。お申し込み受付は準備中です。受付を開始する際は、この頁と有料鑑定のご案内にてお知らせいたします。</p>
-<p class="paid-jump"><a class="jump--unmei" href="paid.html#unmei">超詳細・個別運命鑑定書<br>3,580円</a><a class="jump--reki" href="paid.html#reki">年間開運バイオリズム暦<br>2,580円・2名様分</a></p>
+<p class="lead">約1万文字・全12宮の完全鑑定書と、13ヶ月分・2名様分の開運暦。お申し込みは有料鑑定のご案内からどうぞ。</p>
+<p class="paid-jump"><a class="jump--unmei" href="paid.html#unmei">超詳細・個別運命鑑定書<br><span data-price="unmei">3,580</span>円</a><a class="jump--reki" href="paid.html#reki">年間開運バイオリズム暦<br><span data-price="reki">2,580</span>円・2名様分</a></p>
 <p class="center"><a class="btn sub" href="paid.html">有料鑑定のご案内へ</a></p>
 </section>
 
@@ -205,5 +210,6 @@ gtag('config', 'G-V6QJC72DJB');
 
 <script src="iztro.min.js"></script>
 <script src="app.js?v=20261229k"></script>
+<script src="products.js?v=20261230p"></script>
 </body>
 </html>
