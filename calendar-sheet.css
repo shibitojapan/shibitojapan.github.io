@@ -1,0 +1,331 @@
+/* ============================================================
+   年間開運バイオリズム暦 カレンダーシート専用CSS（B案・2026-12-30）
+   シート1枚の全指定はこのファイルだけに置く。
+   旧 .daily-cal-print / .print-* の指定は新部品（.sj-cal-*）に
+   当たらない。部分修正の上書き層をここへ重ねないこと。
+   設計: 5段型が基準。4段の月は5段型＋メモ欄、6段の月だけ別型。
+   各シートは container + contain で独立し、前月の配置が漏れない。
+   文字は文字データのまま（撮影・画像貼り付け方式は使わない）。
+   text-shadow は使わない（PDF生成時に文字が画像化して容量が約12MBまで
+   増えることを実測）。ヘッダーの袋文字は -webkit-text-stroke を
+   ヘッダー文字だけに薄く掛け、PDF容量と文字抽出で検証済み（2026-12-30）。
+   ヘッダー（.sj-cal-head）は全月共通部品で1か所固定。決まったら変えない。
+   ============================================================ */
+
+/* --- シート本体（月別詳細の中では隠し、見本・印刷見本・PDFで出す） --- */
+.sj-cal{display:none}
+.sample-cal .sj-cal,
+.pdf-overlay .sj-cal,
+body.pdf-server .sj-cal{display:flex}
+
+.sj-cal{
+  /* 5段型（基準）の寸法。単位はシート幅に対する cqw で固定する */
+  --sj-pad-y:.75cqw;
+  --sj-pad-x:1.6cqw;
+  --sj-head-h:6.4cqw;
+  --sj-weekday-h:1.5cqw;
+  --sj-cell-h:10.3cqw;
+  --sj-wave-h:2.3cqw;
+  --sj-date-size:2.15cqw;
+  --sj-tag-size:.68cqw;
+  --sj-score-size:.84cqw;
+  --sj-advice-size:.76cqw;
+  --sj-advice-lh:1.14;
+  --sj-cell-pad-y:.2cqw;
+  --sj-cell-pad-x:.42cqw;
+  position:relative;
+  flex-direction:column;
+  width:100%;
+  aspect-ratio:297/210;
+  container-type:inline-size;
+  contain:layout paint style;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  margin:0;
+  padding:var(--sj-pad-y) var(--sj-pad-x);
+  color:#1c1430;
+  background-color:#241640;
+  background-size:auto,cover,cover;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-position:center,center,center;
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;
+  text-align:left;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+}
+/* 6段型だけ少し詰める（文字・波はできるだけ5段型に寄せる） */
+.sj-cal--rows6{
+  --sj-cell-h:8.07cqw;
+  --sj-wave-h:2.55cqw;
+  --sj-date-size:1.8cqw;
+  --sj-tag-size:.62cqw;
+  --sj-score-size:.72cqw;
+  --sj-advice-size:.60cqw;
+  --sj-advice-lh:1.15;
+  --sj-cell-pad-y:.15cqw;
+}
+.sj-cal *,
+.sj-cal *::before,
+.sj-cal *::after{box-sizing:border-box}
+/* サイト全体の文字影（style.css の p 等）がシートへ漏れないよう遮断する */
+.sj-cal,.sj-cal *{text-shadow:none}
+.sj-cal p{margin:0;padding:0}
+
+/* 不可視ウォーターマーク（鑑定番号。見た目には出ない） */
+.sj-cal-watermark{
+  position:absolute;left:0;top:0;
+  font-size:1px;line-height:1;color:transparent;
+  pointer-events:none;user-select:none;
+}
+/* 見本透かし（見本シートにだけ付く） */
+.sj-cal .sample-cal-mark{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(-18deg);
+  z-index:4;pointer-events:none;
+  font-family:serif;font-weight:900;
+  font-size:7.4cqw;line-height:1.32;letter-spacing:.14em;
+  color:rgba(176,30,60,.24);text-align:center;white-space:nowrap;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+
+/* --- ヘッダー（全月共通部品・1か所固定、決まったら変えない）:
+       QRの高さを基準に上下端へ文字を揃える。背景に青は掛けない --- */
+.sj-cal-head{
+  flex:none;
+  height:var(--sj-head-h);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:1.2cqw;
+  color:#fff8e6;
+  background:transparent; /* 構造は残し透明に（背景画を透かす。2026-12-30ユーザー） */
+  border-radius:.6cqw;
+}
+.sj-cal-head-main{
+  min-width:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.sj-cal-brandline{
+  display:grid;grid-template-columns:7.6cqw minmax(0,1fr);align-items:baseline;
+  white-space:nowrap;line-height:1.15;
+}
+.sj-cal-year{font-size:1.9cqw;text-align:center;font-weight:900;letter-spacing:.02em;color:#ffe9a8}
+.sj-cal-brand{font-size:1.4cqw;font-weight:900;letter-spacing:.12em;color:#fffdf4}
+.sj-cal-title{
+  display:grid;grid-template-columns:7.6cqw minmax(0,1fr);align-items:baseline;
+  white-space:nowrap;line-height:1.02;
+  font-size:4.25cqw;font-weight:900;color:#fff8e6;
+}
+.sj-cal-month{letter-spacing:-.02em;text-align:center}
+.sj-cal-month-unit{font-size:.5em;margin-left:.06em}
+.sj-cal-name{
+  font-size:2.55cqw;font-weight:900;color:#ffffff;
+  font-family:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+/* カレンダー名は全角20字まで可。長い時だけ段階的に小さくして1行に収める */
+.sj-cal-name--long{font-size:2.05cqw}
+.sj-cal-name--xlong{font-size:1.68cqw}
+.sj-cal-head-side{
+  display:flex;align-items:stretch;gap:1.2cqw;min-width:0;
+}
+.sj-cal-head .sj-cal-year,.sj-cal-head .sj-cal-brand,.sj-cal-head .sj-cal-title{
+  -webkit-text-stroke:.11cqw rgba(8,4,2,.72);paint-order:stroke fill;
+}
+.sj-cal-head .sj-cal-serial,.sj-cal-head .sj-cal-legend,.sj-cal-head .sj-cal-rank{
+  -webkit-text-stroke:.06cqw rgba(8,4,2,.72);paint-order:stroke fill;
+}
+.sj-cal-head-text{
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-align:right;white-space:nowrap;
+}
+.sj-cal-serial{font-size:1.05cqw;line-height:1.15;font-weight:700;color:#fff8e6}
+.sj-cal-legend{font-size:1.05cqw;line-height:1.15;font-weight:900;color:#fffdf4}
+.sj-cal-legend-dot{
+  display:inline-block;width:.85em;height:.85em;border-radius:50%;
+  margin:0 .35em 0 .95em;vertical-align:-.06em;
+}
+.sj-cal-legend-dot:first-child{margin-left:0}
+.sj-cal-ranks{display:block}
+.sj-cal-rank{
+  display:flex;justify-content:flex-end;align-items:baseline;gap:.5em;
+  font-size:1.05cqw;line-height:1.3;font-weight:900;letter-spacing:-.04em;white-space:nowrap;
+}
+.sj-cal-rank.is-best{color:#ffb3c2}
+.sj-cal-rank.is-worst{color:#a8dcf5}
+.sj-cal-rank-best-date{color:#ffd700}
+.sj-cal-qr{
+  flex:none;align-self:stretch;
+  display:flex;align-items:center;
+  background:#fff;padding:.35cqw;line-height:0;
+}
+.sj-cal-qr svg{width:5.7cqw;height:5.7cqw;display:block}
+
+/* --- 曜日行（背景は少し透けるが文字は読める濃さ） --- */
+.sj-cal-weekdays{
+  flex:none;
+  height:var(--sj-weekday-h);
+  margin-top:.3cqw;
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  border-left:.5pt solid rgba(255,255,255,.85);
+}
+.sj-cal-weekday{
+  display:flex;align-items:center;justify-content:center;
+  border-top:.5pt solid rgba(255,255,255,.85);
+  border-right:.5pt solid rgba(255,255,255,.85);
+  background:rgba(43,6,77,.86);
+  color:#ffd700;
+  font-size:1.05cqw;font-weight:900;line-height:1.2;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.sj-cal-weekday.is-sat{background:rgba(125,190,235,.88);color:#0b3a5c}
+.sj-cal-weekday.is-sun{background:rgba(244,160,180,.90);color:#7a1030}
+
+/* --- 週の繰り返し（マス＋波帯）。段ごとに高さを固定する --- */
+.sj-cal-weeks{
+  flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;
+}
+.sj-cal-week{
+  flex:none;
+  height:var(--sj-cell-h);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  border-left:.5pt solid rgba(255,255,255,.85);
+}
+.sj-cal-cell{
+  min-width:0;min-height:0;overflow:hidden;
+  display:grid;
+  grid-template-rows:auto auto auto 1fr;
+  align-content:start;
+  row-gap:.05cqw;
+  padding:var(--sj-cell-pad-y) var(--sj-cell-pad-x);
+  border-top:.5pt solid rgba(255,255,255,.85);
+  border-right:.5pt solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.68);
+  color:#1a1a1a;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+/* 余白マス: 薄白単色＋メモ帳の罫線模様（通常マスと同じ高さ） */
+.sj-cal-cell.is-blank{
+  display:block;
+  background-color:rgba(255,255,255,.5);
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 1.4cqw,rgba(255,255,255,.78) 1.4cqw,rgba(255,255,255,.78) calc(1.4cqw + 1.2px));
+}
+.sj-cal-date{
+  display:flex;align-items:center;gap:.42cqw;
+  font-size:.82cqw;line-height:1.15;color:#333;white-space:nowrap;
+}
+.sj-cal-date b{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:var(--sj-date-size);line-height:1;font-weight:900;color:#1a1a1a;
+}
+.sj-cal-cell.is-sat .sj-cal-date b{color:#1479c4}
+.sj-cal-cell.is-sun .sj-cal-date b{color:#d43a4e}
+.sj-cal-cell.is-best .sj-cal-date b{
+  color:#c99700;
+}
+.sj-cal-gz{font-size:.92cqw;font-weight:900}
+.sj-cal-rokuyo{font-size:.92cqw;line-height:1;padding:.1cqw .3cqw}
+.sj-cal-moon{margin-left:auto;color:#33507a;font-weight:700;font-size:.92cqw}
+/* タグ置き場は3行分を固定で確保する（タグ最多の日でも切れない。
+   少ない日も総合運・助言文の位置が全マスで揃う） */
+.sj-cal-badges{
+  display:flex;flex-wrap:wrap;align-content:flex-start;
+  gap:.3cqw .3cqw;
+  height:calc(var(--sj-tag-size) * 4.55 + .58cqw);
+}
+.sj-cal-tag{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  padding:.07cqw .18cqw;
+  border:1.4px solid #8a8f98;border-radius:0;
+  background:rgba(255,255,255,.88);color:#333a44;
+  font-size:var(--sj-tag-size);line-height:1;font-weight:900;
+  white-space:nowrap;vertical-align:middle;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.sj-cal-tag.is-good{background:rgba(255,226,230,.94);border-color:#d94f5c;color:#8e1224}
+.sj-cal-tag.is-bad{background:rgba(219,240,253,.94);border-color:#3d9bd6;color:#0d4a73}
+.sj-cal-tag.is-money{background:rgba(255,243,196,.94);border-color:#b8860b;color:#6a4d00}
+.sj-cal-tag.is-win{background:rgba(255,226,240,.94);border-color:#d6336c;color:#7a1030}
+.sj-cal-score{
+  font-size:var(--sj-score-size);line-height:1.15;font-weight:900;color:#1a1a1a;
+  white-space:nowrap;
+}
+.sj-cal-score strong{font-size:1.18em;color:#7a1030}
+.sj-cal-lucky-dot{
+  display:inline-block;width:.8cqw;height:.8cqw;border-radius:50%;
+  vertical-align:-.08cqw;margin:0 .18cqw;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+/* 助言文は全文をそのまま出す。行数制限・高さ制限で隠さない */
+.sj-cal-advice{
+  font-size:var(--sj-advice-size);
+  line-height:var(--sj-advice-lh);
+  font-weight:700;color:#161616;
+  overflow-wrap:break-word;
+}
+.sj-cal--rows6 .sj-cal-badges{height:calc(var(--sj-tag-size) * 3.9 + .48cqw)}
+.sj-cal--rows6 .sj-cal-gz,.sj-cal--rows6 .sj-cal-rokuyo,.sj-cal--rows6 .sj-cal-moon{font-size:.84cqw}
+.sj-cal--rows6 .sj-cal-advice{letter-spacing:-.015em}
+/* バイオリズム帯（週の下）。余白マスと色差が小さい薄白の地 */
+.sj-cal-wave{
+  flex:none;display:block;width:100%;
+  height:var(--sj-wave-h);
+  border:.5pt solid rgba(255,255,255,.85);
+  border-top:none;
+  background:rgba(255,255,255,.55);
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+/* 4段の月のメモ欄（5段型の余り1段分＝マス＋波と同じ高さ） */
+.sj-cal-memo{
+  flex:none;
+  height:calc(var(--sj-cell-h) + var(--sj-wave-h));
+  position:relative;
+  border:.5pt solid rgba(255,255,255,.85);
+  border-top:none;
+  background-color:rgba(255,255,255,.5);
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 1.4cqw,rgba(255,255,255,.78) 1.4cqw,rgba(255,255,255,.78) calc(1.4cqw + 1.2px));
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.sj-cal-memo-label{
+  position:absolute;left:.6cqw;top:.26cqw;line-height:1;
+  font-size:.85cqw;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.5);
+}
+
+/* --- 印刷見本（PDFを開いた下）: ページからはみ出さず、
+       シートだけ横スクロール枠の中でA4横比率のまま見せる --- */
+.pdf-overlay .pdf-sheet-scroll{
+  width:100%;max-width:100%;
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  box-sizing:border-box;
+  margin:0 auto 18px;
+}
+.pdf-overlay .pdf-sheet-scroll .sj-cal{margin:0 auto}
+@media(max-width:700px){
+  .pdf-overlay .pdf-sheet-scroll .sj-cal{width:760px;max-width:none}
+}
+
+/* --- サーバー生成PDF（文字データ・A4横297×210mm） --- */
+body.pdf-server .sj-cal{
+  width:297mm;height:210mm;max-width:none;aspect-ratio:auto;
+  margin:0;break-after:page;break-inside:avoid;
+}
+body.pdf-server .sj-cal:last-child{break-after:auto}
+
+/* --- 印刷画面から保存する場合も同じシートをA4横で出す --- */
+@media print{
+  body.pdf-printing .pdf-overlay .pdf-sheet-scroll{
+    display:block!important;overflow:visible!important;
+    max-width:none!important;margin:0!important;
+  }
+  body.pdf-printing .pdf-overlay .sj-cal,
+  .month-detail .sj-cal{
+    display:flex!important;
+    width:281mm;height:198.7mm;max-width:none;aspect-ratio:auto;
+    margin:0 auto;break-after:page;break-inside:avoid;
+  }
+  body.pdf-printing .pdf-overlay .sj-cal:last-child{break-after:auto}
+}
