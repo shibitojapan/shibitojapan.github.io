@@ -537,3 +537,446 @@ body.pdf-printing .pdf-overlay .pdf-sheet-scroll{display:block!important;overflo
 .daily-cal-print.weeks-6 .print-date b{font-size:1.55cqw}
 .daily-cal-print.weeks-6 .print-cell{padding:.22cqw .4cqw}
 .daily-cal-print .print-cell.blank{background-color:rgba(255,255,255,.46);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55cqw,rgba(255,255,255,.55) 1.55cqw,rgba(255,255,255,.55) calc(1.55cqw + 1px)),repeating-linear-gradient(to right,transparent 0,transparent 1.55cqw,rgba(255,255,255,.28) 1.55cqw,rgba(255,255,255,.28) calc(1.55cqw + 1px))}
+
+/* ============================================================
+   鑑定書PDF iPhone白抜け対策（2026-12-31・対策1 生成側の作り変更）
+   根本原因は容量ではなく描画の複雑さ（全頁サイズの透明レイヤー
+   約33枚・グラデーション100件）。鑑定書シート(.a4-page)の中では
+   影のぼかし・半透明の全面重ね・グラデーション・mix-blend・
+   filter・8方向text-shadowを使わない。透かし紋章と印は
+   「薄くする」のではなく最初から薄い色の画像
+   (pdf-emblem-faint.jpg / pdf-seal-faint.jpg)で描く。
+   スコア帯・特殊格・ラッキーカードの薄膜も画像へ焼き込み済み
+   (*-bg-faint.jpg / kaku-*-dark.jpg / paid-mirror-bg-dark.jpg)。
+   見本・有料共通。カレンダー(.sj-cal)と無料頁には影響しない。
+   ============================================================ */
+.a4-page{background:#fdf6dd}
+.a4-page::before{background-image:url("pdf-emblem-faint.jpg");opacity:1;mix-blend-mode:normal;filter:none}
+.a4-page::after{background-image:url("pdf-seal-faint.jpg");opacity:1;mix-blend-mode:normal;filter:none}
+.a4-p2::before{background-image:url("pdf-emblem-faint.jpg");width:86cqw;height:86cqw;top:47%;opacity:1;mix-blend-mode:normal;filter:none}
+.a4-page *,.a4-cover-page *{text-shadow:none!important;box-shadow:none!important;filter:none!important}
+.a4-cover-page::before,.a4-cover-page::after{opacity:1;mix-blend-mode:normal;filter:none}
+.a4-cover-emblem{content:url("pdf-emblem-circle.webp")}
+.a4-page .sample-mark{color:#c04a5e;background:none;border:none}
+.a4-frame i.c{background:#b01e3c}
+.a4-frame i.m{background:#c9a227}
+.a4-page .kaku-intro{background:#fffdf4}
+.a4-page .gogyo-graph{background:#fff6df}
+.a4-page .gogyo-graph .bar-fill{background:linear-gradient(90deg,#8e1632,#c02747 35%,#d4af37)}
+.a4-page .special-kaku-badge{background:#d4af37}
+.a4-page .kaku-bad .special-kaku-badge{background:#5b93e0}
+.a4-page .special-kaku-card{background-image:url("kakukyoku-hero-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-01{background-image:url("kaku-01-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-02{background-image:url("kaku-02-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-03{background-image:url("kaku-03-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-04{background-image:url("kaku-04-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-05{background-image:url("kaku-05-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-06{background-image:url("kaku-06-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-07{background-image:url("kaku-07-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-08{background-image:url("kaku-08-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-09{background-image:url("kaku-09-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-10{background-image:url("kaku-10-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-11{background-image:url("kaku-11-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-12{background-image:url("kaku-12-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-13{background-image:url("kaku-13-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-14{background-image:url("kaku-14-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-15{background-image:url("kaku-15-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-16{background-image:url("kaku-16-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-17{background-image:url("kaku-17-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-18{background-image:url("kaku-18-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-19{background-image:url("kaku-19-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-20{background-image:url("kaku-20-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-21{background-image:url("kaku-21-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-22{background-image:url("kaku-22-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-23{background-image:url("kaku-23-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-24{background-image:url("kaku-24-mid.jpg")}
+.a4-page .money-score.bg-work{background-image:url("work-bg-faint.jpg")}
+.a4-page .money-score.bg-money{background-image:url("wealth-bg-faint.jpg")}
+.a4-page .money-score.bg-love{background-image:url("love-bg-faint.jpg")}
+.a4-page .money-score.bg-late{background-image:url("late-bg-faint.jpg")}
+.a4-page .money-score.bg-total{background-image:url("total-bg-faint.jpg")}
+.a4-lucky-3col .lucky-card{background-image:url("paid-mirror-bg-dark.jpg")}
+.a4-page .point-item{background:#fffef8}
+.a4-page .decade-item{background:#fffef8}
+.a4-page .decade-table-h td{background:#fffef8}
+.a4-page .decade-table-h tr:first-child td{background:#f7ecd2}
+.a4-page .decade-table-h td.now{background:#f9e3e8}
+.a4-page .lucky-card{background:#fffef8}
+.a4-lucky-3col .lucky-card{background-image:url("paid-mirror-bg-dark.jpg")}
+.a4-cover-page{background-color:#fdf3d8;background-image:url("cover-bg.webp");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+/* 鑑定書シート内の残りの半透明・グラデーションも単色にする（2026-12-31） */
+.a4-page .compass-needle{background:#c02747}
+.a4-page .lucky-octagon{background:#c9a227}
+.a4-page .lucky-orb::after,.a4-page .lucky-swatch::after,.a4-page .lucky-octagon-inner::after{display:none}
+.a4-frame{outline-color:#b8a05a}
+.a4-page .kaku-intro{border-color:#d4af37}
+.a4-page .gogyo-graph{border-color:#b8860b}
+.a4-page .gogyo-graph .bar-track{border-color:#b8860b;background:#f3e2b8}
+.a4-page .point-item{border-color:#cbb26a}
+.a4-page .decade-item{border-color:#cbb26a}
+.a4-page .decade-table-h th,.a4-page .decade-table-h td{border-color:#cbb26a}
+.a4-page .money-score{border-color:#cbb26a}
+.a4-page .watermark{opacity:1}
+.a4-cover-page{background-image:url("cover-bg-pdf.jpg")}
+.a4-cover-seal{background-image:url("pdf-seal-small.webp")}
+.a4-lucky-3col .swatch::after,.a4-lucky-3col .lucky-compass::after,.a4-lucky-3col .lucky-number-medal::after{background-image:url("paid-lucky-medal-bg-small.webp")}
+
+/* ============================================================
+   鑑定書PDF 細部修正（2026-12-31ユーザー指摘）
+   ①見本サンプルの文字はカレンダーと合わせて赤系（単色の赤で
+     透かしらしく。透明レイヤーは作らない）
+   ②五行の巡りのバーはグラデーションに戻す（上記で実施）
+   ③スコアはまとめて大きく、背景を濃く色分けし、外側に
+     白の袋文字（-webkit-text-strokeのみ。影は使わない）
+   ⑤大限表の背景に薄い色を入れ、白の多さを減らす
+   ⑥開運アクションの枠内余白を文字1個分ほど開け、●と
+     文字の間隔を取る
+   ⑦ラッキーナンバーは大きく・濃い地に明るい黄色で読みやすく
+     （WEB・PDF共通）
+   ⑧テーマカラー等の見出し文字を大きくする
+   見本・有料共通。透明レイヤーを増やす作りには戻さない。
+   ============================================================ */
+/* ③スコア表（1枚目・5つ並び） */
+.a4-p1 .score-box{padding:calc(1.7cqw*max(var(--a4-scale,1),.82)) .4cqw;border:1.5px solid}
+.a4-doc .a4-page .score-box span{font-size:calc(2.15cqw*max(var(--a4-scale,1),.82));font-weight:900}
+.a4-doc .a4-page .score-box strong{font-size:calc(4.3cqw*max(var(--a4-scale,1),.82));-webkit-text-stroke:.05cqw #fff}
+.a4-doc .a4-page .score-box small{font-size:calc(1.75cqw*max(var(--a4-scale,1),.82));font-weight:900}
+.a4-page .score-box.love{background:#f6d3e0;border-color:#d97ba3}
+.a4-page .score-box.work{background:#cfdff5;border-color:#7ba3d9}
+.a4-page .score-box.money{background:#f7e3ae;border-color:#d9b45c}
+.a4-page .score-box.late{background:#cdeeda;border-color:#74bd93}
+.a4-page .score-box.total{background:#ddd0f2;border-color:#a68ae0}
+.result-body .score-box.love{background:rgba(194,24,91,.34)}
+.result-body .score-box.work{background:rgba(21,101,192,.34)}
+.result-body .score-box.money{background:rgba(154,116,20,.38)}
+.result-body .score-box.late{background:rgba(31,122,92,.34)}
+.result-body .score-box.total{background:rgba(91,52,168,.40)}
+/* ③スコア帯・総合スコア */
+.a4-page .money-score:not(.bg-total){font-size:calc(3.6cqw*max(var(--a4-scale,1),.82));border-width:1.5px;-webkit-text-stroke:.035cqw #fff}
+.a4-page .money-score:not(.bg-total) span{font-size:calc(5.2cqw*max(var(--a4-scale,1),.82));-webkit-text-stroke:.06cqw #fff}
+.a4-page .money-score.bg-work{border-color:#5b83c4}
+.a4-page .money-score.bg-money{border-color:#c39a2e}
+.a4-page .money-score.bg-love{border-color:#cf6b96}
+.a4-page .money-score.bg-late{border-color:#4da373}
+.a4-page .money-score.bg-total{font-size:calc(3.4cqw*max(var(--a4-scale,1),.82));border-width:1.5px;border-color:#8a6fd0;-webkit-text-stroke:.035cqw #fff}
+.a4-page .money-score.bg-total .total-score-line{-webkit-text-stroke:.06cqw #fff}
+.a4-page .money-score.bg-total .score-note{-webkit-text-stroke:0}
+/* ⑤大限表：行ごとに薄い色、見出し列は濃いめ、現在列は桃色 */
+.a4-page .decade-table-h td{background:#fff6e2}
+.a4-page .decade-table-h tr:nth-child(even) td{background:#f9ecd0}
+.a4-page .decade-table-h th{background:#f1dfae;color:#5a4300}
+.a4-page .decade-table-h td.now{background:#f6cfda}
+/* ⑥⑧開運アクション3カード：余白を開け、見出しを大きく */
+.a4-lucky-3col{gap:calc(1.7cqw*max(var(--a4-scale,1),.84))}
+.a4-lucky-3col .lucky-card{padding:calc(2.4cqw*max(var(--a4-scale,1),.84)) calc(2.3cqw*max(var(--a4-scale,1),.84));gap:calc(1.3cqw*max(var(--a4-scale,1),.84))}
+.a4-lucky-3col .lucky-card h3{font-size:calc(2.45cqw*max(var(--a4-scale,1),.84));line-height:1.55}
+.a4-page .lucky-dot{width:3cqw;height:3cqw;vertical-align:-.55cqw;margin:0 1.2cqw 0 0}
+.result-body .lucky-card .lucky-dot{width:20px;height:20px;margin:0 10px 0 0;vertical-align:-3px}
+/* ⑦ラッキーナンバー：濃い地・大きな黄色・外側の袋文字 */
+.lucky-number-medal{background:#241640}
+.result-body .lucky-number-medal{width:156px;height:156px;flex-wrap:nowrap}
+.lucky-number-medal span,.lucky-number-medal small{color:#ffe600;font-size:48px;white-space:nowrap;-webkit-text-stroke:.6px #7a5a00}
+.a4-page .lucky-number-medal span,.a4-page .lucky-number-medal small{font-size:calc(4.6cqw*max(var(--a4-scale,1),.84));-webkit-text-stroke:.04cqw #7a5a00}
+.lucky-number-medal small{-webkit-text-stroke:0}
+
+/* 鑑定書細部修正やり直し（2026-12-31ユーザー指摘）
+   スコア帯は薄い地＋白袋文字で読めなくなっていた。
+   濃い地に白抜き、袋文字は外側の濃い線だけにする。 */
+.a4-page .sample-mark{color:#a31621}
+.a4-page .money-score{background-image:none!important;color:#fff!important;-webkit-text-stroke:0}
+.a4-page .money-score span{color:#ffe9a8!important;-webkit-text-stroke:.04cqw #3a2a00}
+.a4-page .money-score.bg-work{background-color:#1e3f7a!important;border-color:#12294f}
+.a4-page .money-score.bg-money{background-color:#7a5a08!important;border-color:#4f3a04}
+.a4-page .money-score.bg-love{background-color:#8a2044!important;border-color:#57142b}
+.a4-page .money-score.bg-late{background-color:#1e5a30!important;border-color:#123a1f}
+.a4-page .money-score.bg-total{background-color:#3d2170!important;border-color:#271448}
+.a4-page .money-score.bg-total .score-before,.a4-page .money-score.bg-total .score-arrow,.a4-page .money-score.bg-total .max-score{color:#ffe9a8!important}
+.a4-page .money-score.bg-total .score-note{color:#fff!important}
+.a4-page .score-box{color:#fff!important}
+.a4-page .score-box span,.a4-page .score-box small{color:#fff!important}
+.a4-page .score-box strong{color:#ffe9a8!important;-webkit-text-stroke:.04cqw #3a2a00}
+.a4-page .score-box.love{background:#8a2044;border-color:#57142b}
+.a4-page .score-box.work{background:#1e3f7a;border-color:#12294f}
+.a4-page .score-box.money{background:#7a5a08;border-color:#4f3a04}
+.a4-page .score-box.late{background:#1e5a30;border-color:#123a1f}
+.a4-page .score-box.total{background:#3d2170;border-color:#271448}
+.a4-page .decade-table-h td{background:#fbeecb}
+.a4-page .decade-table-h tr:nth-child(even) td{background:#f3ddae}
+.a4-page .decade-table-h th{background:#e8cf8f;color:#4a3600}
+.a4-page .decade-table-h td.now{background:#f2b8c6}
+.a4-lucky-3col .lucky-card{padding:calc(2.8cqw*max(var(--a4-scale,1),.84)) calc(2.6cqw*max(var(--a4-scale,1),.84))}
+.a4-lucky-3col .lucky-card h3{font-size:calc(2.75cqw*max(var(--a4-scale,1),.84))}
+.lucky-number-medal span,.lucky-number-medal small{-webkit-text-stroke:0!important;color:#ffe600}
+.lucky-number-medal small{font-size:.62em;margin-left:.08em}
+.a4-page .lucky-number-medal small{font-size:calc(2.9cqw*max(var(--a4-scale,1),.84))}
+
+/* ============================================================
+   鑑定書細部修正 第6弾（2026-12-31ユーザー指摘）
+   ①スコア見出し・総合は焼き込み背景画（濃い地＋画）で
+     グラフィカルに。文字は白抜き・数字は薄黄色で確実に読める
+   ②印は50%濃度を画像へ焼き込み（pdf-seal-50.jpg /
+     pdf-seal-cover-50.jpg）。CSSの透かし・opacityは使わない
+   ③大限表は薄い水色、今の年齢の列だけ桃色で差分化
+   ④最終ページの開運文字を大きく、ラッキーナンバーは
+     同じ大きさで中央に素直に読める形
+   ⑤8宮ボックスは薄いグリーン、特に注意の宮だけ色を変える
+     （WEB・PDF共通）
+   ⑥特殊格は黒系に焼き込んだ背景画で見やすく
+   透明レイヤーは増やさない。濃淡は画像に焼き込む。
+   ============================================================ */
+/* ①スコア帯・5つ並び・総合 */
+.a4-page .money-score{background-size:cover!important;background-position:center!important;border:2px solid #d4af37!important;outline:1px solid #8a6d1f;outline-offset:-6px;color:#fff!important}
+.a4-page .money-score.bg-work{background-image:url("score-work-dark.jpg")!important}
+.a4-page .money-score.bg-money{background-image:url("score-money-dark.jpg")!important}
+.a4-page .money-score.bg-love{background-image:url("score-love-dark.jpg")!important}
+.a4-page .money-score.bg-late{background-image:url("score-late-dark.jpg")!important}
+.a4-page .money-score.bg-total{background-image:url("score-total-dark.jpg")!important}
+.a4-page .money-score:not(.bg-total){font-size:calc(3.9cqw*max(var(--a4-scale,1),.82));letter-spacing:.04em}
+.a4-page .money-score:not(.bg-total) span{font-size:calc(6cqw*max(var(--a4-scale,1),.82));color:#ffe9a8!important}
+.a4-page .money-score.bg-total{font-size:calc(3.9cqw*max(var(--a4-scale,1),.82));letter-spacing:.06em}
+.a4-page .money-score.bg-total .total-score-line{font-size:calc(6.4cqw*max(var(--a4-scale,1),.82))}
+.a4-page .money-score.bg-total .score-note{font-size:calc(2.5cqw*max(var(--a4-scale,1),.82))!important;color:#fff!important;font-weight:900}
+.a4-page .score-box{background-size:cover;background-position:center;border:2px solid #d4af37;outline:1px solid #8a6d1f;outline-offset:-5px;color:#fff!important}
+.a4-page .score-box.love{background-image:url("score-love-dark.jpg")}
+.a4-page .score-box.work{background-image:url("score-work-dark.jpg")}
+.a4-page .score-box.money{background-image:url("score-money-dark.jpg")}
+.a4-page .score-box.late{background-image:url("score-late-dark.jpg")}
+.a4-page .score-box.total{background-image:url("score-total-dark.jpg")}
+.a4-doc .a4-page .score-box span{font-size:calc(2.4cqw*max(var(--a4-scale,1),.82));color:#fff!important}
+.a4-doc .a4-page .score-box strong{font-size:calc(4.8cqw*max(var(--a4-scale,1),.82));color:#ffe9a8!important}
+.a4-doc .a4-page .score-box small{color:#fff!important}
+/* WEB側スコアも同じ焼き込み背景に */
+.result-body .money-score{background-size:cover;background-position:center;border:2px solid #d4af37;color:#fff}
+.result-body .money-score.bg-work{background-image:url("score-work-dark.jpg")}
+.result-body .money-score.bg-money{background-image:url("score-money-dark.jpg")}
+.result-body .money-score.bg-love{background-image:url("score-love-dark.jpg")}
+.result-body .money-score.bg-late{background-image:url("score-late-dark.jpg")}
+.result-body .money-score.bg-total{background-image:url("score-total-dark.jpg")}
+.result-body .score-box{background-size:cover;background-position:center;border:2px solid #d4af37;color:#fff}
+.result-body .score-box.love{background-image:url("score-love-dark.jpg")}
+.result-body .score-box.work{background-image:url("score-work-dark.jpg")}
+.result-body .score-box.money{background-image:url("score-money-dark.jpg")}
+.result-body .score-box.late{background-image:url("score-late-dark.jpg")}
+.result-body .score-box.total{background-image:url("score-total-dark.jpg")}
+.result-body .score-box span,.result-body .score-box small{color:#fff}
+.result-body .score-box strong{color:#ffe9a8}
+/* ②印50%焼き込み */
+.a4-page::after{background-image:url("pdf-seal-50.jpg")!important;opacity:1!important;mix-blend-mode:normal!important;width:20cqw;height:20cqw;right:1.2cqw;bottom:3.4cqw}
+.a4-cover-seal{background-image:url("pdf-seal-cover-50.png")!important;background-size:cover!important;mix-blend-mode:normal!important}
+/* ③大限表：薄い水色＋今の年齢だけ桃色 */
+.a4-page .decade-table-h td{background:#e3f0fb!important;color:#17365d}
+.a4-page .decade-table-h tr:nth-child(even) td{background:#d3e7f8!important}
+.a4-page .decade-table-h th{background:#bcd8f2!important;color:#12365e}
+.a4-page .decade-table-h td.now{background:#f6b8c8!important;color:#7a1030!important;font-weight:900}
+.a4-page .decade-item{background:#eef6fd;border-color:#9fc3e8;color:#17365d}
+.a4-page .decade-item.now{background:#fde3ea;border-color:#d97ba3;color:#57142b}
+.result-body .decade-table td{background:#e3f0fb;color:#17365d}
+.result-body .decade-table th{background:#bcd8f2;color:#12365e}
+.result-body .decade-table tr.now td{background:#f6b8c8;color:#7a1030;font-weight:900}
+.result-body .decade-item{background:#eef6fd;border-color:#9fc3e8;color:#17365d}
+.result-body .decade-item.now{background:#fde3ea;border-color:#d97ba3;color:#57142b}
+/* ④最終ページ開運文字・ラッキーナンバー */
+.a4-lucky-3col .lucky-card{padding:calc(1.8cqw*max(var(--a4-scale,1),.84)) calc(2.2cqw*max(var(--a4-scale,1),.84))!important;gap:calc(1cqw*max(var(--a4-scale,1),.84))!important}
+.a4-lucky-3col .lucky-card h3{font-size:calc(2.85cqw*max(var(--a4-scale,1),.84))!important;line-height:1.4;color:#ffe9a8}
+.a4-lucky-3col .lucky-card p{font-size:calc(1.9cqw*max(var(--a4-scale,1),.84))!important;line-height:1.5}
+.a4-lucky-3col .swatch,.a4-lucky-3col .lucky-compass,.a4-lucky-3col .lucky-number-medal{width:calc(11.5cqw*max(var(--a4-scale,1),.84));height:calc(11.5cqw*max(var(--a4-scale,1),.84))}
+.lucky-number-medal{background:#1b1238;border:3px solid #d4af37;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:.06em}
+.lucky-number-medal span{color:#ffe600;font-weight:900;line-height:1;white-space:nowrap}
+.lucky-number-medal .lucky-slash{font-family:sans-serif;font-weight:900;color:#ffe600}
+.a4-page .lucky-number-medal span{font-size:calc(3.8cqw*max(var(--a4-scale,1),.84))!important}
+.a4-page .lucky-number-medal .lucky-slash{font-size:calc(2.8cqw*max(var(--a4-scale,1),.84))!important;margin:0 .06em}
+.result-body .lucky-number-medal span{font-size:40px}
+.result-body .lucky-number-medal .lucky-slash{font-size:32px;margin:0 .04em}
+.result-body .lucky-card h3{font-size:calc(21px*var(--fs-head))}
+/* ⑤8宮：薄いグリーン＋特に注意だけ色変え（WEB・PDF共通） */
+.a4-page .point-item{background:#eaf5e9!important;border:1.5px solid #8fbf8a;color:#17351c!important}
+.a4-page .point-item:nth-child(even){background:#dff0dc!important}
+.a4-page .point-item strong{color:#14532d!important}
+.a4-page .point-item.point-caution{background:#fde8e0!important;border:2px solid #c0392b;color:#4a1408!important}
+.a4-page .point-item.point-caution strong{color:#a31621!important}
+.result-body .point-item{background:#eaf5e9;border:1.5px solid #8fbf8a;color:#17351c}
+.result-body .point-item strong{color:#14532d;text-shadow:none}
+.result-body .point-item.point-caution{background:#fde8e0;border:2px solid #c0392b;color:#4a1408}
+.result-body .point-item.point-caution strong{color:#a31621}
+.point-caution-tag{display:inline-block;margin-left:.6em;padding:.08em .55em;background:#c0392b;color:#fff;font-size:.78em;font-weight:900;border-radius:999px;vertical-align:.12em;white-space:nowrap}
+/* ⑥特殊格：黒系焼き込み */
+.a4-page .special-kaku-card{background-image:url("kakukyoku-hero-black.jpg")!important;background-size:cover;background-position:center;color:#fff8e6;border:2px solid #d4af37}
+.a4-page .special-kaku-card h3{color:#ffd700!important}
+.a4-page .special-kaku-card p{color:#fff8e6!important}
+.result-body .special-kaku-card:not(.kaku-teaser){background-image:url("kakukyoku-hero-black.jpg");background-size:cover;background-position:center;color:#fff8e6;border:2px solid #d4af37}
+.result-body .special-kaku-card:not(.kaku-teaser) h3{color:#ffd700}
+.result-body .special-kaku-card:not(.kaku-teaser) p{color:#fff8e6}
+.a4-page .special-kaku-card.kaku-img-01{background-image:url("kaku-01-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-01:not(.kaku-teaser){background-image:url("kaku-01-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-02{background-image:url("kaku-02-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-02:not(.kaku-teaser){background-image:url("kaku-02-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-03{background-image:url("kaku-03-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-03:not(.kaku-teaser){background-image:url("kaku-03-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-04{background-image:url("kaku-04-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-04:not(.kaku-teaser){background-image:url("kaku-04-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-05{background-image:url("kaku-05-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-05:not(.kaku-teaser){background-image:url("kaku-05-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-06{background-image:url("kaku-06-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-06:not(.kaku-teaser){background-image:url("kaku-06-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-07{background-image:url("kaku-07-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-07:not(.kaku-teaser){background-image:url("kaku-07-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-08{background-image:url("kaku-08-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-08:not(.kaku-teaser){background-image:url("kaku-08-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-09{background-image:url("kaku-09-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-09:not(.kaku-teaser){background-image:url("kaku-09-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-10{background-image:url("kaku-10-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-10:not(.kaku-teaser){background-image:url("kaku-10-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-11{background-image:url("kaku-11-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-11:not(.kaku-teaser){background-image:url("kaku-11-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-12{background-image:url("kaku-12-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-12:not(.kaku-teaser){background-image:url("kaku-12-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-13{background-image:url("kaku-13-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-13:not(.kaku-teaser){background-image:url("kaku-13-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-14{background-image:url("kaku-14-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-14:not(.kaku-teaser){background-image:url("kaku-14-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-15{background-image:url("kaku-15-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-15:not(.kaku-teaser){background-image:url("kaku-15-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-16{background-image:url("kaku-16-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-16:not(.kaku-teaser){background-image:url("kaku-16-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-17{background-image:url("kaku-17-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-17:not(.kaku-teaser){background-image:url("kaku-17-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-18{background-image:url("kaku-18-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-18:not(.kaku-teaser){background-image:url("kaku-18-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-19{background-image:url("kaku-19-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-19:not(.kaku-teaser){background-image:url("kaku-19-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-20{background-image:url("kaku-20-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-20:not(.kaku-teaser){background-image:url("kaku-20-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-21{background-image:url("kaku-21-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-21:not(.kaku-teaser){background-image:url("kaku-21-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-22{background-image:url("kaku-22-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-22:not(.kaku-teaser){background-image:url("kaku-22-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-23{background-image:url("kaku-23-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-23:not(.kaku-teaser){background-image:url("kaku-23-black.jpg")}
+.a4-page .special-kaku-card.kaku-img-24{background-image:url("kaku-24-black.jpg")!important}
+.result-body .special-kaku-card.kaku-img-24:not(.kaku-teaser){background-image:url("kaku-24-black.jpg")}
+
+/* ============================================================
+   鑑定書細部修正 第7弾（2026-12-31ユーザー指摘）
+   ①特殊格: 見出し文字を枠（バッジ）と同じ大きさ級に大きく、
+     文字色は枠と同じ（良い=赤系／悪い=水系統）。
+     背景は焼きすぎ黒塗りをやめ、画が分かる -dark に戻す
+   ②スコア背景の焼き込みすぎを戻す（score-*-mid.jpg）
+   ③見本サンプル文字は薄い赤を焼き込んだ色（地と混ぜた単色）で
+     透過のように見せ、もっと大きく
+   ④大限まわりは水色をやめクリーム系、今の年齢だけ桃色
+   ⑤開運カード右の謎スペースを無くし、本文の始まりを揃える
+   透明レイヤーは増やさない。濃淡は画像に焼き込む。
+   ============================================================ */
+/* ①特殊格 */
+.a4-page .special-kaku-card{background-image:url("kakukyoku-hero-mid.jpg")!important}
+.result-body .special-kaku-card:not(.kaku-teaser){background-image:url("kakukyoku-hero-mid.jpg")}
+.a4-page .special-kaku-card h3{font-size:calc(3.1cqw*max(var(--a4-scale,1),.84))!important;line-height:1.35;display:flex;align-items:center;gap:1.2cqw;flex-wrap:wrap}
+.a4-page .special-kaku-badge{font-size:calc(2.5cqw*max(var(--a4-scale,1),.84))!important;padding:.35cqw 1.6cqw!important;margin-right:0!important;line-height:1.3}
+.a4-page .special-kaku-card.kaku-good h3{color:#ff8fa3!important}
+.a4-page .special-kaku-card.kaku-bad h3{color:#9fd0ff!important}
+.a4-page .special-kaku-card.kaku-good{border-color:#c02747!important}
+.a4-page .special-kaku-card.kaku-bad{border-color:#2f6fb8!important}
+.result-body .special-kaku-card:not(.kaku-teaser) h3{font-size:calc(24px*var(--fs-head));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-body .special-kaku-badge{font-size:calc(19px*var(--fs-head));padding:4px 14px;margin-right:0}
+.result-body .special-kaku-card.kaku-good h3{color:#ff8fa3}
+.result-body .special-kaku-card.kaku-bad h3{color:#9fd0ff}
+.a4-page .special-kaku-card.kaku-img-01{background-image:url("kaku-01-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-01:not(.kaku-teaser){background-image:url("kaku-01-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-02{background-image:url("kaku-02-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-02:not(.kaku-teaser){background-image:url("kaku-02-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-03{background-image:url("kaku-03-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-03:not(.kaku-teaser){background-image:url("kaku-03-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-04{background-image:url("kaku-04-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-04:not(.kaku-teaser){background-image:url("kaku-04-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-05{background-image:url("kaku-05-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-05:not(.kaku-teaser){background-image:url("kaku-05-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-06{background-image:url("kaku-06-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-06:not(.kaku-teaser){background-image:url("kaku-06-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-07{background-image:url("kaku-07-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-07:not(.kaku-teaser){background-image:url("kaku-07-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-08{background-image:url("kaku-08-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-08:not(.kaku-teaser){background-image:url("kaku-08-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-09{background-image:url("kaku-09-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-09:not(.kaku-teaser){background-image:url("kaku-09-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-10{background-image:url("kaku-10-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-10:not(.kaku-teaser){background-image:url("kaku-10-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-11{background-image:url("kaku-11-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-11:not(.kaku-teaser){background-image:url("kaku-11-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-12{background-image:url("kaku-12-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-12:not(.kaku-teaser){background-image:url("kaku-12-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-13{background-image:url("kaku-13-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-13:not(.kaku-teaser){background-image:url("kaku-13-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-14{background-image:url("kaku-14-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-14:not(.kaku-teaser){background-image:url("kaku-14-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-15{background-image:url("kaku-15-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-15:not(.kaku-teaser){background-image:url("kaku-15-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-16{background-image:url("kaku-16-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-16:not(.kaku-teaser){background-image:url("kaku-16-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-17{background-image:url("kaku-17-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-17:not(.kaku-teaser){background-image:url("kaku-17-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-18{background-image:url("kaku-18-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-18:not(.kaku-teaser){background-image:url("kaku-18-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-19{background-image:url("kaku-19-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-19:not(.kaku-teaser){background-image:url("kaku-19-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-20{background-image:url("kaku-20-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-20:not(.kaku-teaser){background-image:url("kaku-20-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-21{background-image:url("kaku-21-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-21:not(.kaku-teaser){background-image:url("kaku-21-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-22{background-image:url("kaku-22-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-22:not(.kaku-teaser){background-image:url("kaku-22-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-23{background-image:url("kaku-23-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-23:not(.kaku-teaser){background-image:url("kaku-23-mid.jpg")}
+.a4-page .special-kaku-card.kaku-img-24{background-image:url("kaku-24-mid.jpg")!important}
+.result-body .special-kaku-card.kaku-img-24:not(.kaku-teaser){background-image:url("kaku-24-mid.jpg")}
+/* ②スコア背景: 焼き込みを戻した mid 版 */
+.a4-page .money-score.bg-work,.a4-page .score-box.work{background-image:url("score-work-mid.jpg")!important}
+.a4-page .money-score.bg-money,.a4-page .score-box.money{background-image:url("score-money-mid.jpg")!important}
+.a4-page .money-score.bg-love,.a4-page .score-box.love{background-image:url("score-love-mid.jpg")!important}
+.a4-page .money-score.bg-late,.a4-page .score-box.late{background-image:url("score-late-mid.jpg")!important}
+.a4-page .money-score.bg-total,.a4-page .score-box.total{background-image:url("score-total-mid.jpg")!important}
+.result-body .money-score.bg-work,.result-body .score-box.work{background-image:url("score-work-mid.jpg")}
+.result-body .money-score.bg-money,.result-body .score-box.money{background-image:url("score-money-mid.jpg")}
+.result-body .money-score.bg-love,.result-body .score-box.love{background-image:url("score-love-mid.jpg")}
+.result-body .money-score.bg-late,.result-body .score-box.late{background-image:url("score-late-mid.jpg")}
+.result-body .money-score.bg-total,.result-body .score-box.total{background-image:url("score-total-mid.jpg")}
+/* ③見本サンプル文字: 薄い赤を地と混ぜた単色で焼き込み風に、大きく */
+.a4-page .sample-mark{color:#d98a92!important;font-size:10.5cqw!important}
+/* ④大限まわり: 水色をやめクリーム系、今の年齢だけ桃色 */
+.a4-page .decade-table-h td{background:#fdf6e3!important;color:#4a3600}
+.a4-page .decade-table-h tr:nth-child(even) td{background:#f9ecd0!important}
+.a4-page .decade-table-h th{background:#f1dfae!important;color:#5a4300}
+.a4-page .decade-table-h td.now{background:#f6b8c8!important;color:#7a1030!important;font-weight:900}
+.a4-page .decade-item{background:#fdf3ee;border-color:#e3c8b8;color:#4a2c14}
+.a4-page .decade-item.now{background:#fde3ea;border-color:#d97ba3;color:#57142b}
+.result-body .decade-table td{background:#fdf6e3;color:#4a3600}
+.result-body .decade-table th{background:#f1dfae;color:#5a4300}
+.result-body .decade-table tr.now td{background:#f6b8c8;color:#7a1030;font-weight:900}
+.result-body .decade-item{background:#fdf3ee;border-color:#e3c8b8;color:#4a2c14}
+.result-body .decade-item.now{background:#fde3ea;border-color:#d97ba3;color:#57142b}
+/* ⑤開運カード: 右の謎スペースを無くし、本文開始を揃える */
+.a4-lucky-3col .lucky-card>div:last-child{width:100%;box-sizing:border-box}
+.a4-lucky-3col .lucky-card p{text-align:justify!important;width:100%;box-sizing:border-box}
+.a4-lucky-3col .lucky-card h3{min-height:calc(8.4cqw*max(var(--a4-scale,1),.84))!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.a4-lucky-3col .lucky-card .lucky-sub{display:inline!important;font-size:.78em;margin-top:0}
+.result-body .lucky-card p{text-align:justify}
+/* 第7弾微調整: 方位は「西／副方位 南西」を同じ行に、特殊格見出しは折り返さない大きさに */
+.a4-lucky-3col .lucky-card h3{display:block!important}
+.a4-page .special-kaku-card h3{font-size:calc(2.85cqw*max(var(--a4-scale,1),.84))!important}
+.a4-page .special-kaku-badge{font-size:calc(2.3cqw*max(var(--a4-scale,1),.84))!important}
+
+/* ============================================================
+   鑑定書細部修正 第8弾・最終（2026-12-31ユーザー指摘）
+   ①総合スコアの点数数字だけ1.5倍（「点」と矢印は据え置き）
+   ②大限表の該当年齢列は全行ピンク（偶数行のクリームが
+     td.now を打ち消していたのを、詳細度を上げて直す）
+   ③見本サンプル文字は判子と同じく薄く文章に被せる
+     （不透明の単色をやめ、薄い赤の半透明で下の文章が透ける）
+   ============================================================ */
+.a4-page .money-score.bg-total .score-before{font-size:1.02em}
+.a4-page .money-score.bg-total .max-score{font-size:1.98em}
+.a4-page .money-score.bg-total .score-before small,.a4-page .money-score.bg-total .max-score small{font-size:.30em}
+.result-body .money-score.bg-total .score-before{font-size:1.02em}
+.result-body .money-score.bg-total .max-score{font-size:1.98em}
+.result-body .money-score.bg-total .score-before small,.result-body .money-score.bg-total .max-score small{font-size:.30em}
+.a4-page .decade-table-h tr td.now{background:#f6b8c8!important;color:#7a1030!important;font-weight:900}
+.a4-page .sample-mark{color:rgba(176,30,60,.32)!important}

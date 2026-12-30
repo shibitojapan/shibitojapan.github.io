@@ -59,9 +59,9 @@ h1.gift-title{font-size:clamp(22px,6.4vw,40px);line-height:1.35;white-space:nowr
 <p class="center"><button type="button" class="btn" id="f-submit">この内容で確定する</button></p>
 <p class="gift-note" id="f-msg" hidden></p>
 </div>
-<p class="gift-note" id="gift-done" hidden>入力が確定いたしました。このURLがあなた専用の閲覧URLでございます。大切に保存してください。</p><p class="center" id="gift-view" hidden><a class="btn" id="gift-view-link">鑑定結果を見る</a></p>
+<p class="gift-note" id="gift-done" hidden>入力が確定いたしました。このURLがあなた専用の閲覧URLでございます。有効期限はございません。大切に保存してください。</p><p class="center" id="gift-view" hidden><a class="btn" id="gift-view-link">鑑定結果を見る</a></p>
 </div>
-<p id="gift-error" class="gift-note" hidden>申し訳ございません。このURLでは贈り物を確認できませんでした。URLが途中で切れていないかご確認ください。</p>
+<p id="gift-error" class="gift-note" hidden>申し訳ございません。このURLでは贈り物を確認できませんでした。URLが途中で切れていないかご確認ください。プレゼントURLが再発行された場合は、前のURLは使えなくなりますので、贈り主さまへ新しいURLをご確認ください。</p>
 </section>
 </main>
 <footer><p>© 中国式超本格占い 紫微斗JAPAN</p></footer>
@@ -69,19 +69,29 @@ h1.gift-title{font-size:clamp(22px,6.4vw,40px);line-height:1.35;white-space:nowr
 (function(){
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
   var token=new URLSearchParams(location.search).get("token");
+  try{
+    if(token){sessionStorage.setItem("shibito-gift-auth",token);}
+    else{token=sessionStorage.getItem("shibito-gift-auth")||null;
+      if(token)history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(token));}
+  }catch(e){}
   var PRODUCTS={unmei:"超詳細・個別運命鑑定書",reki:"年間開運バイオリズム暦（開運Calendar）"};
   var HOURS=[["","不明"],["0","0〜1時（早子時）"],["1","1〜3時（丑時）"],["2","3〜5時（寅時）"],["3","5〜7時（卯時）"],["4","7〜9時（辰時）"],["5","9〜11時（巳時）"],["6","11〜13時（午時）"],["7","13〜15時（未時）"],["8","15〜17時（申時）"],["9","17〜19時（酉時）"],["10","19〜21時（戌時）"],["11","21〜23時（亥時）"],["12","23〜24時（晩子時）"]];
   document.getElementById("f-hour").innerHTML=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
   function fail(){document.getElementById("gift-status").hidden=true;document.getElementById("gift-error").hidden=false;}
   if(!token){fail();return;}
   fetch(API+"/api/gift?token="+encodeURIComponent(token))
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(r){if(r.status===404){try{sessionStorage.removeItem("shibito-gift-auth");}catch(e){}}if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(d){
       document.getElementById("gift-status").hidden=true;
       document.getElementById("gift-body").hidden=false;
       var head=document.getElementById("gift-head");head.textContent="";if(d.sender){var s=document.createElement("span");s.className="gift-sender";s.textContent=d.sender+" 様より";head.appendChild(s);}var b=document.createElement("strong");b.innerHTML=(d.product==="reki"?"年間開運バイオリズム暦<br>開運Calendarのプレゼントです。":(PRODUCTS[d.product]||"有料鑑定")+"のプレゼントです。");head.appendChild(b);
       if(d.message){document.getElementById("gift-letter").hidden=false;document.getElementById("gift-message").textContent=d.message;}
       if(d.product==="reki")document.getElementById("f-calname-wrap").hidden=false;
+      if(!d.locked&&(d.expired||(d.expires&&Date.now()>new Date(d.expires).getTime()))){
+        document.getElementById("gift-form").hidden=true;
+        var done=document.getElementById("gift-done");done.hidden=false;
+        done.textContent="申し訳ございません。入力期限（ご購入から1年以内）が過ぎております。贈り主さまへご確認ください。";
+      }
       if(d.locked){document.getElementById("gift-form").hidden=true;document.getElementById("gift-done").hidden=false;document.getElementById("gift-view").hidden=false;document.getElementById("gift-view-link").href="view.html?token="+encodeURIComponent(token);}
     }).catch(fail);
   document.getElementById("f-pref").addEventListener("change",function(){document.getElementById("f-pref-other-wrap").hidden=this.value!=="その他（海外など）";});

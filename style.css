@@ -3345,3 +3345,20 @@ body .month-nav-tag,body .special-kaku-badge,body .chip{
    個別の .review-form[hidden] 等もこの1行で置き換え可能だが、
    既存指定は害がないため残す。 */
 [hidden]{display:none!important}
+
+/* 購入ボタンと数量（2026-12-30、枠は2026-12-31）: 一般的な購入導線に
+   合わせ、数量は小さく左に添え、購入ボタンは緋色地・白字で一番
+   目立たせる。枠は他のボタン（金1本線）と差別化し、太い金の本枠＋
+   内側の金二重線＋外側の金線の三重の縁取りで派手にする。紫はロゴと
+   ポイント用に温存し、縁と影だけ補色の金を使う。ボタン幅240px・
+   高さ56px・文字中央揃えは全商品・全言語で同寸固定（枠は寸法の
+   内側と外側の線だけで作り、大きさと中央は崩さない）。価格は
+   products.js 管理のまま。 */
+.buy-box{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px auto 8px;text-align:center}
+.buy-box>label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:calc(13px*var(--fs-scale));color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.buy-box .buy-qty{width:54px;height:38px;margin:0;padding:4px 6px;border-radius:8px;font-size:calc(14px*var(--fs-scale));text-align:center;text-align-last:center}
+.buy-box .btn.buy-btn{display:inline-flex;align-items:center;justify-content:center;width:240px;flex:0 0 240px;height:56px;min-height:56px;margin:0;padding:0 16px;box-sizing:border-box;border:3px solid #e9c766;outline:2px solid rgba(212,175,55,.92);outline-offset:3px;border-radius:999px;background:linear-gradient(180deg,#d63a5c,#a4133c 55%,#8e1632);color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;font-size:calc(18px*var(--fs-scale));font-weight:900;letter-spacing:.12em;line-height:1.3;text-align:center;white-space:nowrap;box-shadow:0 10px 26px rgba(163,19,60,.5),0 0 18px rgba(212,175,55,.38),inset 0 0 0 2px rgba(122,15,43,.95),inset 0 0 0 4.5px rgba(255,236,170,.95)}
+.buy-box .btn.buy-btn:hover,.buy-box .btn.buy-btn:focus-visible{filter:brightness(1.08);color:#fff;outline-color:#f6dc8f}
+.buy-box .btn.buy-btn:disabled{opacity:.75;cursor:wait;letter-spacing:.04em;font-size:calc(14px*var(--fs-scale))}
+.buy-box .buy-msg{flex:1 1 100%;margin:4px 0 0;text-align:center;color:#ffb3c2;font-size:calc(13.5px*var(--fs-scale));line-height:1.7}
+@media (max-width:380px){.buy-box{gap:9px}.buy-box .btn.buy-btn{width:212px;flex-basis:212px}}

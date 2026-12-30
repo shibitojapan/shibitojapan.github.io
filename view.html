@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120d24">
 <link rel="stylesheet" href="style.css?v=20261230hid">
-<link rel="stylesheet" href="paid.css?v=20261230h">
+<link rel="stylesheet" href="paid.css?v=20261231fix8">
 <link rel="stylesheet" href="calendar-sheet.css?v=20261230cal12">
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.7.1/dist/iztro-v2.7.1.min.js"></script>
 </head>
@@ -23,7 +23,7 @@
 <p id="view-status">鑑定を開いております。少々お待ちくださいませ…</p>
 <div id="premium-root"></div>
 <div id="premium-cross-slot"></div>
-<p id="view-error" hidden>申し訳ございません。このURLでは鑑定を確認できませんでした。URLが途中で切れていないかご確認ください。</p>
+<p id="view-error" hidden>申し訳ございません。このURLでは鑑定を確認できませんでした。URLが途中で切れていないかご確認ください。購入者専用URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。プレゼントで受け取ったURLの場合は、贈り主さまへ新しいURLをご確認ください。</p>
 </section>
 </main>
 <footer><p>© 中国式超本格占い 紫微斗JAPAN</p></footer>
@@ -35,8 +35,14 @@
   // リロード・放置後の再表示でも同じURLで開けるよう、トークンは
   // URLに残し、欠けている場合はこのタブに控えた分から復元する。
   try{
-    if(token){sessionStorage.setItem("shibito-view-auth",JSON.stringify({token:token,pid:pid,slot:slot}));}
-    else{var saved=JSON.parse(sessionStorage.getItem("shibito-view-auth")||"null");if(saved&&saved.token){token=saved.token;pid=saved.pid;slot=saved.slot;}}
+    var saved=JSON.parse(sessionStorage.getItem("shibito-view-auth")||"null");
+    if(token){
+      if(saved&&saved.token===token){if(!pid)pid=saved.pid;if(!slot)slot=saved.slot;}
+      sessionStorage.setItem("shibito-view-auth",JSON.stringify({token:token,pid:pid,slot:slot}));
+    }else if(saved&&saved.token){
+      token=saved.token;pid=saved.pid;slot=saved.slot;
+      history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):""));
+    }
   }catch(e){}
   function fail(){document.getElementById("view-status").hidden=true;document.getElementById("view-error").hidden=false;}
   if(!token){fail();return;}
@@ -44,7 +50,7 @@
   window.__SHIBITO_REVIEW__=function(payload){payload.token=token;payload.purchase_id=pid;payload.slot_no=slot;return fetch(API+"/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error("review "+r.status);return r.json();});};
   window.__SHIBITO_PDF_API__=function(payload){payload.token=token;payload.purchase_id=pid;payload.slot_no=slot;return fetch(API+"/api/pdf",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)return r.text().then(function(tx){throw new Error("pdf "+r.status+" "+tx.slice(0,120));});return r.blob();});};
   window.__SHIBITO_REVIEW_LOAD__=function(){return fetch(API+"/api/review"+qs).then(function(r){if(!r.ok)throw new Error("review "+r.status);return r.json();});};
-  fetch(API+"/api/result"+qs).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  fetch(API+"/api/result"+qs).then(function(r){if(r.status===401){try{sessionStorage.removeItem("shibito-view-auth");}catch(e){}}if(!r.ok)throw 0;return r.json();}).then(function(d){
     var kind=d.product==="reki"?"reki":"unmei";
     document.body.dataset.page="premium-"+kind;
     document.getElementById("view-title").textContent=kind==="reki"?"年間開運バイオリズム暦":"超詳細・個別運命鑑定書";

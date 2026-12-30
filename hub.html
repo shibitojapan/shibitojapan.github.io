@@ -35,11 +35,11 @@
 <main class="wrap">
 <section class="frame">
 <h2>ご購入の鑑定</h2>
-<p class="hub-note">このページは購入者さま専用です。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。</p>
+<p class="hub-note">このページは購入者さま専用です。専用URLに有効期限はございません。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。</p>
 <p class="hub-guide-link">🎁 <a href="gift-guide.html" target="_blank" rel="noopener">プレゼントの贈り方・説明ページはこちら</a></p>
 <p id="hub-status">読み込んでおります。少々お待ちくださいませ…</p>
 <div id="hub-list"></div>
-<p id="hub-error" class="hub-note" hidden>申し訳ございません。この専用URLでは購入情報を確認できませんでした。URLが途中で切れていないかご確認のうえ、もう一度お試しください。それでも表示されない場合は、購入者番号とご購入時のメールアドレスを添えて、<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
+<p id="hub-error" class="hub-note" hidden>申し訳ございません。この専用URLでは購入情報を確認できませんでした。URLが途中で切れていないかご確認のうえ、もう一度お試しください。それでも表示されない場合は、<a href="recovery.html">専用URLの復旧ページ</a>から再発行するか、購入者番号とご購入時のメールアドレスを添えて<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
 </section>
 </main>
 <footer>
@@ -49,6 +49,12 @@
 (function(){
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
   var token=new URLSearchParams(location.search).get("token");
+  // リロードやURLからトークンが欠けた場合でも開けるよう、このタブに控えて復元する
+  try{
+    if(token){sessionStorage.setItem("shibito-hub-auth",token);}
+    else{token=sessionStorage.getItem("shibito-hub-auth")||null;
+      if(token)history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(token));}
+  }catch(e){}
   var status=document.getElementById("hub-status");
   var list=document.getElementById("hub-list");
   var PRODUCTS={unmei:"超詳細・個別運命鑑定書",reki:"年間開運バイオリズム暦"};
@@ -58,7 +64,7 @@
   if(!token){fail();return;}
   function load(){
     fetch(API+"/api/hub?token="+encodeURIComponent(token),{headers:{"Authorization":"Bearer "+token}})
-      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(r){if(r.status===401){try{sessionStorage.removeItem("shibito-hub-auth");}catch(e){}}if(!r.ok)throw new Error(r.status);return r.json();})
       .then(render)
       .catch(fail);
   }
@@ -112,7 +118,7 @@
       '<p class="center"><button type="button" class="btn g-create">プレゼントURLを発行する</button></p>'+
       '<div class="g-result" hidden><label>プレゼントURL<input type="text" class="g-url" readonly></label>'+
       '<p class="btn-stack"><button type="button" class="btn g-copy">URLをコピー</button><a class="btn btn-line g-line" target="_blank" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span>LINEで送る</a></p>'+
-      '<p class="hub-note">相手の方がこのURLからご自身で入力し、確定後は入力欄が閉じます。入力内容はあなたには表示されません。入力期限はご購入から1年以内です。</p></div></div>'+
+      '<p class="hub-note">相手の方がこのURLからご自身で入力し、確定後は入力欄が閉じます。入力内容はあなたには表示されません。入力期限はご購入から1年以内です。プレゼントURLを再発行すると、前のプレゼントURLは使えなくなります。相手の方が入力を確定した後は、そのURLが期限のない閲覧URLになります。</p></div></div>'+
       '<p class="hub-note f-msg" hidden></p>';
     box.querySelector(".f-pref").addEventListener("change",function(){box.querySelector(".f-pref-other-wrap").hidden=this.value!=="その他（海外など）";});
     box.querySelector(".g-create").addEventListener("click",function(){

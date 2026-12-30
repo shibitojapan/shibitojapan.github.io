@@ -23,7 +23,7 @@
 <main class="wrap">
 <section class="frame">
 <h2>ご購入ありがとうございます</h2>
-<p class="thanks-note">星々が、あなたの命盤を読み解く準備が整いました。下記の専用URLから、鑑定の入力へお進みください。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。専用URLはメールでもお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>
+<p class="thanks-note">星々が、あなたの命盤を読み解く準備が整いました。下記の専用URLから、鑑定の入力へお進みください。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。専用URLに有効期限はございません。専用URLはメールでもお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>
 <p id="thanks-status">専用URLを発行しております。少々お待ちくださいませ…</p>
 <div id="thanks-result" hidden>
 <p class="thanks-url" id="thanks-url"></p>
@@ -43,16 +43,18 @@
 (function(){
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
   var sid=new URLSearchParams(location.search).get("session_id");
+  try{
+    if(sid){sessionStorage.setItem("shibito-thanks-sid",sid);}
+    else{sid=sessionStorage.getItem("shibito-thanks-sid")||null;}
+  }catch(e){}
   var status=document.getElementById("thanks-status");
   if(!sid){status.hidden=true;document.getElementById("thanks-error").hidden=false;return;}
   var tries=0;
-  function attempt(){
-    tries++;
-    fetch(API+"/api/thanks?session_id="+encodeURIComponent(sid))
-      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(d){
-        var url=d.purchaser_url||d.hub_url||(d.token?location.origin+"/hub.html?token="+encodeURIComponent(d.token):null);
-        if(!url)throw new Error("no url");
+  try{
+    var cached=JSON.parse(sessionStorage.getItem("shibito-thanks-url")||"null");
+    if(cached&&cached.sid===sid&&cached.url){showUrl(cached.url);return;}
+  }catch(e){}
+  function showUrl(url){
         status.hidden=true;
         document.getElementById("thanks-url").textContent=url;
         document.getElementById("thanks-open").href=url;
@@ -68,6 +70,16 @@
             document.body.removeChild(ta);
           }
         });
+  }
+  function attempt(){
+    tries++;
+    fetch(API+"/api/thanks?session_id="+encodeURIComponent(sid))
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){
+        var url=d.purchaser_url||d.hub_url||(d.token?location.origin+"/hub.html?token="+encodeURIComponent(d.token):null);
+        if(!url)throw new Error("no url");
+        try{sessionStorage.setItem("shibito-thanks-url",JSON.stringify({sid:sid,url:url}));}catch(e){}
+        showUrl(url);
       })
       .catch(function(){
         if(tries<6){setTimeout(attempt,2500);}

@@ -27,7 +27,7 @@
 <section class="frame">
 <h2>購入者専用URLの再発行</h2>
 <p class="hub-note">専用URLが開けない、または紛失した場合は、ご購入時のメールアドレスへ確認コードをお送りし、新しい専用URLを再発行いたします。</p>
-<p class="hub-warn">再発行いたしますと、以前の専用URLは使えなくなります。新しいURLは大切に保管してください。</p>
+<p class="hub-warn">この復旧で再発行いたしますと、以前の購入者専用URLはすべて使えなくなります。新しいURLは大切に保管してください。なお、通常のお申し込み完了画面やメールで専用URLが発行されるだけでは、以前のURLが使えなくなることはございません。</p>
 <div class="hub-slot">
 <h3>1. 確認コードを受け取る</h3>
 <label>ご購入時のメールアドレス<input type="email" id="email" autocomplete="email" inputmode="email" required></label>
@@ -83,6 +83,7 @@
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(d){
         if(!d.purchaser_url)throw new Error("no url");
+        try{sessionStorage.removeItem("shibito-hub-auth");sessionStorage.removeItem("shibito-view-auth");}catch(e){}
         show(verifyMsg,"新しい専用URLを発行いたしました。購入者専用ページへ移動いたします。");
         location.href=d.purchaser_url;
       })
