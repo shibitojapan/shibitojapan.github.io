@@ -3327,3 +3327,21 @@ h3.sihua-title{text-align:left}
 .daily-cal-print .print-serial-top{margin:0 0 .4cqw;font-size:1.05cqw;font-weight:700;letter-spacing:.04em;color:#fff8e6;white-space:nowrap;text-align:right}
 .daily-cal-print>.print-stamp{display:none!important}
 .daily-cal-print .print-advice{font-size:.78cqw;line-height:1.28}
+
+/* タグ類の共通書式（2026-12-30見直し）: 全てのタグ・バッジ・チップは
+   縦横中央揃えを絶対とする。個別指定でdisplayを上書きしないこと。
+   対象: .tag（リンク集等）/.kaku-tag（WEB版日別）/.column-tag（コラム）/
+   .rank-badge/.month-nav-tag/.special-kaku-badge/.chip。
+   カレンダーシート内は calendar-sheet.css の .sj-cal-tag が同じ書式。 */
+body .tag,body .kaku-tag,body .column-tag,body .rank-badge,
+body .month-nav-tag,body .special-kaku-badge,body .chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  text-align:center;vertical-align:middle;line-height:1.6; /* 行高は旧.column-tag（縦ずれ0で基準だった）と同じ */
+}
+
+/* hidden属性は必ず隠す（2026-12-30）: label{display:block} 等の
+   作者指定がブラウザ標準の [hidden]{display:none} を上書きし、
+   出身地（自由記述）欄などが選択前から見えていた不具合の根本修正。
+   個別の .review-form[hidden] 等もこの1行で置き換え可能だが、
+   既存指定は害がないため残す。 */
+[hidden]{display:none!important}
