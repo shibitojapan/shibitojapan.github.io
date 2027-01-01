@@ -107,17 +107,24 @@
       return '<span class="hub-summary-line">'+esc(PRODUCTS[k]||k)+"：全"+totals[k]+"枠（空き"+(totals[k]-(used[k]||0))+"枠）</span>";
     }).join("");
     list.innerHTML='<p class="hub-note hub-summary"><strong>お持ちの枠</strong>'+summary+"</p>";
-    var counters={},prevProduct=null;
+    // 鑑定の種類ごとに分け、その中では未入力→自分の鑑定→プレゼント枠の順。
+    // やること（未入力）が先に見え、作成済み・贈った枠は後ろに下がる。
+    var counters={},groups={},order=[];
     purchases.forEach(function(p){
-      var sec=document.createElement("div");
-      var html=(p.product===prevProduct?"":"<h3>"+esc(PRODUCTS[p.product]||p.product||"有料鑑定")+"</h3>");
-      prevProduct=p.product;
-      sec.innerHTML=html;
+      if(!groups[p.product]){groups[p.product]=[];order.push(p.product);}
       var max=p.slots_max||2;
       for(var n=1;n<=max;n++){
         counters[p.product]=(counters[p.product]||0)+1;
-        sec.appendChild(slotEl(p,n,(p.slots||[]).find(function(s){return s.slot_no===n;}),counters[p.product]));
+        var slot=(p.slots||[]).find(function(s){return s.slot_no===n;});
+        var cat=(!slot||(!slot.locked_at&&!slot.is_gift))?0:((slot.is_gift||slot.gift_sender)?2:1);
+        groups[p.product].push({p:p,n:n,slot:slot,displayN:counters[p.product],cat:cat,seq:counters[p.product]});
       }
+    });
+    order.forEach(function(product){
+      var sec=document.createElement("div");
+      sec.innerHTML="<h3>"+esc(PRODUCTS[product]||product||"有料鑑定")+"</h3>";
+      groups[product].sort(function(a,b){return a.cat-b.cat||a.seq-b.seq;})
+        .forEach(function(e){sec.appendChild(slotEl(e.p,e.n,e.slot,e.displayN));});
       list.appendChild(sec);
     });
   }
