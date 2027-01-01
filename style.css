@@ -41,7 +41,7 @@ h3{font-size:calc(20px*var(--fs-head));margin:22px 0 8px;color:var(--gold2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 label{display:block;font-size:calc(14px*var(--fs-scale));color:var(--gold2);margin-bottom:12px}
 input,select{width:100%;margin-top:5px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0b21;color:var(--paper);font:inherit;font-size:calc(16px*var(--fs-scale))}
-.btn{appearance:none;border:1px solid var(--gold);cursor:pointer;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;letter-spacing:.06em;color:#241a05;background:linear-gradient(180deg,#ffeaa6,#d4af37 60%,#a97e1d);box-shadow:0 8px 24px rgba(212,175,55,.28)}
+.btn{appearance:none;border:1px solid var(--gold);cursor:pointer;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;letter-spacing:.06em;color:#241a05;background:linear-gradient(180deg,#ffeaa6,#d4af37 60%,#a97e1d);box-shadow:none;text-shadow:none}
 .btn:active{transform:translateY(1px)}
 .btn.sub,.btn.ghost{background:transparent;color:var(--gold2);box-shadow:none;padding:10px 18px}
 a.btn{display:inline-block;text-decoration:none}
@@ -302,7 +302,7 @@ footer{position:relative;overflow:hidden;min-height:340px;display:flex;flex-dire
 footer:before{content:"";position:absolute;right:-40px;bottom:0;width:min(500px,92vw);height:min(800px,148vw);background:url("phoenix-gold.webp") bottom center/contain no-repeat;opacity:.35;mix-blend-mode:lighten;pointer-events:none;z-index:0}
 footer p{position:relative;z-index:2;font-size:calc(13px*var(--fs-scale));line-height:2}
 .footer-map{display:block;position:relative;z-index:2;margin-top:0;font-size:calc(13px*var(--fs-scale));line-height:1.9;text-align:center}
-.footer-map a{border:none;background:none;padding:0;border-radius:0;margin:0;color:var(--gold2);font-size:calc(13px*var(--fs-scale));text-decoration:none}
+.footer-map a{border:none;background:none;padding:0;border-radius:0;margin:0;color:var(--gold2);font-size:calc(13px*var(--fs-scale));text-decoration:none;white-space:nowrap}
 @media(max-width:620px){footer:before{right:-44px}}
 
 .point-item{color:#fff3d6;font-weight:700}
@@ -3362,3 +3362,76 @@ body .month-nav-tag,body .special-kaku-badge,body .chip{
 .buy-box .btn.buy-btn:disabled{opacity:.75;cursor:wait;letter-spacing:.04em;font-size:calc(14px*var(--fs-scale))}
 .buy-box .buy-msg{flex:1 1 100%;margin:4px 0 0;text-align:center;color:#ffb3c2;font-size:calc(13.5px*var(--fs-scale));line-height:1.7}
 @media (max-width:380px){.buy-box{gap:9px}.buy-box .btn.buy-btn{width:212px;flex-basis:212px}}
+
+/* ===== 販売促進カード改修（2026-12-31） =====
+   特長マスは四角（角丸を弱める）。PDF見本ボタンは
+   「有料鑑定のご案内を見る」と同じ幅。スマホ縦幅に収まるよう
+   カード内の余白を詰める。 */
+.reki-merits{gap:7px;margin:10px auto}
+.reki-merits li{border-radius:6px;padding:6px 12px}
+.paid-funnel-body{padding:16px 16px 18px}
+.paid-funnel-name{margin-bottom:5px}
+.paid-funnel-lead{margin-bottom:5px;line-height:1.7}
+.paid-funnel .price{margin:6px 0 0}
+.paid-funnel-cta{margin-top:12px}
+.paid-funnel-sample-links{margin-top:9px}
+.paid-funnel-sample-links a{justify-content:center;width:min(340px,100%);box-sizing:border-box;padding:11px 14px}
+.paid-funnel .buy-box{margin:14px auto 2px}
+@media(max-width:560px){.paid-funnel-body{padding:14px 12px 16px}}
+.paid-funnel--reki .reki-funnel-band{padding:10px 8px 8px}
+.paid-funnel--reki .reki-funnel-two .rf-two-num{font-size:clamp(44px,12.5vw,72px)}
+.paid-funnel--reki .reki-funnel-two .rf-two-unit{font-size:clamp(30px,8.5vw,50px)}
+.paid-funnel--reki .reki-funnel-two .rf-two-bun{font-size:clamp(24px,7vw,40px)}
+.paid-funnel--reki .reki-funnel-family{margin:4px 12px 0}
+.paid-funnel--reki .paid-funnel-body{padding-top:6px}
+
+.line-icon-img{flex:0 0 calc(27.2px*var(--fs-scale));width:calc(27.2px*var(--fs-scale));height:calc(27.2px*var(--fs-scale));object-fit:contain}
+
+/* 販売促進カード微調整（2026-12-31）: 案内ボタンの影を消し、
+   特長マス・ボタン類は文字拡大（大1.15/特大1.3）でも
+   枠からはみ出さず折り返して収まる形にする。 */
+.paid-funnel-cta .btn{box-shadow:none}
+.reki-merits li{max-width:100%;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.reki-merits li>*{min-width:0}
+.paid-funnel-sample-links a{max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.5}
+.paid-funnel .buy-box{max-width:100%}
+/* 販売促進カード微調整（2026-12-31）: 影エフェクトを切る代わりに
+   「有料鑑定のご案内を見る」ボタンの文字を大きく太字にする。 */
+.paid-funnel-cta .btn{font-size:calc(19px*var(--fs-scale));font-weight:900;letter-spacing:.02em}
+/* 販売促進カード微調整（2026-12-31）: 案内ボタンの文字影を完全に消す。
+   p要素の text-shadow が継承されていたため、ボタン側で明示的に切る。 */
+.paid-funnel-cta .btn{text-shadow:none;box-shadow:none;filter:none;-webkit-text-stroke:0}
+/* カレンダー見本の各月のシート下の販売促進ボックス（2026-12-31）。
+   見本ページは枠の分だけ幅が狭いため、特長マスの文字を少しだけ
+   詰めて「LINE &WEBでお友達にプレゼント！」を1行に収める。 */
+.sample-cal-promo .reki-merits li{padding-left:10px;padding-right:10px;font-size:calc(13.5px*var(--fs-scale))}
+.sample-cal-promo .reki-merits strong{font-size:calc(15px*var(--fs-scale))}
+
+/* 動線改善6件（2026-12-31）: 購入の流れ・数量の意味・
+   ギフト導線・近日公開の差別化。影エフェクトは足さない。 */
+.flow-steps{list-style:none;margin:14px auto;padding:0;max-width:640px;display:grid;gap:10px}
+.flow-steps li{border:1px solid rgba(212,175,55,.5);border-radius:6px;padding:10px 14px;line-height:1.8;text-align:left;overflow-wrap:anywhere}
+.flow-steps strong{display:block;color:var(--gold2,#f1d98a)}
+.buy-qty-note{flex-basis:100%;margin:2px auto 0;font-size:calc(13px*var(--fs-scale,1));line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.paid-coming-soon{opacity:.78;filter:saturate(.55)}
+.paid-coming-soon .price{color:var(--muted)}
+.coming-soon-badge{display:inline-block;border:1.5px solid rgba(212,175,55,.7);border-radius:6px;padding:4px 18px;font-weight:900;letter-spacing:.12em;color:var(--gold2,#f1d98a)}
+.coming-soon-note{line-height:1.8;overflow-wrap:anywhere}
+/* 販売促進ボックス最下部の小さな安全性リンク（2026-12-31）。 */
+.paid-funnel-security{margin:10px auto 0;font-size:calc(12.5px*var(--fs-scale,1));line-height:1.6;text-align:center}
+.paid-funnel-security a{color:#d8cbf0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+/* 年間暦WEB日別の祝日（2027-01-01ユーザー指摘で追加） */
+.day-row.holiday .day-num{color:#ff5a5a;-webkit-text-fill-color:#ff5a5a}
+.day-row.holiday.best-day .day-num{color:#ff5a5a!important;-webkit-text-fill-color:#ff5a5a!important}
+.day-holiday{font-size:11px;font-weight:900;color:#ff8f8f;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+/* 祝日・節気等はタグでなく文字表示（2027-01-01ユーザー指示） */
+.day-note{display:inline-flex;align-items:center;font-weight:900;line-height:1.3;white-space:nowrap;vertical-align:middle}
+.day-note.is-holiday{color:#ff8f8f}
+.day-note.is-event{color:#7ee2a0}
+.day-note.is-koyomi{color:#cdbcf0}
+.day-note.is-week{color:#b8b0a0;font-weight:700}
+.day-event{font-size:11px;font-weight:900;color:#7ee2a0;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.day-event.is-koyomi{color:#cdbcf0}
+.kaku-tag.is-sanrinbo{border-color:#5aa7d6;color:#a8d8f8;background:rgba(90,167,214,.16);font-weight:900}
+.day-event.is-sanrinbo{color:#a8d8f8}
+.day-week{font-size:10.5px;font-weight:700;color:#b8b0a0;line-height:1.3;text-align:center}
