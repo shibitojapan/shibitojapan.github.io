@@ -12,8 +12,8 @@
    A4鑑定書（.a4-doc）とPDFカレンダー（.daily-cal-print）の cqw/pt 指定。
    これらは基礎宣言のまま固定し、印刷時も倍率を1へ戻す。
    ============================================================ */
-:root{--fs-scale:1;--fs-head:1;--ink:#0d0a1a;--deep:#1b1238;--purple:#2c1c5c;--crimson:#8e1632;--red:#c02747;--gold:#d4af37;--gold2:#f1d98a;--paper:#f7efdb;--muted:#cbbf9f;--card:rgba(27,18,56,.88);--line:rgba(212,175,55,.45)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(142,22,50,.55),transparent 60%),radial-gradient(800px 600px at 0 20%,rgba(64,42,140,.65),transparent 60%),linear-gradient(180deg,#0d0a1a,#17102e 45%,#0d0a1a);color:var(--paper);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.85;font-size:calc(16px*var(--fs-scale))}
+:root{--font-serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;--font-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;--fs-scale:1;--fs-head:1;--ink:#0d0a1a;--deep:#1b1238;--purple:#2c1c5c;--crimson:#8e1632;--red:#c02747;--gold:#d4af37;--gold2:#f1d98a;--paper:#f7efdb;--muted:#cbbf9f;--card:rgba(27,18,56,.88);--line:rgba(212,175,55,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(142,22,50,.55),transparent 60%),radial-gradient(800px 600px at 0 20%,rgba(64,42,140,.65),transparent 60%),linear-gradient(180deg,#0d0a1a,#17102e 45%,#0d0a1a);color:var(--paper);font-family:var(--font-serif);line-height:1.85;font-size:calc(16px*var(--fs-scale))}
 body.fs-l{--fs-scale:1.15;--fs-head:1.07}
 body.fs-xl{--fs-scale:1.3;--fs-head:1.14}
 a{color:var(--gold2)}img{max-width:100%}
@@ -442,12 +442,12 @@ ul,ol{list-style:none}
 
 #premium-result{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .watermark{position:absolute;inset:0;opacity:.025;pointer-events:none;background-repeat:repeat;z-index:6}
-.serial-line{text-align:center;color:#d4af37;font-family:serif;font-size:calc(13px*var(--fs-scale));letter-spacing:.08em;margin:6px 0}
+.serial-line{text-align:center;color:#d4af37;font-family:var(--font-serif);font-size:calc(13px*var(--fs-scale));letter-spacing:.08em;margin:6px 0}
 .print-stamp{display:none}
-.rakkan{display:inline-block;background:#b03a2e;color:#fff;font-family:serif;font-weight:900;padding:6px;border-radius:2px;line-height:1.2;text-align:center}
+.rakkan{display:inline-block;background:#b03a2e;color:#fff;font-family:var(--font-serif);font-weight:900;padding:6px;border-radius:2px;line-height:1.2;text-align:center}
 @media print{
 .serial-line{display:none}
-.print-stamp{display:flex;align-items:center;gap:10px;font-family:serif;font-size:10px;margin-top:8px}
+.print-stamp{display:flex;align-items:center;gap:10px;font-family:var(--font-serif);font-size:10px;margin-top:8px}
 .stamp-qr svg{width:44px;height:44px}
 .watermark{opacity:.03}
 }
@@ -732,7 +732,7 @@ main>section:last-of-type{margin-bottom:16px}
 .pdf-overlay .print-advice{margin:0;font-size:9.5px;line-height:1.4;color:#222}
 .pdf-overlay .print-wave{display:block;width:100%;height:22px;border:.6pt solid rgba(150,116,20,.65);border-top:.4pt dashed rgba(150,116,20,.5);background:rgba(255,255,255,.45)}
 .pdf-overlay .print-moon{font-size:9px;color:#335}
-.pdf-overlay .print-stamp{display:flex;align-items:center;gap:10px;font-family:serif;font-size:10px;margin-top:8px;color:#1a1a1a}
+.pdf-overlay .print-stamp{display:flex;align-items:center;gap:10px;font-family:var(--font-serif);font-size:10px;margin-top:8px;color:#1a1a1a}
 @media print{
 body.pdf-open>*:not(.pdf-overlay){display:none!important}
 .pdf-overlay{position:static;overflow:visible;background:none;padding:0}
@@ -761,11 +761,11 @@ body.pdf-open>*:not(.pdf-overlay){display:none!important}
 /* A4鑑定書（個別鑑定PDF） */
 .a4-doc{width:min(794px,96vw);margin:0 auto 18px;background:linear-gradient(180deg,#fffdf4,#fdf6e0);color:#241a3d;border:2px solid #b8860b;outline:1px solid rgba(184,134,11,.5);outline-offset:-8px;padding:6cqw 6.5cqw;box-sizing:border-box;container-type:inline-size;text-shadow:none}
 .a4-cover{text-align:center;border-bottom:2px solid #b8860b;padding-bottom:3.5cqw;margin-bottom:4cqw}
-.a4-brand{font-family:serif;letter-spacing:.35em;color:#8a6d1f;font-size:2.2cqw;margin:0 0 2cqw}
-.a4-title{font-family:serif;font-weight:900;font-size:5.6cqw;color:#2a1a52;margin:0;line-height:1.35}
+.a4-brand{font-family:var(--font-serif);letter-spacing:.35em;color:#8a6d1f;font-size:2.2cqw;margin:0 0 2cqw}
+.a4-title{font-family:var(--font-serif);font-weight:900;font-size:5.6cqw;color:#2a1a52;margin:0;line-height:1.35}
 .a4-sub{color:#8a6d1f;font-size:2.6cqw;margin:1.6cqw 0 0;letter-spacing:.2em}
 .a4-doc .result-body{color:#241a3d;font-size:2.35cqw;line-height:1.85;text-align:left}
-.a4-doc .result-body h3{font-family:serif;font-size:3.3cqw;color:#2a1a52;border-bottom:1.5px solid #c9a227;padding-bottom:1cqw;margin:4.5cqw 0 2cqw;text-align:left}
+.a4-doc .result-body h3{font-family:var(--font-serif);font-size:3.3cqw;color:#2a1a52;border-bottom:1.5px solid #c9a227;padding-bottom:1cqw;margin:4.5cqw 0 2cqw;text-align:left}
 .a4-doc .result-body h3 .subtitle{font-size:2.3cqw;color:#8a6d1f}
 .a4-doc .result-body p{margin:0 0 2cqw}
 .a4-doc .result-body canvas,.a4-doc .result-body img,.a4-doc .result-body svg{max-width:100%;height:auto}
@@ -789,11 +789,11 @@ body.pdf-open>*:not(.pdf-overlay){display:none!important}
 /* サンクスページ（商品別リダイレクト） */
 .thanks-hero{position:relative;border:1.5px solid rgba(201,162,39,.75);border-radius:16px;padding:34px 20px 28px;margin-bottom:22px;background:linear-gradient(rgba(13,10,26,.62),rgba(13,10,26,.88)),url("total-bg.webp") center/cover no-repeat;text-align:center}
 .thanks-hero-brand{letter-spacing:.35em;color:#f1d98a;font-size:calc(12px*var(--fs-scale));margin:0 0 8px}
-.thanks-hero h2{font-family:serif;font-size:calc(clamp(24px,6.4vw,34px)*var(--fs-head));line-height:1.5;color:#fff8e6;margin:6px 0 12px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.thanks-hero h2{font-family:var(--font-serif);font-size:calc(clamp(24px,6.4vw,34px)*var(--fs-head));line-height:1.5;color:#fff8e6;margin:6px 0 12px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .thanks-hero-lead{color:#f4ecd2;line-height:1.9;margin:0}
 .thanks-product{border:1.5px solid rgba(201,162,39,.6);border-radius:16px;padding:26px 20px 20px;margin:0 auto 18px;max-width:560px;background:linear-gradient(180deg,rgba(42,26,82,.55),rgba(19,13,40,.75));text-align:center}
 .thanks-product-kicker{letter-spacing:.4em;color:#c9a227;font-size:calc(11px*var(--fs-scale));margin:0 0 8px}
-.thanks-product h3{font-family:serif;font-size:calc(clamp(21px,5.6vw,27px)*var(--fs-head));color:#fff8e6;margin:0 0 6px;line-height:1.45}
+.thanks-product h3{font-family:var(--font-serif);font-size:calc(clamp(21px,5.6vw,27px)*var(--fs-head));color:#fff8e6;margin:0 0 6px;line-height:1.45}
 .thanks-product-sub{color:#f1d98a;margin:0 0 16px;font-size:calc(14px*var(--fs-scale))}
 .thanks-points{list-style:none;padding:0;margin:0 auto 20px;max-width:440px;text-align:left;line-height:1.8;font-size:calc(14.5px*var(--fs-scale))}
 .thanks-points li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid rgba(201,162,39,.25)}
@@ -803,7 +803,7 @@ body.pdf-open>*:not(.pdf-overlay){display:none!important}
 .thanks-url a{color:#f1d98a}
 .thanks-steps{list-style:none;display:grid;gap:10px;padding:0;margin:22px auto;max-width:560px;text-align:left}
 .thanks-steps li{display:flex;align-items:center;gap:14px;border:1px solid rgba(201,162,39,.4);border-radius:12px;padding:12px 16px;line-height:1.6}
-.thanks-steps strong{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a227;color:#f1d98a;display:grid;place-items:center;font-family:serif}
+.thanks-steps strong{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a227;color:#f1d98a;display:grid;place-items:center;font-family:var(--font-serif)}
 
 /* ============================================================
    サイトロゴ（共通）＋「縁と運の循環」ページ
@@ -956,7 +956,7 @@ mask-composite:intersect}
 /* ===== 鑑定書A4 6ページ構成 ===== */
 .a4-doc{padding:0;background:none;border:none;outline:none;overflow:visible}
 .a4-page{position:relative;aspect-ratio:210/297;overflow:hidden;container-type:inline-size;background:linear-gradient(180deg,#fffdf4,#fdf6e0);border:2px solid #b8860b;outline:1px solid rgba(184,134,11,.5);outline-offset:-8px;padding:6cqw 6.5cqw;box-sizing:border-box;margin:0 0 26px;color:#1c1430;font-size:calc(2.35cqw * var(--a4-scale,1));line-height:1.8;text-align:left}
-.a4-page h3{font-family:serif;font-size:calc(3.3cqw * var(--a4-scale,1));color:#2a1a52;border-bottom:1.5px solid #c9a227;padding-bottom:1cqw;margin:3.5cqw 0 2cqw;text-align:left}
+.a4-page h3{font-family:var(--font-serif);font-size:calc(3.3cqw * var(--a4-scale,1));color:#2a1a52;border-bottom:1.5px solid #c9a227;padding-bottom:1cqw;margin:3.5cqw 0 2cqw;text-align:left}
 .a4-page h3:first-child{margin-top:0}
 .a4-page h3 .subtitle{font-size:calc(2.3cqw * var(--a4-scale,1));color:#8a6d1f}
 .a4-page p{margin:0 0 1.8cqw;color:#1c1430}
@@ -1231,12 +1231,12 @@ mask-composite:intersect}
 /* 有料案内：約1万文字キャッチと鑑定書の目次（details）。
    キャッチはタイトル系として文字サイズ設定では変えない
    （固定19px・2026-12-29）。改行位置はHTML側で決める。 */
-.man-catch{font-family:serif;font-size:19px;font-weight:900;color:#ffe9a8;text-align:center;line-height:1.7;margin:.2em 0 .7em;text-shadow:0 0 14px rgba(212,175,55,.45)}
+.man-catch{font-family:var(--font-serif);font-size:19px;font-weight:900;color:#ffe9a8;text-align:center;line-height:1.7;margin:.2em 0 .7em;text-shadow:0 0 14px rgba(212,175,55,.45)}
 /* 鑑定書・年間暦のキャッチ2文は右揃え。文字サイズ設定が最大（特大）でも
    ズレないよう、倍率変数を掛けず固定19pxのままにする（2026-12-29）。 */
 .man-catch--right{font-size:19px;text-align:right;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .toc-details{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:12px 16px;margin:14px 0;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(192,39,71,.06))}
-.toc-details summary{cursor:pointer;font-family:serif;font-weight:900;color:#ffe9a8;font-size:1.02em;line-height:1.7;list-style:none}
+.toc-details summary{cursor:pointer;font-family:var(--font-serif);font-weight:900;color:#ffe9a8;font-size:1.02em;line-height:1.7;list-style:none}
 .toc-details summary::-webkit-details-marker{display:none}
 .toc-details summary::after{content:" ＋ 開く";color:#d4af37;font-size:.85em}
 .toc-details[open ] summary::after{content:" － 閉じる"}
@@ -1249,7 +1249,7 @@ mask-composite:intersect}
 /* サンプル鑑定書・見本ページ */
 .sample-note{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,rgba(212,175,55,.12),rgba(192,39,71,.08));line-height:1.9}
 .sample-note strong{color:#ffe9a8}
-.a4-page .sample-mark{position:absolute;right:3.2cqw;top:3.2cqw;z-index:3;transform:rotate(8deg);border:2px solid rgba(176,30,60,.75);color:rgba(176,30,60,.85);font-family:serif;font-weight:900;font-size:2.6cqw;letter-spacing:.18em;padding:.5cqw 1.6cqw;border-radius:.8cqw;background:rgba(255,253,244,.55);pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.a4-page .sample-mark{position:absolute;right:3.2cqw;top:3.2cqw;z-index:3;transform:rotate(8deg);border:2px solid rgba(176,30,60,.75);color:rgba(176,30,60,.85);font-family:var(--font-serif);font-weight:900;font-size:2.6cqw;letter-spacing:.18em;padding:.5cqw 1.6cqw;border-radius:.8cqw;background:rgba(255,253,244,.55);pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 
 /* 有料案内・見本・A4調整（2026-12-21） */
 .cards .card.wide{grid-column:1/-1}
@@ -1417,7 +1417,7 @@ mask-composite:intersect}
 .print-tag.good{border-color:#c02747;color:#a4133c;background:rgba(253,232,241,.7)}
 .print-tag.bad{border-color:#2b6ea8;color:#1d5fa8;background:rgba(227,240,252,.7)}
 .daily-cal-print .print-wave{display:block;flex:none;width:100%;height:1.45cqw;border:.6pt solid rgba(150,116,20,.65);border-top:.4pt dashed rgba(150,116,20,.5);background:rgba(255,255,255,.5);box-sizing:border-box}
-.daily-cal-print .print-stamp{display:flex;align-items:center;gap:1.2cqw;font-family:serif;font-size:.92cqw;line-height:1.45;margin-top:.7cqw;color:#1a1a1a}
+.daily-cal-print .print-stamp{display:flex;align-items:center;gap:1.2cqw;font-family:var(--font-serif);font-size:.92cqw;line-height:1.45;margin-top:.7cqw;color:#1a1a1a}
 .daily-cal-print .rakkan{padding:.35cqw .5cqw;font-size:.85cqw}
 .daily-cal-print .stamp-qr svg{width:3.6cqw;height:3.6cqw;display:block}
 
@@ -1476,7 +1476,7 @@ mask-composite:intersect}
 .decade-item.now{background:rgba(142,22,50,.45);border-color:rgba(245,214,123,.75);color:#ffeaa6}
 /* 流年運ボックス（鑑定書・一、総合運の末尾） */
 .ryunen-box{border:3px double rgba(245,214,123,.75);border-radius:2px;background:linear-gradient(160deg,rgba(60,16,40,.55),rgba(24,12,48,.72));padding:16px 14px;margin:20px 0}
-.ryunen-box h4{margin:0 0 8px;font-family:serif;font-size:1.12em;color:#ffe9a8}
+.ryunen-box h4{margin:0 0 8px;font-family:var(--font-serif);font-size:1.12em;color:#ffe9a8}
 .ryunen-box h4 .subtitle{font-size:.82em;color:#e8c97a;font-weight:700}
 :where(.ryunen-box p){margin:0 0 .7em;line-height:1.85}
 .ryunen-box p:last-child{margin-bottom:0}
@@ -1484,8 +1484,8 @@ mask-composite:intersect}
 /* 開運方位・ラッキーナンバー（ラッキーカラーの直後） */
 .lucky-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 22px}
 .lucky-extra-card{background:linear-gradient(150deg,rgba(44,28,92,.65),rgba(142,22,50,.38));border:1px solid rgba(241,217,138,.55);border-radius:16px;padding:16px 18px}
-.lucky-extra-card h4{margin:0 0 4px;font-family:serif;color:#ffe9a8;font-size:1.05em}
-.lucky-extra-main{margin:0 0 6px;font-family:serif;font-size:2em;font-weight:900;line-height:1.2;color:#ffd700;text-shadow:0 0 14px rgba(255,215,0,.4)}
+.lucky-extra-card h4{margin:0 0 4px;font-family:var(--font-serif);color:#ffe9a8;font-size:1.05em}
+.lucky-extra-main{margin:0 0 6px;font-family:var(--font-serif);font-size:2em;font-weight:900;line-height:1.2;color:#ffd700;text-shadow:0 0 14px rgba(255,215,0,.4)}
 .lucky-extra-main small{font-size:.48em;color:#f1d98a;font-weight:700}
 .lucky-extra-card p:last-child{margin:0;line-height:1.8;font-size:.95em}
 @media(max-width:560px){.lucky-extra-grid{gap:10px}.lucky-extra-card{padding:13px 14px}.lucky-extra-main{font-size:1.65em}}
@@ -1526,7 +1526,7 @@ mask-composite:intersect}
 /* WEB：羅盤と数字メダル */
 .lucky-compass{flex:0 0 auto;width:124px;height:124px;border-radius:50%;border:3px solid var(--gold);background:url("compass.webp") center/cover no-repeat;box-shadow:0 0 26px rgba(212,175,55,.45)}
 .lucky-number-medal{flex:0 0 auto;width:124px;height:124px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 38%,#3a2566,#170e33 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd700;box-shadow:0 0 26px rgba(212,175,55,.45)}
-.lucky-number-medal span{font-family:serif;font-size:52px;font-weight:900;line-height:1;text-shadow:0 0 16px rgba(255,215,0,.6)}
+.lucky-number-medal span{font-family:var(--font-serif);font-size:52px;font-weight:900;line-height:1;text-shadow:0 0 16px rgba(255,215,0,.6)}
 .lucky-number-medal small{font-size:17px;font-weight:700;color:#f1d98a;margin-top:3px}
 .lucky-card .lucky-sub{font-size:.6em;color:#f1d98a;font-weight:700}
 @media(max-width:560px){.lucky-compass,.lucky-number-medal{width:112px;height:112px}}
@@ -1562,14 +1562,14 @@ mask-composite:intersect}
 .a4-cover-page{background:radial-gradient(90cqw 55cqw at 50% 18%,rgba(212,175,55,.22),transparent 62%),linear-gradient(180deg,#1d1238,#120d24 58%,#0d0a1a);color:#f5edd8;padding:7cqw 6cqw;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .a4-cover-page::before,.a4-cover-page::after{display:none}
 .a4-cover-inner{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.a4-cover-brand{font-family:serif;font-size:2.35cqw;letter-spacing:.3em;color:#e8c97a;margin:1cqw 0 0}
+.a4-cover-brand{font-family:var(--font-serif);font-size:2.35cqw;letter-spacing:.3em;color:#e8c97a;margin:1cqw 0 0}
 .a4-cover-rule{width:36cqw;border-top:3px double #b8860b;margin:2.6cqw 0 0}
-.a4-cover-title{font-family:serif;font-weight:900;font-size:8.8cqw;line-height:1.38;letter-spacing:.06em;color:#ffe9a8;margin:3.4cqw 0 0;text-shadow:0 0 24px rgba(212,175,55,.45)}
+.a4-cover-title{font-family:var(--font-serif);font-weight:900;font-size:8.8cqw;line-height:1.38;letter-spacing:.06em;color:#ffe9a8;margin:3.4cqw 0 0;text-shadow:0 0 24px rgba(212,175,55,.45)}
 .a4-cover-sub{font-size:2.7cqw;letter-spacing:.26em;color:#d8c690;margin:2.2cqw 0 0}
 .a4-cover-mirror{width:55cqw;height:auto;margin:4.6cqw 0 0;border:2px solid #b8860b;border-radius:2.2cqw;box-shadow:0 0 34px rgba(212,175,55,.35)}
-.a4-cover-catch{font-family:serif;font-size:2.95cqw;color:#f5edd8;margin:4.2cqw 0 0;letter-spacing:.08em}
+.a4-cover-catch{font-family:var(--font-serif);font-size:2.95cqw;color:#f5edd8;margin:4.2cqw 0 0;letter-spacing:.08em}
 .a4-cover-meta{font-size:2.2cqw;line-height:1.95;color:#cbbf9f;margin:auto 0 0;letter-spacing:.1em}
-.a4-cover-sign{font-family:serif;font-size:4.6cqw;letter-spacing:.32em;color:#ffe9a8;margin:2.6cqw 0 1cqw}
+.a4-cover-sign{font-family:var(--font-serif);font-size:4.6cqw;letter-spacing:.32em;color:#ffe9a8;margin:2.6cqw 0 1cqw}
 .a4-cover-sign span{display:block;font-size:1.9cqw;letter-spacing:.4em;color:#d8c690;margin-bottom:1cqw}
 @media print{.a4-cover-page{padding:10mm 8mm}}
 
@@ -1584,7 +1584,7 @@ mask-composite:intersect}
    ・特殊格局は24種それぞれ専用画像、吉格は赤枠・試練は青枠。
    ============================================================ */
 .a4-cover-page{padding:6cqw 6cqw 5cqw;background-image:radial-gradient(90cqw 55cqw at 50% 16%,rgba(212,175,55,.20),transparent 62%),url("dragon-gold.webp"),url("phoenix-gold.webp"),linear-gradient(180deg,#241545,#140e2e 55%,#0d0a1a);background-size:100% 100%,34cqw auto,34cqw auto,100% 100%;background-position:center,left -4cqw top 4cqw,right -4cqw bottom 5cqw,center;background-repeat:no-repeat}
-.a4-cover-brand-small{font-family:serif;font-size:2.2cqw;letter-spacing:.42em;color:#d8c690;margin:0}
+.a4-cover-brand-small{font-family:var(--font-serif);font-size:2.2cqw;letter-spacing:.42em;color:#d8c690;margin:0}
 .a4-cover-brand{font-size:5.2cqw;font-weight:900;letter-spacing:.14em;color:#ffe9a8;margin:1.2cqw 0 0;text-shadow:0 0 20px rgba(212,175,55,.5)}
 .a4-cover-rule{margin:2.2cqw 0 0}
 .a4-cover-title{font-size:7.8cqw;margin:2.8cqw 0 0}
@@ -1614,7 +1614,7 @@ mask-composite:intersect}
 .a4-lucky-3col .lucky-number-medal span{font-size:5.6cqw}
 /* WEB羅盤を大きく＋方位バッジ */
 .lucky-compass{width:176px;height:176px;position:relative}
-.compass-dir{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(13,10,26,.85);border:1.5px solid var(--gold);color:#ffe9a8;font-family:serif;font-weight:900;font-size:22px;line-height:1.5;padding:1px 18px;border-radius:999px;letter-spacing:.22em;white-space:nowrap}
+.compass-dir{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(13,10,26,.85);border:1.5px solid var(--gold);color:#ffe9a8;font-family:var(--font-serif);font-weight:900;font-size:22px;line-height:1.5;padding:1px 18px;border-radius:999px;letter-spacing:.22em;white-space:nowrap}
 @media(max-width:560px){.lucky-compass{width:168px;height:168px}}
 .a4-page .compass-dir{font-size:2.4cqw;padding:0 1.6cqw;bottom:.8cqw;border-color:#b8860b;background:rgba(255,253,244,.92);color:#7a1030}
 /* 特殊格局：赤枠=吉格／青枠=試練、24種それぞれ専用画像 */
@@ -1835,10 +1835,10 @@ mask-composite:intersect}
 .actions.share-actions .btn{width:100%;box-sizing:border-box;text-align:center;padding:12px 8px;font-size:calc(14.5px*var(--fs-scale));line-height:1.5}
 /* 相性占い冒頭：生成画像を背景に、枠線なしで星名を書き込む */
 .aisho-hero{position:relative;width:100%;aspect-ratio:21/10;min-height:170px;margin:6px 0 14px;border:none;border-radius:0;overflow:hidden;background:url("aisho-hero.webp") center 38%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent)}
-.aisho-star{position:absolute;top:47%;transform:translate(-50%,-50%);font-family:serif;font-weight:900;font-size:clamp(20px,6vw,34px);letter-spacing:.14em;color:#fff3d0;text-shadow:0 0 14px rgba(212,175,55,.9),0 2px 6px rgba(0,0,0,.95);white-space:nowrap}
+.aisho-star{position:absolute;top:47%;transform:translate(-50%,-50%);font-family:var(--font-serif);font-weight:900;font-size:clamp(20px,6vw,34px);letter-spacing:.14em;color:#fff3d0;text-shadow:0 0 14px rgba(212,175,55,.9),0 2px 6px rgba(0,0,0,.95);white-space:nowrap}
 .aisho-star-a{left:18%}
 .aisho-star-b{left:84%}
-.aisho-pair{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:serif;font-weight:700;font-size:clamp(14px,4vw,19px);letter-spacing:.22em;color:#f1d98a;text-shadow:0 2px 8px rgba(0,0,0,.95);white-space:nowrap}
+.aisho-pair{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--font-serif);font-weight:700;font-size:clamp(14px,4vw,19px);letter-spacing:.22em;color:#f1d98a;text-shadow:0 2px 8px rgba(0,0,0,.95);white-space:nowrap}
 /* 命盤キャプション：生年月日と命宮主星を2行目に */
 .mirror-fig figcaption{line-height:1.6}
 .mirror-caption-date{display:block;font-size:.92em;color:#e8c97a;font-weight:700}
@@ -1876,7 +1876,7 @@ mask-composite:intersect}
 /* 表紙：龍・鳳凰を枠の内側に収める／キャッチ／番号・発行日の行間 */
 .a4-cover-page::before{left:3.6cqw;top:15cqw;width:22.5cqw;height:35cqw;opacity:.55}
 .a4-cover-page::after{right:3.6cqw;bottom:15cqw;width:22.5cqw;height:35cqw;opacity:.55}
-.a4-cover-catch-top{font-family:serif;font-weight:900;font-size:2.75cqw;letter-spacing:.2em;color:#7a1030;margin:2.8cqw 0 0}
+.a4-cover-catch-top{font-family:var(--font-serif);font-weight:900;font-size:2.75cqw;letter-spacing:.2em;color:#7a1030;margin:2.8cqw 0 0}
 .a4-cover-sub{margin-top:1cqw}
 .a4-cover-meta{line-height:1.45}
 .a4-cover-meta span{display:block}
@@ -2023,7 +2023,7 @@ mask-composite:intersect}
 .daily-cal-print .print-advice{margin:.3cqw 0 0;font-size:.8cqw;line-height:1.34;color:#222}
 /* バイオリズム：週の下に流れる帯として直接つける */
 .daily-cal-print .print-wave{display:block;width:100%;height:1.9cqw;margin:0;border:.6pt solid rgba(150,116,20,.55);border-top:none;background:rgba(255,255,255,.55);box-sizing:border-box}
-.daily-cal-print .print-stamp{display:flex;justify-content:flex-start;margin-top:.7cqw;font-family:serif;font-size:.95cqw;color:#1a1a1a;text-shadow:0 1px 4px rgba(255,253,244,.8)}
+.daily-cal-print .print-stamp{display:flex;justify-content:flex-start;margin-top:.7cqw;font-family:var(--font-serif);font-size:.95cqw;color:#1a1a1a;text-shadow:0 1px 4px rgba(255,253,244,.8)}
 @media print{
 .daily-cal-print{border:none;outline:none}
 }
@@ -2034,7 +2034,7 @@ mask-composite:intersect}
    背景画像は薄く全体に敷き、日付セルだけ白を少し濃くする。 */
 .pdf-overlay .daily-cal-print{width:min(1180px,100%);padding:.85cqw .95cqw .7cqw}
 .daily-cal-print .print-head-band{padding:.1cqw .1cqw .55cqw}
-.daily-cal-print .print-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:5.9cqw;letter-spacing:.05em;color:#fff6d8}
+.daily-cal-print .print-title{font-family:var(--font-serif);font-size:5.9cqw;letter-spacing:.05em;color:#fff6d8}
 .daily-cal-print .print-title .cal-name{font-family:Georgia,"Times New Roman",serif;font-style:italic}
 .daily-cal-print .print-head-text{display:flex;flex-direction:column;gap:.35cqw}
 .daily-cal-print .print-legend{text-align:right;margin:0}
@@ -2064,12 +2064,12 @@ mask-composite:intersect}
 /* PDFカレンダー上部・セル調整（2026-12-23、専用CSS） */
 .daily-cal-print .print-head-band{align-items:stretch;padding-bottom:.45cqw;text-shadow:0 0 3px rgba(0,0,0,.55),1px 1px 2px rgba(0,0,0,.65),-1px 1px 2px rgba(0,0,0,.65),1px -1px 2px rgba(0,0,0,.65),-1px -1px 2px rgba(0,0,0,.65)}
 .daily-cal-print .print-head-main{display:flex;flex-direction:column}
-.daily-cal-print .print-brandline{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;align-items:flex-start;line-height:1.2}
+.daily-cal-print .print-brandline{font-family:var(--font-serif);align-items:flex-start;line-height:1.2}
 .daily-cal-print .print-year{font-size:1.6cqw}
 .daily-cal-print .print-brand{font-size:1.45cqw}
 .daily-cal-print .print-title{margin-top:auto;line-height:1}
 .daily-cal-print .print-head-side{align-items:flex-start}
-.daily-cal-print .print-legend{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:1.15cqw;line-height:1.2}
+.daily-cal-print .print-legend{font-family:var(--font-serif);font-size:1.15cqw;line-height:1.2}
 .daily-cal-print .print-rank{text-shadow:0 0 3px rgba(0,0,0,.55),1px 1px 2px rgba(0,0,0,.65),-1px 1px 2px rgba(0,0,0,.65)}
 .daily-cal-print .print-qr svg{width:5cqw;height:5cqw}
 /* 日付セルは全曜日同じ白で少し透過、枠線は白透過なし細め */
@@ -2236,7 +2236,7 @@ mask-composite:intersect}
 .a4-cover-page::after{right:2.4cqw;left:auto;top:71cqw;bottom:auto;width:24cqw;height:37cqw;opacity:.92;mix-blend-mode:normal;filter:saturate(1.18) contrast(1.05) drop-shadow(0 .4cqw .8cqw rgba(90,60,0,.35))}
 /* 章タイトル統一：八角鏡・特別な星の組み合わせ・一〜七・開運アクション
    すべて同じ大きさ・同じ罫・副題も同じ倍率（下限0.88で縮みすぎ防止） */
-body .a4-doc .a4-page>h3,body .a4-doc .a4-page .a4-sec>h3{font-family:serif;font-weight:700;font-size:calc(3.35cqw*max(var(--a4-scale,1),.88));line-height:1.45;color:#2a1a52;border-bottom:3px double #b8860b;padding-bottom:.8cqw;margin:calc(2.4cqw*var(--a4-scale,1)) 0 calc(1.4cqw*var(--a4-scale,1));text-align:left}
+body .a4-doc .a4-page>h3,body .a4-doc .a4-page .a4-sec>h3{font-family:var(--font-serif);font-weight:700;font-size:calc(3.35cqw*max(var(--a4-scale,1),.88));line-height:1.45;color:#2a1a52;border-bottom:3px double #b8860b;padding-bottom:.8cqw;margin:calc(2.4cqw*var(--a4-scale,1)) 0 calc(1.4cqw*var(--a4-scale,1));text-align:left}
 body .a4-doc .a4-page>h3 .subtitle,body .a4-doc .a4-page .a4-sec>h3 .subtitle{display:inline;font-size:calc(2.1cqw*max(var(--a4-scale,1),.88));font-weight:400;color:#8a6d1f;margin:0 0 0 .6em}
 body .a4-doc .a4-page>h3:first-of-type,body .a4-doc .a4-page>.a4-sec:first-of-type>h3{margin-top:0}
 /* カード内の見出しは章タイトルより一段小さく（文字拡大時も同じ） */
@@ -2424,7 +2424,7 @@ body .a4-doc .a4-page>h3:first-of-type,body .a4-doc .a4-page>.a4-sec:first-of-ty
 /* 見本カレンダー: A4横シートを頁内に縮小表示（印刷用CSSとは分離） */
 .sample-cal{margin:18px 0}
 .sample-cal .daily-cal-print{display:flex;flex-direction:column;position:relative;width:100%;aspect-ratio:297/210;container-type:inline-size;padding:1.9cqw 2.1cqw;margin:0 auto;overflow:hidden;color:#1c1430;background-color:#fffdf4;background-size:auto,cover,cover;background-repeat:repeat,no-repeat,no-repeat;background-position:center top;border:2.5px solid #8a6d1f;outline:1px solid rgba(138,109,31,.55);outline-offset:-7px;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.sample-cal .sample-cal-mark,.pdf-overlay .daily-cal-print .sample-cal-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:serif;font-weight:900;font-size:9cqw;letter-spacing:.22em;color:rgba(176,30,60,.20);white-space:nowrap;z-index:4;pointer-events:none}
+.sample-cal .sample-cal-mark,.pdf-overlay .daily-cal-print .sample-cal-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:var(--font-serif);font-weight:900;font-size:9cqw;letter-spacing:.22em;color:rgba(176,30,60,.20);white-space:nowrap;z-index:4;pointer-events:none}
 
 /* ============================================================
    2026-12-24b: シェア用カードXポスト／PDFダウンロード＋
@@ -2749,10 +2749,13 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .column-card-link:focus-visible::after{outline:2px solid #ffe9a8;outline-offset:2px}
 .column-card .column-tags{position:relative;z-index:1}
 .column-card[hidden]{display:none}
-.column-tag-index{margin:14px 0 4px;text-align:left;max-width:100%;box-sizing:border-box}
-.column-tag-index .column-tag{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box}
-.column-tag-index h3{margin:0 0 8px;font-size:calc(16px*var(--fs-scale));color:#ffe9a8}
-.column-tags--index{justify-content:flex-start;margin:0}
+/* タグ索引は中央寄せで詰めて並べる（2027-01-01ユーザー指示。
+   左寄りで間延びしていたため。見出し・チップ・開閉ボタンとも中央）。
+   文字最大で間延びしないよう、タグ文字は大きさ固定（fs-scaleを掛けない）。 */
+.column-tag-index{margin:14px auto 4px;text-align:center;max-width:100%;box-sizing:border-box}
+.column-tag-index .column-tag{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;padding:3px 8px;font-size:13px}
+.column-tag-index h3{margin:0 0 8px;font-size:calc(16px*var(--fs-scale));color:#ffe9a8;text-align:center}
+.column-tags--index{justify-content:center;margin:0 auto;gap:5px;max-width:640px}
 .column-filter-status{margin:14px 0 4px;padding:10px 14px;border:1px solid rgba(212,175,55,.65);border-radius:10px;background:rgba(23,16,46,.75);color:#fff3d6;line-height:1.8;text-align:left}
 .column-filter-status a{color:#ffe9a8;font-weight:700}
 /* 一覧カードのリードは3行で省略して見比べやすくする（全文は
@@ -2799,7 +2802,7 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .sample-meiban{margin:26px auto;text-align:center}
 .sample-meiban a{display:inline-block}
 .sample-meiban img{display:block;width:min(520px,100%);height:auto;margin:0 auto;border:1px solid rgba(212,175,55,.65);border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.5)}
-.sample-meiban figcaption{margin:10px auto 0;max-width:560px;color:var(--muted);font-size:calc(13.5px*var(--fs-scale));line-height:1.85}
+.sample-meiban figcaption{margin:10px auto 0;max-width:560px;color:var(--muted);font-size:calc(15.5px*var(--fs-scale));line-height:1.85}
 
 /* ============================================================
    見本の注記・コンビニ印刷リンク・お問い合わせフォーム
@@ -2902,8 +2905,8 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
    占めるため、最初は3段だけ見せて「タグをすべて見る」で開く。
    開閉は app.js がボタンと .is-collapsed を付ける形で、JSが
    無い環境では全タグがそのまま表示される。 */
-.column-tags--index.is-collapsed{max-height:calc((12.5px*var(--fs-scale)*1.6 + 10px)*3 + 12px);overflow:hidden}
-.column-tag-toggle{display:inline-block;margin-top:10px;padding:8px 18px;min-height:44px;border:1px solid rgba(212,175,55,.75);border-radius:999px;background:rgba(23,16,46,.85);color:#ffe9a8;font:inherit;font-size:calc(14px*var(--fs-scale));font-weight:700;cursor:pointer}
+.column-tags--index.is-collapsed{max-height:calc((12px*var(--fs-scale)*1.6 + 8px)*3 + 10px);overflow:hidden}
+.column-tag-toggle{display:block;margin:10px auto 0;padding:8px 18px;min-height:44px;border:1px solid rgba(212,175,55,.75);border-radius:999px;background:rgba(23,16,46,.85);color:#ffe9a8;font:inherit;font-size:calc(14px*var(--fs-scale));font-weight:700;cursor:pointer}
 .column-tag-toggle:hover,.column-tag-toggle:focus-visible{outline:2px solid #ffe9a8;outline-offset:2px}
 
 /* 年間暦メリットバッジ＋相互案内（2026-12-27追加・共通部品）。
@@ -2925,7 +2928,7 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .cross-sell--reki{background-image:linear-gradient(180deg,rgba(13,10,26,.05),rgba(26,16,48,1) 94%),url("banner-paid-reki.webp")}
 .cross-sell--unmei{background-image:linear-gradient(180deg,rgba(13,10,26,.05),rgba(26,16,48,1) 94%),url("banner-paid-unmei.webp")}
 .cross-sell-kicker{letter-spacing:.34em;color:#c9a227;font-size:11.5px;margin:0 0 8px;overflow-wrap:anywhere}
-.cross-sell-name{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:900;font-size:clamp(23px,5.8vw,30px);line-height:1.45;color:#fff8e6;margin:0 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.9);text-wrap:balance;overflow-wrap:anywhere}
+.cross-sell-name{font-family:var(--font-serif);font-weight:900;font-size:clamp(23px,5.8vw,30px);line-height:1.45;color:#fff8e6;margin:0 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.9);text-wrap:balance;overflow-wrap:anywhere}
 .cross-sell-sub{color:#f1d98a;margin:0 0 14px;font-size:calc(14px*var(--fs-scale));overflow-wrap:anywhere}
 .cross-sell p{margin:0 0 12px;line-height:1.8;overflow-wrap:anywhere}
 .cross-sell-points{list-style:none;padding:0;margin:0 auto 14px;max-width:440px;text-align:left;line-height:1.8;font-size:calc(14.5px*var(--fs-scale))}
@@ -2945,7 +2948,7 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 /* 用語集: 全62カードで「用語名（明朝・金・左寄せ）／読み（小さく淡く）／
    解説（同じ字面・行間）」の順にそろえる。見出しの中央寄せは
    .cards .card h3 由来のため、ここで左寄せに戻す。 */
-.glossary-page .card h3{text-align:left;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(18px*var(--fs-head));line-height:1.5;letter-spacing:.04em;color:var(--gold2);margin:0 0 4px}
+.glossary-page .card h3{text-align:left;font-family:var(--font-serif);font-size:calc(18px*var(--fs-head));line-height:1.5;letter-spacing:.04em;color:var(--gold2);margin:0 0 4px}
 .glossary-page .card .glossary-reading{display:block;margin:0 0 8px;color:var(--muted);font-size:calc(13px*var(--fs-scale));line-height:1.6;letter-spacing:.06em}
 .glossary-page .card p{font-size:calc(15px*var(--fs-scale));line-height:1.9;text-align:left}
 .glossary-page .card .item-top{font-size:calc(12.5px*var(--fs-scale))}
@@ -3001,7 +3004,7 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
    ============================================================ */
 .paid-funnel{position:relative;margin:26px 0 0;border:1.5px solid rgba(212,175,55,.85);border-radius:18px;background:linear-gradient(150deg,rgba(142,22,50,.55),rgba(20,13,40,.92) 62%);box-shadow:inset 0 0 0 4px rgba(13,10,26,.45),inset 0 0 0 5px rgba(212,175,55,.35),0 14px 38px rgba(0,0,0,.45);text-align:center;overflow:hidden}
 .paid-funnel-body{padding:22px 20px 24px}
-.paid-funnel-name{margin:0 auto 8px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:900;font-size:clamp(25px,6.4vw,34px);line-height:1.45;letter-spacing:.04em;color:#fff8e6;text-shadow:0 2px 14px rgba(0,0,0,.8);text-wrap:balance;overflow-wrap:anywhere}
+.paid-funnel-name{margin:0 auto 8px;font-family:var(--font-serif);font-weight:900;font-size:clamp(25px,6.4vw,34px);line-height:1.45;letter-spacing:.04em;color:#fff8e6;text-shadow:0 2px 14px rgba(0,0,0,.8);text-wrap:balance;overflow-wrap:anywhere}
 .paid-funnel--compact .paid-funnel-name{font-size:clamp(21px,5.6vw,28px)}
 .paid-funnel-lead{margin:0 auto 8px;max-width:34em;line-height:1.85;color:#f7ecd2;text-wrap:balance;overflow-wrap:anywhere}
 .paid-funnel-title{margin:0 auto 4px;font-size:17px;line-height:1.65;color:#f1d98a;text-wrap:balance;overflow-wrap:anywhere}
@@ -3011,7 +3014,7 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
 .paid-funnel-cta .btn{display:inline-block;min-width:min(340px,100%);max-width:100%;box-sizing:border-box;padding:15px 24px;font-size:calc(16.5px*var(--fs-scale));line-height:1.55;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
 .paid-funnel-visual{position:relative;margin:0;line-height:0}
 .paid-funnel-visual img{width:100%;height:auto;display:block}
-.paid-funnel-big{position:absolute;left:0;right:0;bottom:4%;margin:0;padding:0 8px;box-sizing:border-box;line-height:1.3;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:900;font-size:clamp(32px,8.6vw,58px);letter-spacing:.05em;color:#ffd700;text-shadow:0 3px 0 rgba(92,16,16,.9),0 6px 26px rgba(0,0,0,.95);text-wrap:balance;overflow-wrap:anywhere}
+.paid-funnel-big{position:absolute;left:0;right:0;bottom:4%;margin:0;padding:0 8px;box-sizing:border-box;line-height:1.3;font-family:var(--font-serif);font-weight:900;font-size:clamp(32px,8.6vw,58px);letter-spacing:.05em;color:#ffd700;text-shadow:0 3px 0 rgba(92,16,16,.9),0 6px 26px rgba(0,0,0,.95);text-wrap:balance;overflow-wrap:anywhere}
 .paid-funnel-big .pf-yellow{color:#ffd700}
 .paid-funnel-big .pf-red{color:#ff3838}
 .paid-funnel-big--below{position:static;padding:16px 8px 2px;background:linear-gradient(180deg,rgba(13,10,26,.25),rgba(13,10,26,0))}
@@ -3056,11 +3059,11 @@ a.column-tag.is-active{outline:2px solid #ffe9a8;outline-offset:1px}
    （文字サイズ大・特大でも拡大しない）。基本的なCSSのみ。
    公開用・有料側 style.css 両方に同じ内容。 */
 .reki-funnel-head{background:linear-gradient(180deg,rgba(13,10,26,.35),rgba(13,10,26,0));text-align:center}
-.reki-funnel-band{width:100%;box-sizing:border-box;margin:0;padding:14px 8px 12px;background:#000;color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:900;font-size:clamp(22px,6.8vw,40px);line-height:1.25;letter-spacing:.06em;text-align:center;white-space:nowrap}
+.reki-funnel-band{width:100%;box-sizing:border-box;margin:0;padding:14px 8px 12px;background:#000;color:#fff;font-family:var(--font-serif);font-weight:900;font-size:clamp(22px,6.8vw,40px);line-height:1.25;letter-spacing:.06em;text-align:center;white-space:nowrap}
 .reki-funnel-band .rf-months{font-size:.52em;letter-spacing:.02em;margin:0 .05em}
 .reki-funnel-visual{margin:0;line-height:0}
 .reki-funnel-visual img{display:block;width:100%;height:auto}
-.reki-funnel-head .reki-funnel-two{margin:-6px 0 0;padding:2px 8px 0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:900;line-height:1.15;text-align:center;white-space:nowrap;color:#e60012;text-shadow:-3px 0px 0 #fff,-2px -2px 0 #fff,-2px -1px 0 #fff,-2px 0px 0 #fff,-2px 1px 0 #fff,-2px 2px 0 #fff,-1px -2px 0 #fff,-1px -1px 0 #fff,-1px 0px 0 #fff,-1px 1px 0 #fff,-1px 2px 0 #fff,0px -3px 0 #fff,0px -2px 0 #fff,0px -1px 0 #fff,0px 1px 0 #fff,0px 2px 0 #fff,0px 3px 0 #fff,1px -2px 0 #fff,1px -1px 0 #fff,1px 0px 0 #fff,1px 1px 0 #fff,1px 2px 0 #fff,2px -2px 0 #fff,2px -1px 0 #fff,2px 0px 0 #fff,2px 1px 0 #fff,2px 2px 0 #fff,3px 0px 0 #fff,0 0 2px #fff,0 0 2px #fff,0 6px 18px rgba(0,0,0,.85)}
+.reki-funnel-head .reki-funnel-two{margin:-6px 0 0;padding:2px 8px 0;font-family:var(--font-serif);font-weight:900;line-height:1.15;text-align:center;white-space:nowrap;color:#e60012;text-shadow:-3px 0px 0 #fff,-2px -2px 0 #fff,-2px -1px 0 #fff,-2px 0px 0 #fff,-2px 1px 0 #fff,-2px 2px 0 #fff,-1px -2px 0 #fff,-1px -1px 0 #fff,-1px 0px 0 #fff,-1px 1px 0 #fff,-1px 2px 0 #fff,0px -3px 0 #fff,0px -2px 0 #fff,0px -1px 0 #fff,0px 1px 0 #fff,0px 2px 0 #fff,0px 3px 0 #fff,1px -2px 0 #fff,1px -1px 0 #fff,1px 0px 0 #fff,1px 1px 0 #fff,1px 2px 0 #fff,2px -2px 0 #fff,2px -1px 0 #fff,2px 0px 0 #fff,2px 1px 0 #fff,2px 2px 0 #fff,3px 0px 0 #fff,0 0 2px #fff,0 0 2px #fff,0 6px 18px rgba(0,0,0,.85)}
 .reki-funnel-two .rf-two-num{font-size:clamp(54px,15vw,88px)}
 .reki-funnel-two .rf-two-unit{font-size:clamp(36px,10vw,60px);margin-left:.06em}
 .reki-funnel-two .rf-two-bun{font-size:clamp(28px,8vw,46px);margin-left:.06em}
@@ -3125,7 +3128,7 @@ h1.sample-title{font-size:clamp(22px,7.6vw,44px);letter-spacing:.02em;line-heigh
    PDFリンクの頭には必ずPDF書類マーク（.pdf-icon）を付ける。見本のご案内タグは
    鑑定書表紙の資格証風背景（cover-bg.webp）を使い回す。公開用・有料側共通。 */
 .sample-links--cert{gap:12px}
-.sample-links--cert .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:16px 20px;box-sizing:border-box;border:1.5px solid #b8860b;border-radius:12px;background:linear-gradient(rgba(253,246,224,.52),rgba(253,246,224,.74)),url("cover-bg.webp") center 38%/cover;color:#2a1a52;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(16.5px*var(--fs-scale));font-weight:900;letter-spacing:.03em;line-height:1.55;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px rgba(255,251,238,.55),inset 0 0 0 4.5px rgba(184,134,11,.55),0 4px 14px rgba(0,0,0,.35)}
+.sample-links--cert .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:16px 20px;box-sizing:border-box;border:1.5px solid #b8860b;border-radius:12px;background:linear-gradient(rgba(253,246,224,.52),rgba(253,246,224,.74)),url("cover-bg.webp") center 38%/cover;color:#2a1a52;font-family:var(--font-serif);font-size:calc(16.5px*var(--fs-scale));font-weight:900;letter-spacing:.03em;line-height:1.55;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px rgba(255,251,238,.55),inset 0 0 0 4.5px rgba(184,134,11,.55),0 4px 14px rgba(0,0,0,.35)}
 .sample-links--cert .btn:hover,.sample-links--cert .btn:focus-visible{color:#2a1a52;filter:brightness(1.04)}
 .sample-links--cert .pdf-icon{flex:none;font-size:10px;padding:2px 5px;margin-right:8px;vertical-align:0}
 /* 見本頁の節見出し：文字サイズ設定の倍率を掛けず画面幅基準にし、切れ・はみ出しを防ぐ */
@@ -3357,7 +3360,7 @@ body .month-nav-tag,body .special-kaku-badge,body .chip{
 .buy-box{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px auto 8px;text-align:center}
 .buy-box>label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:calc(13px*var(--fs-scale));color:var(--muted);letter-spacing:.04em;white-space:nowrap}
 .buy-box .buy-qty{width:54px;height:38px;margin:0;padding:4px 6px;border-radius:8px;font-size:calc(14px*var(--fs-scale));text-align:center;text-align-last:center}
-.buy-box .btn.buy-btn{display:inline-flex;align-items:center;justify-content:center;width:240px;flex:0 0 240px;height:56px;min-height:56px;margin:0;padding:0 16px;box-sizing:border-box;border:3px solid #e9c766;outline:2px solid rgba(212,175,55,.92);outline-offset:3px;border-radius:999px;background:linear-gradient(180deg,#d63a5c,#a4133c 55%,#8e1632);color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;font-size:calc(18px*var(--fs-scale));font-weight:900;letter-spacing:.12em;line-height:1.3;text-align:center;white-space:nowrap;box-shadow:0 10px 26px rgba(163,19,60,.5),0 0 18px rgba(212,175,55,.38),inset 0 0 0 2px rgba(122,15,43,.95),inset 0 0 0 4.5px rgba(255,236,170,.95)}
+.buy-box .btn.buy-btn{display:inline-flex;align-items:center;justify-content:center;width:240px;flex:0 0 240px;height:56px;min-height:56px;margin:0;padding:0 16px;box-sizing:border-box;border:3px solid #e9c766;outline:2px solid rgba(212,175,55,.92);outline-offset:3px;border-radius:999px;background:linear-gradient(180deg,#d63a5c,#a4133c 55%,#8e1632);color:#fff;font-family:var(--font-sans);font-size:calc(18px*var(--fs-scale));font-weight:900;letter-spacing:.12em;line-height:1.3;text-align:center;white-space:nowrap;box-shadow:0 10px 26px rgba(163,19,60,.5),0 0 18px rgba(212,175,55,.38),inset 0 0 0 2px rgba(122,15,43,.95),inset 0 0 0 4.5px rgba(255,236,170,.95)}
 .buy-box .btn.buy-btn:hover,.buy-box .btn.buy-btn:focus-visible{filter:brightness(1.08);color:#fff;outline-color:#f6dc8f}
 .buy-box .btn.buy-btn:disabled{opacity:.75;cursor:wait;letter-spacing:.04em;font-size:calc(14px*var(--fs-scale))}
 .buy-box .buy-msg{flex:1 1 100%;margin:4px 0 0;text-align:center;color:#ffb3c2;font-size:calc(13.5px*var(--fs-scale));line-height:1.7}
@@ -3435,3 +3438,20 @@ body .month-nav-tag,body .special-kaku-badge,body .chip{
 .kaku-tag.is-sanrinbo{border-color:#5aa7d6;color:#a8d8f8;background:rgba(90,167,214,.16);font-weight:900}
 .day-event.is-sanrinbo{color:#a8d8f8}
 .day-week{font-size:10.5px;font-weight:700;color:#b8b0a0;line-height:1.3;text-align:center}
+
+/* トップ下部・更新履歴（2027-01-01。RSSと同じデータから自動生成、目立たず軽く） */
+.update-history{margin:0 0 10px;padding:22px 18px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(13,10,26,.45)}
+.update-history h2{font-size:calc(19px*var(--fs-head));letter-spacing:.18em;color:var(--gold2);margin:0}
+.update-history h2:after{width:52px;margin:10px auto 14px}
+.update-list{list-style:none;margin:0;padding:0}
+.update-list li{display:flex;gap:12px;align-items:baseline;padding:7px 2px;border-bottom:1px dashed rgba(212,175,55,.25);font-size:calc(14px*var(--fs-scale));line-height:1.6}
+.update-list li:last-child{border-bottom:none}
+.update-list time{flex:0 0 auto;color:var(--muted);font-size:calc(12px*var(--fs-scale));letter-spacing:.04em}
+.update-list a{color:var(--paper);text-decoration:none;min-width:0}
+.update-list a:hover{color:var(--gold2);text-decoration:underline}
+.update-more{margin:12px 0 0;text-align:center;font-size:calc(13px*var(--fs-scale));color:var(--muted)}
+.update-more a{color:var(--gold2);text-decoration:none}
+.update-more a:hover{text-decoration:underline}
+
+/* 文字最大でボタン文字が落ちないよう大きさ固定（2027-01-02 ユーザー指摘） */
+.daily-frame .btn{font-size:16px;white-space:nowrap;letter-spacing:.03em;padding-left:12px;padding-right:12px}

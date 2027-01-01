@@ -479,13 +479,22 @@ function drawMirror(chart,data,canvasEl,bottomLabel,variant,topLabel){
 // variant="crimson" は有料側の深紅×金・宮廷風（背景画＋金文字）。
 // 既定は無料の紫紺。上下の文言は有料側が呼び出し側から渡す。
 const crimson=variant==="crimson";
+// 格局の帯: 盤の下に格局名を四角タグで並べる（見本・無料・有料・コラム解説で共通の形）。
+// 多い場合は行を増やして図の縦を延ばす（切り捨て・重なりなし）。なしの場合も「なし」と出す。
+const kakuNames=(typeof detectKakkyoku==="function")?detectKakkyoku(chart).map(k=>k.name):[];
+const kakuItems=[{t:"格局",label:true},...(kakuNames.length?kakuNames.map(t=>({t,bad:typeof KAKU_BAD!=="undefined"&&KAKU_BAD.has(t)})):[{t:"なし"}])];
+kakuItems.forEach(q=>q.w=q.t.length*31+44);
+const kakuRows=[];let kakuRow=[],kakuRowW=0;
+kakuItems.forEach(q=>{const add=(kakuRow.length?14:0)+q.w;if(kakuRow.length&&kakuRowW+add>1120){kakuRows.push(kakuRow);kakuRow=[];kakuRowW=0;kakuRow.push(q);kakuRowW=q.w}else{kakuRow.push(q);kakuRowW+=add}});
+if(kakuRow.length)kakuRows.push(kakuRow);
+const kakuBandH=kakuRows.length*64+30;
 let cv=canvasEl||$("mirror-canvas");
 if(!cv)cv=document.createElement("canvas");
-cv.width=1800;cv.height=2250;
+cv.width=1800;cv.height=((crimson?1620:1500)+kakuBandH)*1.5; // meiban-marks＋格局の帯の分だけ縦を延ばす
 const ctx=cv.getContext("2d");
 // 幾何定数（論理座標1200x1500）。八角形は頂点半径646・回転22.5度で
 // 横幅=2*646*cos(22.5度)=1194となり、左右余白は各3px（ほぼゼロ）。
-const W=1200,H=1500,cx=600;
+const W=1200,baseH=crimson?1620:1500,H=baseH+kakuBandH,cx=600;
 const R_OCT=646,OCT_HALF=R_OCT*Math.cos(Math.PI/8); // 597
 const TITLE_AREA=198,cy=TITLE_AREA+OCT_HALF;         // 八角形上端=198、下端=1392
 const R_OUT=566,R_IN=240;                            // 12宮リング外径・中央エリア半径
@@ -497,7 +506,7 @@ ctx.setTransform(1.5,0,0,1.5,0,0); // 1800x2250で書き出し
 const bgImg=crimson&&typeof window!=="undefined"?window.__MIRROR_BG_IMG__:null;
 const hasBgImg=!!(bgImg&&bgImg.complete&&bgImg.naturalWidth>0);
 if(hasBgImg){
-ctx.drawImage(bgImg,0,0,W,H);
+ctx.fillStyle="#18040c";ctx.fillRect(0,0,W,H);ctx.drawImage(bgImg,0,0,W,1500);
 }else{
 const bg=ctx.createRadialGradient(cx,cy,80,cx,cy,820);
 bg.addColorStop(0,crimson?"#571126":"#33205f");bg.addColorStop(.55,crimson?"#340a18":"#1b1238");bg.addColorStop(1,crimson?"#18040c":"#0d0a1a");
@@ -516,7 +525,9 @@ ctx.fillText("中 国 式 超 本 格 占 い",cx,TITLE_AREA/2-45);
 ctx.font="bold 78px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#ffffff";
 ctx.fillText("紫微斗JAPAN",cx,TITLE_AREA/2+27);
 ctx.font="30px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#f1d98a";
-ctx.fillText("shibitojapan.com",cx,(cy+OCT_HALF+H)/2);
+ctx.fillText("shibitojapan.com",cx,crimson?1594:(cy+OCT_HALF+baseH)/2+24);
+if(!crimson){const meiShenLeg=chart.palaces.some(q=>q.name==="命宮"&&q.isShen);ctx.font="bold 27px 'Hiragino Mincho ProN','Yu Mincho',serif";if(meiShenLeg){ctx.fillStyle="#ffe9a8";ctx.fillText("太い金枠=命宮",cx-150,cy+OCT_HALF+40);ctx.fillStyle="#c084fc";ctx.fillText("紫のマス=身宮",cx+150,cy+OCT_HALF+40);}else{ctx.fillStyle="#ff8fa3";ctx.fillText("太い赤枠=命宮",cx,cy+OCT_HALF+40);}}
+if(crimson){ctx.font="bold 34px 'Hiragino Mincho ProN','Yu Mincho',serif";ctx.fillStyle="#86efac";ctx.fillText("緑の線は命宮の三方四正（対宮・遷移宮／三方・財帛宮・官禄宮）★の大きさは星の輝き",cx,1524,1120);ctx.font="bold 27px 'Hiragino Mincho ProN','Yu Mincho',serif";const legendParts=[["太い金枠=命宮","#ffe9a8"],["　","#f1d98a"],["化禄=緑","#4ade80"],["　","#f1d98a"],["化権=赤","#f87171"],["　","#f1d98a"],["化科=青","#60a5fa"],["　","#f1d98a"],["化忌=紫","#c084fc"],["　","#f1d98a"],["紫のマス=身宮","#c084fc"],["　","#f1d98a"],["金のマス=今の大限","#ffd76a"]];const legendW=legendParts.reduce((a,q)=>a+ctx.measureText(q[0]).width,0),legendScale=Math.min(1,1120/legendW);let legendX=cx-legendW*legendScale/2;ctx.textAlign="left";legendParts.forEach(q=>{ctx.fillStyle=q[1];ctx.fillText(q[0],legendX,1562,ctx.measureText(q[0]).width*legendScale);legendX+=ctx.measureText(q[0]).width*legendScale});ctx.textAlign="center";}
 ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 ctx.textBaseline="alphabetic";
 // 八角鏡フレーム（額縁）
@@ -551,14 +562,44 @@ ctx.textBaseline="alphabetic";
 // テキストは各行の配置半径における弧幅（2*r*sin15度）以内に収まるよう
 // maxWidthで自動圧縮し、隣の宮の文字と絶対に接触しない。
 const order=[5,6,7,8,9,10,11,0,1,2,3,4];
+// 有料のみ: 身宮=紫のマス、今の大限=金のマス（文字印は被るため廃止）。
+// 命宮=身宮はマス全体を紫＋太い金枠（半分色にしない）。今の大限も重なる三重の場合のみ紫・金に分割する。
+const ageNowCell=crimson?((data&&typeof data.currentAge==="number")?data.currentAge:((data&&data.date)?fullAge(data.date):null)):null;
+const nowPalCell=ageNowCell==null?null:chart.palaces.find(q=>ageNowCell>=q.ageStart&&ageNowCell<=q.ageEnd);
 order.forEach((branch,idx)=>{
 const p=chart.palaces.find(q=>q.branch===branch);
 const a0=-Math.PI/2+(idx-0.5)*Math.PI/6,a1=-Math.PI/2+(idx+0.5)*Math.PI/6,mid=(a0+a1)/2;
+const cellColors=[];
+const meiShen=p.name==="命宮"&&p.isShen;
+if(meiShen&&p!==nowPalCell)cellColors.push("rgba(124,58,237,.68)"); // 命宮=身宮はマス全体を紫（半分色にしない）
+else{
+if(p.name==="命宮"&&!meiShen)cellColors.push(crimson?"rgba(196,30,58,.78)":"rgba(142,22,50,.72)");
+if((crimson||meiShen)&&p.isShen)cellColors.push("rgba(124,58,237,.68)");
+if(crimson&&p===nowPalCell)cellColors.push("rgba(212,175,55,.48)");
+}
+if(!cellColors.length)cellColors.push(idx%2?(crimson?"rgba(255,214,150,.055)":"rgba(255,255,255,.045)"):(crimson?"rgba(0,0,0,.18)":"rgba(0,0,0,.16)"));
+cellColors.forEach((col,k)=>{
+const b0=a0+(a1-a0)*k/cellColors.length,b1=a0+(a1-a0)*(k+1)/cellColors.length;
 ctx.beginPath();
-ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();
-ctx.fillStyle=p.name==="命宮"?(crimson?"rgba(196,30,58,.78)":"rgba(142,22,50,.72)"):(idx%2?(crimson?"rgba(255,214,150,.055)":"rgba(255,255,255,.045)"):(crimson?"rgba(0,0,0,.18)":"rgba(0,0,0,.16)"));
-ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle="rgba(212,175,55,.65)";ctx.stroke();
-if(p.name==="命宮"||p.isShen){ctx.beginPath();ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();ctx.lineWidth=5;ctx.strokeStyle=p.name==="命宮"?(crimson?"rgba(255,215,106,.95)":"rgba(220,40,70,.95)"):"rgba(255,120,90,.9)";ctx.stroke();}
+ctx.arc(cx,cy,R_OUT,b0,b1);ctx.arc(cx,cy,R_IN,b1,b0,true);ctx.closePath();
+ctx.fillStyle=col;ctx.fill();
+});
+ctx.beginPath();ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();
+ctx.lineWidth=1.6;ctx.strokeStyle="rgba(212,175,55,.65)";ctx.stroke();
+if(p.name==="命宮"||p.isShen||(crimson&&p===nowPalCell)){ctx.beginPath();ctx.arc(cx,cy,R_OUT,a0,a1);ctx.arc(cx,cy,R_IN,a1,a0,true);ctx.closePath();ctx.lineWidth=p.name==="命宮"?12:5;ctx.strokeStyle=p.name==="命宮"?((crimson||p.isShen)?"rgba(255,215,106,.95)":"rgba(220,40,70,.95)"):(crimson&&p===nowPalCell&&!p.isShen?"rgba(255,215,106,.95)":(crimson?"rgba(167,139,250,.95)":"rgba(255,120,90,.9)"));ctx.stroke();}
+});
+// 有料のみ: 命宮の三方四正の緑線は宮の文字の下のレイヤーに濃く描く（対宮+6／三方+4・+8）。
+// 中央円より前に描くため対宮線は中央で隠れ、QRに重ならない。無料には入れない。
+const sanpouPt=i=>{const a=-Math.PI/2+((i%12+12)%12)*Math.PI/6;return[cx+540*Math.cos(a),cy+540*Math.sin(a)]};
+const sanpouMi=crimson?order.findIndex(b=>chart.palaces.find(q=>q.branch===b).name==="命宮"):-1;
+if(crimson){
+const seg=(i,j)=>{const[x0,y0]=sanpouPt(i),[x1,y1]=sanpouPt(j);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()};
+ctx.lineCap="round";
+[[13,"rgba(20,83,45,.60)"],[7,"rgba(74,222,128,.88)"]].forEach(([w,c])=>{ctx.lineWidth=w;ctx.strokeStyle=c;seg(sanpouMi,sanpouMi+6);seg(sanpouMi,sanpouMi+4);seg(sanpouMi,sanpouMi+8);seg(sanpouMi+4,sanpouMi+8)});
+}
+order.forEach((branch,idx)=>{
+const p=chart.palaces.find(q=>q.branch===branch);
+const a0=-Math.PI/2+(idx-0.5)*Math.PI/6,a1=-Math.PI/2+(idx+0.5)*Math.PI/6,mid=(a0+a1)/2;
 const flipped=Math.sin(mid)>0.35;
 const RC=398; // テキスト塊の中心半径（外周から内側へ下げた位置）
 ctx.save();
@@ -567,18 +608,32 @@ let rot=mid+Math.PI/2;
 if(flipped)rot+=Math.PI;
 ctx.rotate(rot);ctx.textAlign="center";
 // 行の実半径：反転側（下半分）はローカル上方向が中心向きになる
-const line=(text,dy)=>{const r=flipped?RC+dy:RC-dy;ctx.fillText(text,0,dy,2*r*Math.sin(Math.PI/12)-18)};
+const line=(text,dy)=>{const r=flipped?RC+dy:RC-dy,mw=2*r*Math.sin(Math.PI/12)-18;if(crimson){ctx.lineWidth=11;ctx.lineJoin="round";ctx.strokeStyle="rgba(24,4,12,.94)";ctx.strokeText(text,0,dy,mw)}ctx.fillText(text,0,dy,mw)}; // 線は文字レイヤーの下: 文字に濃い縁取りを敷き、緑線が文字に被らない
 ctx.fillStyle="#f1d98a";ctx.font="bold 37px 'Hiragino Mincho ProN','Yu Mincho',serif";
-line(p.name+(p.isShen?"(身)":""),-86);
-ctx.fillStyle="#cbbf9f";ctx.font="26px 'Hiragino Mincho ProN','Yu Mincho',serif";
+line(p.name+((p.isShen&&!crimson&&p.name!=="命宮")?"(身)":""),-86); // 紫のマスで示す場合は(身)は書かない
+ctx.fillStyle="#e3d5ae";ctx.font="bold 27px 'Hiragino Mincho ProN','Yu Mincho',serif";
 line(STEMS[p.stem]+BRANCHES[p.branch]+"　"+p.ageStart+"〜"+p.ageEnd+"歳",-42);
 ctx.fillStyle="#ffffff";ctx.font="bold 40px 'Hiragino Mincho ProN','Yu Mincho',serif";
 const mains=p.main.length?p.main:["（空宮）"];
 mains.slice(0,3).forEach((st,i)=>line(st,6+i*44));
 const aux=p.stars.filter(st=>st.kind==="aux").map(st=>st.name).join(" ");
-if(aux){ctx.fillStyle="#e7dcbd";ctx.font="23px 'Hiragino Mincho ProN','Yu Mincho',serif";line(aux.slice(0,9),6+Math.min(mains.length,3)*44)}
+const auxDy=6+Math.min(mains.length,3)*44;
+if(aux){ctx.fillStyle="#f5ecd2";ctx.font="bold 28px 'Hiragino Mincho ProN','Yu Mincho',serif";line(aux.slice(0,9),auxDy)}
+if(crimson){const SIHUA_COLOR={"化禄":"#4ade80","化権":"#f87171","化科":"#60a5fa","化忌":"#c084fc"};const sh=p.stars.filter(st=>st.sihua);if(sh.length){const dy=aux?auxDy+38:auxDy;ctx.font="bold 27px 'Hiragino Mincho ProN','Yu Mincho',serif";const parts=sh.map(st=>({t:st.name+st.sihua,c:SIHUA_COLOR[st.sihua]||"#fff"}));const total=parts.reduce((a,q)=>a+ctx.measureText(q.t).width+14,0)-14;const r=flipped?RC+dy:RC-dy,mw=2*r*Math.sin(Math.PI/12)-18,scale=Math.min(1,mw/total);let x=-total*scale/2;ctx.textAlign="left";parts.forEach(q=>{ctx.lineWidth=9;ctx.lineJoin="round";ctx.strokeStyle="rgba(24,4,12,.94)";ctx.strokeText(q.t,x,dy,ctx.measureText(q.t).width*scale);ctx.fillStyle=q.c;ctx.fillText(q.t,x,dy,ctx.measureText(q.t).width*scale);x+=(ctx.measureText(q.t).width+14)*scale});ctx.textAlign="center"}}
 ctx.restore();
 });
+// 有料のみ: 起点の命宮は大きい黄色★、対宮・三方の★は主星の輝度（廟〜陥）で大きさを変える。
+// 空宮は小さい★。複数主星は最も強い輝度で代表する。
+if(crimson){
+const BR_LEVEL={"廟":7,"旺":6,"得":5,"利":4,"平":3,"不":2,"陥":1,"陷":1};
+const star=(i,r)=>{const[x,y]=sanpouPt(i);ctx.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*0.42:r,a=-Math.PI/2+k*Math.PI/5,px=x+rr*Math.cos(a),py=y+rr*Math.sin(a);k?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fillStyle="#ffd700";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#7a5200";ctx.stroke()};
+[sanpouMi+4,sanpouMi+6,sanpouMi+8].forEach(i=>{
+const pal=chart.palaces.find(q=>q.branch===order[((i%12)+12)%12]);
+const lv=Math.max(0,...pal.stars.filter(st=>st.kind==="main").map(st=>BR_LEVEL[st.brightness]||0));
+star(i,lv?10+lv*2.6:12);
+});
+star(sanpouMi,36);
+}
 // 中央エリア：無料は淡いクリーム地、有料は深紅の暗い地に
 // 金の二重円と四方の菱飾りで高級感を出す。
 const cg=ctx.createRadialGradient(cx,cy,40,cx,cy,R_IN);
@@ -634,7 +689,22 @@ bagLabel(bottomLabelText,cy+176,crimson?30:(bottomLabelText.length>8?28:34),crim
 }
 ctx.shadowBlur=0;
 ctx.textBaseline="alphabetic";
-drawQR(ctx,cx,cy,268,SHARED_VIEW?(SHARED_URL||SITE_URL):(data?resultUrl(data):null));
+// 格局の帯を盤・凡例・.com の下に描く（縦を延ばした分だけに収める）
+ctx.textAlign="center";ctx.textBaseline="middle";
+ctx.font="bold 30px 'Hiragino Mincho ProN','Yu Mincho',serif";
+kakuRows.forEach((row,ri)=>{
+const rowW=row.reduce((a,q)=>a+q.w,0)+(row.length-1)*14;
+let x=cx-rowW/2;const y=baseH+18+ri*64;
+row.forEach(q=>{
+ctx.beginPath();
+ctx.rect(x,y,q.w,52); // 四角タグ（角丸なし）
+ctx.fillStyle=q.label?"#d4af37":(q.bad?"rgba(56,189,248,.38)":"rgba(196,30,58,.58)");ctx.fill();
+ctx.lineWidth=2.5;ctx.strokeStyle=q.label?"#d4af37":(q.bad?"#7dd3fc":"#f87171");ctx.stroke();
+ctx.fillStyle=q.label?"#2a0a18":(q.bad?"#e0f2fe":"#ffe4e6");ctx.fillText(q.t,x+q.w/2,y+27);
+x+=q.w+14;
+});
+});
+drawQR(ctx,cx,cy,268,SHARED_VIEW?(SHARED_URL||SITE_URL):((data&&data.date)?resultUrl(data):null));
 return cv.toDataURL("image/png");
 }
 
