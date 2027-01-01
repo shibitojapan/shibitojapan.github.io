@@ -165,7 +165,7 @@ document.addEventListener("click", function (e) {
   if (!confirm(box.dataset.name + "を" + qty + "点、合計" + total.toLocaleString() + "円で購入いたします。\n決済画面へ進みます。よろしいですか？")) return;
   btn.disabled = true; btn.textContent = "決済画面へ進んでおります…";
   fetch("https://shibitojapan-api.shibitojapan.workers.dev/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ product: box.dataset.product, quantity: qty }) })
+    body: JSON.stringify({ product: box.dataset.product, quantity: qty, token: (location.pathname.endsWith("/hub.html") ? (new URLSearchParams(location.search).get("token") || sessionStorage.getItem("shibito-hub-auth") || undefined) : undefined) }) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { location.href = d.url; })
     .catch(function () { btn.disabled = false; btn.textContent = "購入する"; var m = box.querySelector(".buy-msg"); m.hidden = false; m.textContent = "申し訳ございません。決済画面を開けませんでした。もう一度お試しください。"; });

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="paid.css?v=20261231fix8">
 <link rel="stylesheet" href="calendar-sheet.css?v=20270101colors">
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.7.1/dist/iztro-v2.7.1.min.js"></script>
+<style>.hub-addbuy{margin-top:28px;border-top:1px solid rgba(212,175,55,.45);padding-top:10px}.addbuy-item{text-align:center;margin:18px 0}.addbuy-item h3{margin:0 0 6px}</style>
 </head>
 <body id="top" class="after-purchase">
 <header class="hero small site-header site-header--no-home-link">
@@ -23,10 +24,12 @@
 <p id="view-status">鑑定を開いております。少々お待ちくださいませ…</p>
 <div id="premium-root"></div>
 <div id="premium-cross-slot"></div>
+<section class="hub-addbuy" id="view-addbuy" hidden><h2>追加購入</h2><div class="addbuy-item"><h3>超詳細・個別運命鑑定書　<span data-price="unmei">3,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="unmei" data-name="超詳細・個別運命鑑定書" data-price="3580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div><div class="addbuy-item"><h3>年間開運バイオリズム暦　<span data-price="reki">2,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="reki" data-name="年間開運バイオリズム暦" data-price="2580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div></section>
 <p id="view-error" hidden>申し訳ございません。このURLでは鑑定を確認できませんでした。URLが途中で切れていないかご確認ください。購入者専用URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。プレゼントで受け取ったURLの場合は、贈り主さまへ新しいURLをご確認ください。</p>
 </section>
 </main>
 <footer><p><a href="index.html" style="color:inherit;text-decoration:none">© 中国式超本格占い 紫微斗JAPAN</a></p></footer>
+<script src="products.js?v=20270101hub"></script>
 <script>
 (function(){
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
@@ -44,7 +47,8 @@
       history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):""));
     }
   }catch(e){}
-  function fail(){document.getElementById("view-status").hidden=true;document.getElementById("view-error").hidden=false;}
+  function fail(){document.getElementById("view-status").hidden=true;
+    document.getElementById("view-addbuy").hidden=false;document.getElementById("view-error").hidden=false;}
   if(!token){fail();return;}
   var qs="?token="+encodeURIComponent(token)+(pid?"&purchase_id="+encodeURIComponent(pid):"")+(slot?"&slot_no="+encodeURIComponent(slot):"");
   window.__SHIBITO_REVIEW__=function(payload){payload.token=token;payload.purchase_id=pid;payload.slot_no=slot;return fetch(API+"/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error("review "+r.status);return r.json();});};

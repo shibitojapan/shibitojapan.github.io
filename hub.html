@@ -30,6 +30,10 @@
 .hub-danger{margin-top:20px;border:1px dashed rgba(255,179,194,.6);border-radius:12px;padding:12px 16px;text-align:left}
 .hub-danger summary{cursor:pointer;color:#ffb3c2;font-weight:700;line-height:1.8}
 .hub-danger .btn{background:#5a1020}
+.hub-fav{width:100%;box-sizing:border-box;text-align:center;margin:16px 0 4px}
+.hub-locked{margin:6px 0 0;line-height:1.7;font-size:15px;color:#ffeaa6;font-weight:700}
+.hub-addbuy{margin-top:28px;border-top:1px solid rgba(212,175,55,.45);padding-top:10px}
+.addbuy-item{text-align:center;margin:18px 0}.addbuy-item h3{margin:0 0 6px}
 </style>
 </head>
 <body id="top">
@@ -42,16 +46,19 @@
 <main class="wrap">
 <section class="frame">
 <h2>ご購入の鑑定</h2>
-<p class="hub-note">このページは購入者さま専用です。専用URLに有効期限はございません。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。</p>
+<p class="hub-note">ご購入後、最初にお送りするメールの専用URLが、この購入者さま専用の管理ページへの入口でございます。入力・プレゼントの発行・作成済み鑑定の確認は、すべてこのページから行えます。このページは購入者さま専用です。専用URLに有効期限はございません。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。</p>
+<p><button type="button" class="btn sub hub-fav" id="fav-btn">★ お気に入りに追加</button></p><p class="muted" id="fav-note">この管理ページをお気に入りに追加しておくと、次回からすぐ開けます。</p>
 <p class="hub-guide-link">🎁 <a href="gift-guide.html" target="_blank" rel="noopener">プレゼントの贈り方・説明ページはこちら</a></p>
 <p id="hub-status">読み込んでおります。少々お待ちくださいませ…</p>
 <div id="hub-list"></div>
+<section class="hub-addbuy" id="hub-addbuy" hidden><h2>追加購入</h2><div class="addbuy-item"><h3>超詳細・個別運命鑑定書　<span data-price="unmei">3,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="unmei" data-name="超詳細・個別運命鑑定書" data-price="3580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div><div class="addbuy-item"><h3>年間開運バイオリズム暦　<span data-price="reki">2,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="reki" data-name="年間開運バイオリズム暦" data-price="2580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div></section>
 <p id="hub-error" class="hub-note" hidden>申し訳ございません。この専用URLでは購入情報を確認できませんでした。URLが途中で切れていないかご確認のうえ、もう一度お試しください。それでも表示されない場合は、<a href="recovery.html">専用URLの復旧ページ</a>から再発行するか、購入者番号とご購入時のメールアドレスを添えて<a href="paid.html#inquiry">お問い合わせ</a>よりご連絡ください。</p>
 </section>
 </main>
 <footer>
 <p><a href="index.html" style="color:inherit;text-decoration:none">© 中国式超本格占い 紫微斗JAPAN</a></p>
 </footer>
+<script src="products.js?v=20270101hub"></script>
 <script>
 (function(){
   var API="https://shibitojapan-api.shibitojapan.workers.dev";
@@ -77,6 +84,7 @@
   }
   function render(d){
     status.hidden=true;
+    document.getElementById("hub-addbuy").hidden=false;
     list.innerHTML="";
     var purchases=d.purchases||[];
     if(!purchases.length){
@@ -160,6 +168,7 @@
     if(date)parts.push("ご購入日："+esc(date));
     return parts.length?'<p class="hub-meta">'+parts.join("｜")+"</p>":"";
   }
+  function lockedLine(slot,label){if(!slot||!slot.locked_at)return "";var d=new Date(slot.locked_at);return '<p class="hub-locked">'+(label||"入力確定日")+"："+esc(d.toLocaleDateString("ja-JP"))+"</p>";}
   function birthLine(slot){
     if(!slot||!slot.birth_date)return "";
     var m=String(slot.birth_date).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
@@ -173,10 +182,10 @@
     if(slot&&slot.locked_at){
       if(slot.is_gift||slot.gift_sender){
         box.className="hub-slot hub-slot--gift";
-        box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 プレゼント済み</span></h3><p class=\"hub-gift-done\"><span class=\"gift-emoji\" aria-hidden=\"true\">🎁</span>プレゼントが<br>届きました</p><p class=\"hub-note center\">相手の方が入力を確定し、鑑定が作成されました。入力欄は閉じております。入力内容と鑑定結果は、相手の方だけがご覧いただけます。</p><p class=\"hub-guide-link\"><a href=\"gift-guide.html\" target=\"_blank\" rel=\"noopener\">プレゼントの説明ページを見る</a></p>"+metaLine(p,slot);
+        box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 プレゼント済み</span></h3>"+lockedLine(slot,"お相手の入力確定日")+'<p class="hub-gift-done"><span class="gift-emoji" aria-hidden="true">🎁</span>プレゼントが<br>届きました</p><p class="hub-note center">相手の方が入力を確定し、鑑定が作成されました。入力欄は閉じております。入力内容と鑑定結果は、相手の方だけがご覧いただけます。</p><p class="hub-guide-link"><a href="gift-guide.html" target="_blank" rel="noopener">プレゼントの説明ページを見る</a></p>'+metaLine(p,slot);
         return box;
       }
-      box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠<span class=\"hub-bought-badge\">ご購入済み</span></h3>"+birthLine(slot)+'<p class="center"><a class="btn" href="view.html?token='+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+'">鑑定結果を見る</a></p>'+metaLine(p,slot);
+      box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠<span class=\"hub-bought-badge\">ご購入済み</span></h3>"+lockedLine(slot)+birthLine(slot)+'<p class="center"><a class="btn" href="view.html?token='+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+'">鑑定結果を見る</a></p>'+metaLine(p,slot);
       return box;
     }
     if(slot&&slot.is_gift){
@@ -250,6 +259,12 @@
     });
     return box;
   }
+  var fav=document.getElementById("fav-btn");
+  if(fav)fav.addEventListener("click",function(){
+    var note=document.getElementById("fav-note");
+    if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});return;}
+    if(note)note.textContent="iPhoneのSafariでは、画面下の共有ボタンから「お気に入りに追加」または「ホーム画面に追加」をお選びください。この管理ページをすぐ開けます。";
+  });
   load();
 })();
 </script>
