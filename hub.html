@@ -23,7 +23,11 @@
 .hub-gift-badge{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid rgba(255,179,194,.7);border-radius:999px;background:rgba(179,32,46,.35);color:#ffe3e9;font-size:13px;font-weight:700;vertical-align:middle;white-space:nowrap}
 .hub-gift-box{margin-top:22px;padding:16px;border:1px solid rgba(255,138,160,.55);border-radius:14px;background:linear-gradient(160deg,rgba(96,18,38,.42),rgba(42,12,34,.55));box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
 .hub-gift-box h3{margin-top:0}
-.hub-guide-link{text-align:center;margin:14px 0 4px}
+.hub-guide-link{text-align:center;margin:14px 0 4px;line-height:1.5}
+/* 1行に収まる固定サイズ（スマホ幅で最後の1文字だけ落ちないよう、幅に合わせて縮む） */
+.hub-guide-link--top{font-size:min(16px,3.85vw);white-space:nowrap}
+.hub-summary{line-height:1.6}
+.hub-summary-line{display:block;font-size:min(15px,3.85vw);line-height:1.6;white-space:nowrap}
 .hub-guide-link a{color:#ffd9e0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hub-slot--issued{border-color:rgba(255,138,160,.75);background:linear-gradient(160deg,rgba(96,18,38,.5),rgba(20,8,28,.78))}
 .hub-issued-warn{border:2px solid #ff8aa0;border-radius:12px;padding:14px 16px;background:rgba(179,32,46,.28);color:#ffe3e9;font-weight:700;line-height:1.9;text-align:left}
@@ -48,7 +52,7 @@
 <h2>ご購入の鑑定</h2>
 <p class="hub-note">ご購入後、最初にお送りするメールの専用URLが、この購入者さま専用の管理ページへの入口でございます。入力・プレゼントの発行・作成済み鑑定の確認は、すべてこのページから行えます。このページは購入者さま専用です。専用URLに有効期限はございません。このURLを知る方は未入力の枠や作成済みの記録を見ることができます。大切に保管し、他の方へ送らないでください。URLを紛失した場合は<a href="recovery.html">専用URLの復旧ページ</a>から再発行できます（その場合のみ、以前の専用URLは使えなくなります）。</p>
 <p><button type="button" class="btn sub hub-fav" id="fav-btn">★ お気に入りに追加</button></p><p class="muted" id="fav-note">この管理ページをお気に入りに追加しておくと、次回からすぐ開けます。</p>
-<p class="hub-guide-link">🎁 <a href="gift-guide.html" target="_blank" rel="noopener">プレゼントの贈り方・説明ページはこちら</a></p>
+<p class="hub-guide-link hub-guide-link--top">🎁 <a href="gift-guide.html" target="_blank" rel="noopener">プレゼントの贈り方・説明ページはこちら</a></p>
 <p id="hub-status">読み込んでおります。少々お待ちくださいませ…</p>
 <div id="hub-list"></div>
 <section class="hub-addbuy" id="hub-addbuy" hidden><h2>追加購入</h2><div class="addbuy-item"><h3>超詳細・個別運命鑑定書　<span data-price="unmei">3,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="unmei" data-name="超詳細・個別運命鑑定書" data-price="3580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div><div class="addbuy-item"><h3>年間開運バイオリズム暦　<span data-price="reki">2,580</span>円</h3><div class="buy-box" data-funnel="1" data-product="reki" data-name="年間開運バイオリズム暦" data-price="2580"><label>数量 <select class="buy-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p></div></div></section>
@@ -100,9 +104,9 @@
       used[p.product]=(used[p.product]||0)+(p.slots||[]).filter(function(s){return s.locked_at||s.is_gift;}).length;
     });
     var summary=Object.keys(totals).map(function(k){
-      return esc(PRODUCTS[k]||k)+"：全"+totals[k]+"枠（空き"+(totals[k]-(used[k]||0))+"枠）";
-    }).join("<br>");
-    list.innerHTML='<p class="hub-note"><strong>お持ちの枠</strong><br>'+summary+"</p>";
+      return '<span class="hub-summary-line">'+esc(PRODUCTS[k]||k)+"：全"+totals[k]+"枠（空き"+(totals[k]-(used[k]||0))+"枠）</span>";
+    }).join("");
+    list.innerHTML='<p class="hub-note hub-summary"><strong>お持ちの枠</strong>'+summary+"</p>";
     var counters={},prevProduct=null;
     purchases.forEach(function(p){
       var sec=document.createElement("div");
