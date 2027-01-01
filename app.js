@@ -297,7 +297,7 @@ function hourUnknownNote(ch){return ch.hourUnknown?`<p class="center muted">${HO
 // 4点（2名様分・13ヶ月分・PDF保存印刷・専用URL）を強調する。
 // 公開用 app.js と有料側 app.js の両方に同じ内容を置く。
 function rekiMeritBadgesHtml(){
-  return `<ul class="reki-merits paid-merits" aria-label="年間開運バイオリズム暦の特長"><li><span class="reki-merit-icon" aria-hidden="true">👥</span><span><strong>2名様分</strong>を作成できる</span></li><li><span class="reki-merit-icon" aria-hidden="true">🌙</span><span>購入月＋12ヶ月の計<strong>13ヶ月分</strong></span></li><li><span class="reki-merit-icon" aria-hidden="true">🖨️</span><span><strong>A4横1枚／月</strong>のPDF保存・印刷</span></li><li><span class="reki-merit-icon" aria-hidden="true">📱</span><span><strong>専用URL</strong>でいつでもスマホ閲覧</span></li></ul>`;
+  return `<ul class="reki-merits paid-merits" aria-label="年間開運バイオリズム暦の特長"><li><img class="line-icon-img" src="line-icon.png" alt="" aria-hidden="true"><span>LINE &amp;WEBで<strong>お友達</strong>にプレゼント！</span></li><li><span class="reki-merit-icon" aria-hidden="true">🖨️</span><span><strong>A4横1枚／月</strong>のPDF保存・印刷</span></li><li><span class="reki-merit-icon" aria-hidden="true">📱</span><span><strong>専用URL</strong>でいつでもスマホ閲覧</span></li></ul>`;
 }
 // 年間暦の誘導ボックス頭部（共通部品・2026-12-28）。
 // 黒地・横いっぱいの帯「13ヶ月分の美麗カレンダー」（ヶ月は小さく、
@@ -308,7 +308,7 @@ function rekiMeritBadgesHtml(){
 // 片方だけ直さないこと。公開用 app.js と有料側 app.js の
 // 両方に同じ内容を置く。
 function rekiFunnelHeadHtml(){
-  return `<div class="reki-funnel-head"><p class="reki-funnel-band">13<span class="rf-months">ヶ月</span>分の美麗カレンダー</p><figure class="reki-funnel-visual"><a class="sample-entry" href="sample-calendar.html#sample-cal-pdf" aria-label="年間開運バイオリズム暦のPDF見本を見る（カレンダー13ヶ月分）"><img src="paid-reki-pages.webp" alt="年間開運バイオリズム暦の実際のカレンダー見本3枚（7月・4月・8月）を重ね、バイオリズムの波とリボンのギフトボックスを添えた見本" loading="lazy" decoding="async"><span class="sample-entry-tap"><span class="pdf-icon" aria-hidden="true">PDF</span>タップしてPDF見本を見る ›</span></a></figure><p class="reki-funnel-two"><span class="rf-two-num">2</span><span class="rf-two-unit">名様</span><span class="rf-two-bun">分</span></p><p class="reki-funnel-family">家族やご友人とお楽しみください</p></div>`;
+  return `<div class="reki-funnel-head"><p class="reki-funnel-band">13<span class="rf-months">ヶ月</span>分の美麗カレンダー</p><figure class="reki-funnel-visual"><a class="sample-entry" href="sample-reki.html#sample-reki-web" target="_blank" rel="noopener" aria-label="年間開運バイオリズム暦のWEB見本を見る（別窓）"><img src="paid-reki-pages.webp" alt="年間開運バイオリズム暦の実際のカレンダー見本3枚（7月・4月・8月）を重ね、バイオリズムの波とリボンのギフトボックスを添えた見本" loading="lazy" decoding="async"><span class="sample-entry-tap">タップしてWEB見本を見る ›</span></a></figure><p class="reki-funnel-two"><span class="rf-two-num">2</span><span class="rf-two-unit">名様</span><span class="rf-two-bun">分</span></p><p class="reki-funnel-family">家族やご友人とお楽しみください</p></div>`;
 }
 // 有料導線ボックス（共通部品）。
 // 無料鑑定結果の下から有料案内へ誘導する箱は、この部品だけを使う。
@@ -327,32 +327,79 @@ const PAID_FUNNEL={
     img:"paid-report-pages.webp",alt:"超詳細・個別運命鑑定書の表紙と本文ページを並べた見本",
     big:'<span class="pf-yellow">圧巻</span><span class="pf-red">1万文字</span><span class="pf-yellow">超え</span>',
     lead:"十二宮のすべてと十年運まで読み解く、一生傍らに置くべき鑑定書",
-    title:"紫微斗数 全12宮＆10年転機リスト",price:"3,580円（売り切り）"},
+    title:"紫微斗数 全12宮＆10年転機リスト",product:"unmei",price:'<span data-price="unmei">3,580</span>円（売り切り）'},
   reki:{kind:"visual",href:"paid.html#reki",sampleHref:"sample-reki.html#sample-reki-web",pdfHref:"sample-calendar.html#sample-cal-pdf",kicker:"年間開運バイオリズム暦",funnelHead:true,
-    lead:"日々の運勢と最強開運日を、13ヶ月先まで見渡す暦",
-    title:"計13ヶ月分・勝負日カレンダー",price:"2,580円（売り切り）"},
+    lead:"日々の運勢と最強開運日を見渡す暦",
+    title:"計13ヶ月分・勝負日カレンダー",product:"reki",price:'<span data-price="reki">2,580</span>円（売り切り）'},
   aisho:{kind:"compact",href:"paid.html#aisho",kicker:"あの人との相性完全版",
     lead:"あの人との夜の相性、心の奥に秘めた好み、今後の進展までを読み解く",
     title:"あの人との相性完全版（全8項目・恋愛徹底解剖）",price:"2,980円（売り切り）"}
 };
 function paidFunnelHtml(key,lead){
   const f=PAID_FUNNEL[key]; if(!f)return "";
-  const note='<p class="paid-funnel-note">お申し込みの受付は支度を整えております。</p>';
+  const note="";
   const btn=`<p class="paid-funnel-cta"><a class="btn" href="${f.href}">有料鑑定のご案内を見る</a></p>`;
   // 見本はリンク中心：ラベルは「WEB見本を見る」「PDF見本を見る」に統一。
   // PDF見本は直接ダウンロードせず、PDF見本ページへ進み、そこでダウンロードを
   // 試せる形にする。PDFリンクの頭にはPDF書類マークを付ける。
-  const sampleLinks=f.sampleHref?`<p class="paid-funnel-sample-links"><a href="${f.sampleHref}">WEB見本を見る ›</a><a href="${f.pdfHref}"><span class="pdf-icon" aria-hidden="true">PDF</span>PDF見本を見る ›</a></p>`:"";
+  const sampleLinks=f.pdfHref?`<p class="paid-funnel-sample-links"><a href="${f.pdfHref}"><span class="pdf-icon" aria-hidden="true">PDF</span>PDF見本を見る ›</a></p>`:"";
+  const buyBox=f.product?`<div class="buy-box" data-funnel="1" data-product="${f.product}" data-name="${f.kicker}" data-price="${f.product==="unmei"?3580:2580}"><label>数量 <select class="buy-qty" aria-label="数量">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}">${n}</option>`).join("")}</select></label> <button type="button" class="btn buy-btn">購入する</button><p class="buy-msg" hidden></p><p class="buy-qty-note">数量は、プレゼント用に複数お求めの際にお使いください（1点で1名様分／年間暦は2名様分まで作成できます）。</p></div>`:"";
   const merits=key==="reki"?rekiMeritBadgesHtml():"";
+  const securityLink=`<p class="paid-funnel-security"><a href="payment-security.html">お支払いの安全性（Stripe・Apple Pay・Google Pay対応）</a></p>`;
   if(f.kind==="visual"){
-    const visual=f.funnelHead?rekiFunnelHeadHtml():`<figure class="paid-funnel-visual"><a class="sample-entry" href="${f.sampleHref}" aria-label="${f.kicker}のWEB見本を見る"><img src="${f.img}" alt="${f.alt}" loading="lazy" decoding="async"><span class="sample-entry-tap">タップしてWEB見本を見る ›</span></a><figcaption class="paid-funnel-big">${f.big}</figcaption></figure>`;
+    const visual=f.funnelHead?rekiFunnelHeadHtml():`<figure class="paid-funnel-visual"><a class="sample-entry" href="${f.sampleHref}" target="_blank" rel="noopener" aria-label="${f.kicker}のWEB見本を見る（別窓）"><img src="${f.img}" alt="${f.alt}" loading="lazy" decoding="async"><span class="sample-entry-tap">タップしてWEB見本を見る ›</span></a><figcaption class="paid-funnel-big">${f.big}</figcaption></figure>`;
     return `<aside class="paid-funnel paid-funnel--visual paid-funnel--${key}" aria-label="${f.kicker}のご案内">
 ${visual}
-<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}${sampleLinks}</div></aside>`;
+<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}${sampleLinks}${buyBox}${securityLink}</div></aside>`;
   }
   return `<aside class="paid-funnel paid-funnel--compact paid-funnel--${key}" aria-label="${f.kicker}のご案内">
-<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}</div></aside>`;
+<div class="paid-funnel-body"><p class="paid-funnel-name">${f.kicker}</p><p class="paid-funnel-lead">${lead||f.lead}</p><p class="paid-funnel-title"><strong>${f.title}</strong></p>${merits}<p class="price">${f.price}</p>${note}${btn}${securityLink}</div></aside>`;
 }
+// 年間開運カレンダー見本（sample-calendar.html）の各月のシート下に、
+// 鑑定書・年間暦の販売促進ボックス2セットを置く（2026-12-31ユーザー指示）。
+// 見本を見た人がその場ですぐ買えるようにするため。共通部品
+// paidFunnelHtml をそのまま使い、見本の再生成でも消えないよう
+// 表示時に差し込む。
+function insertSampleCalendarPromoCards(){
+  if(!document.getElementById("sample-cal-root"))return;
+  document.querySelectorAll(".sample-cal-sheet").forEach(sheet=>{
+    if(sheet.dataset.promoInserted)return;
+    sheet.dataset.promoInserted="1";
+    const wrap=document.createElement("div");
+    wrap.className="sample-cal-promo";
+    wrap.innerHTML=paidFunnelHtml("unmei")+paidFunnelHtml("reki");
+    sheet.after(wrap);
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",insertSampleCalendarPromoCards);
+else insertSampleCalendarPromoCards();
+// 鑑定書WEB見本（sample-unmei-web.html）のページ下に、販売促進
+// ボックス2セットを置く（2026-12-31ユーザー指示）。そのページで
+// 見ている鑑定書を上、年間暦を下にする。旧「有料鑑定のご案内・
+// お申し込みへ」ボタンは置き場所ごと差し替え済み。
+function insertSampleUnmeiPromoCards(){
+  const wrap=document.getElementById("sample-unmei-promo");
+  if(!wrap||wrap.dataset.promoInserted)return;
+  wrap.dataset.promoInserted="1";
+  wrap.innerHTML=paidFunnelHtml("unmei")+paidFunnelHtml("reki");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",insertSampleUnmeiPromoCards);
+else insertSampleUnmeiPromoCards();
+// コラム記事の下部に、販売促進ボックス2セットを置く
+// （2026-12-31ユーザー指示）。共通部品 paidFunnelHtml をそのまま使い、
+// 本文の直後・関連コラムの前に表示時に差し込む。
+function insertColumnPromoCards(){
+  const article=document.querySelector(".column-article");
+  if(!article||article.dataset.promoInserted)return;
+  article.dataset.promoInserted="1";
+  const wrap=document.createElement("div");
+  wrap.className="column-promo";
+  wrap.innerHTML=paidFunnelHtml("unmei")+paidFunnelHtml("reki");
+  article.after(wrap);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",insertColumnPromoCards);
+else insertColumnPromoCards();
+
 function starLabel(p){
 const list=p.stars.filter(st=>st.kind!=="adj");
 if(!list.length)return "—";
@@ -1629,6 +1676,8 @@ score:score,scoreLabel:"縁の深さ",lines:[],lucky:themeColor,luckyLabel:"二�
 <h3>二人の命盤が重なる時</h3>
 <p>夫妻宮に宿る星、三方四正の巡り、大限と流年の交わり、そして化禄と化忌の重なり――二人の宿命が強く交わる時期は、すでに二つの命盤に刻まれております。その時期がいつ訪れ、どう動けば縁が実りへ変わるのか。ここから先は、相性完全版にて余すところなくお明かしいたします。</p>
 ${paidFunnelHtml("aisho")}
+${paidFunnelHtml("unmei")}
+${paidFunnelHtml("reki")}
 </section>`;
 }
 
@@ -1687,6 +1736,7 @@ score:score,scoreLabel:"本日の総合運",
 lines:chart?[(chart.borrowed?"対宮主星「":"命宮主星「")+chart.mainStars.join("・")+"」"]:[],
 lucky:subColor,luckyLabel:"今日のサブカラー",payload:data,fallbackUrl:SITE_URL+"#daily"})}
 ${paidFunnelHtml("reki","明日より先、一年分（365日）の吉凶、勝負の日、恋に追い風の日、運気の波の暦はこちら")}
+${paidFunnelHtml("unmei")}
 </section>`;
 }
 
@@ -1730,6 +1780,7 @@ ${shareButtons(shareText,{kind:"fengshui",label:"無料・風水／開運",
 headline:"住まいの気",sub:room+"・"+dir,
 score:score,scoreLabel:"住まいの気",lines:[],lucky:lucky,luckyLabel:"今日の吉色（サブカラー）",payload:data,fallbackUrl:SITE_URL+"#fengshui"})}
 ${paidFunnelHtml("reki","住まいの気とあわせて、日々の運勢と最強開運日を13ヶ月先まで見渡す暦はこちら")}
+${paidFunnelHtml("unmei")}
 </section>`;
 }
 
@@ -2294,7 +2345,7 @@ function renderVoices(slot){
     return;
   }
   if(st.status!=="ready"||st.reviews.length===0){
-    slot.innerHTML=`<p class="voices-note">掲載にご同意いただいたご感想は、販売開始後にこちらでご紹介いたします。今しばらくお待ちくださいませ。</p>`;
+    slot.innerHTML=`<p class="voices-note">掲載にご同意いただいた実際のご購入者様のご感想が届きましたら、こちらでご紹介いたします。</p>`;
     return;
   }
   const filtered=st.tab==="all"

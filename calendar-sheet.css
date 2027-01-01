@@ -30,7 +30,7 @@ body.pdf-server .sj-cal{display:flex}
   --sj-date-row:1.75cqw;
   --sj-set-h:1.22cqw;
   --sj-badges-h:3.26cqw;
-  --sj-tag-size:.68cqw;
+  --sj-tag-size:.62cqw;
   --sj-score-size:.84cqw;
   --sj-advice-size:.76cqw;
   --sj-advice-lh:1.14;
@@ -65,7 +65,7 @@ body.pdf-server .sj-cal{display:flex}
   --sj-date-row:1.45cqw;
   --sj-set-h:1.03cqw;
   --sj-badges-h:2.87cqw;
-  --sj-tag-size:.62cqw;
+  --sj-tag-size:.57cqw;
   --sj-score-size:.72cqw;
   --sj-advice-size:.60cqw;
   --sj-advice-lh:1.15;
@@ -263,12 +263,12 @@ body.pdf-server .sj-cal{display:flex}
   /* 数字を下げた分、タグと干渉しない間隔を取る（2026-12-30ユーザー指示） */
   margin-top:.45cqw;
   display:flex;flex-wrap:wrap;align-content:flex-start;
-  gap:.2cqw .3cqw;
+  gap:.18cqw .18cqw;
   height:var(--sj-badges-h);
 }
 .sj-cal-tag{
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
-  padding:0 .18cqw;letter-spacing:0;
+  padding:0 .12cqw;letter-spacing:0;
   border:1.4px solid #8a8f98;border-radius:0;
   background:rgba(255,255,255,.88);color:#333a44;
   font-size:var(--sj-tag-size);line-height:1.1;font-weight:900;
@@ -301,7 +301,7 @@ body.pdf-server .sj-cal{display:flex}
   font-weight:700;color:#161616;
   overflow-wrap:break-word;
 }
-.sj-cal--rows6 .sj-cal-badges{gap:.18cqw .3cqw}
+.sj-cal--rows6 .sj-cal-badges{gap:.16cqw .18cqw}
 .sj-cal--rows6 .sj-cal-tag{line-height:1.02}
 .sj-cal--rows6 .sj-cal-gz,.sj-cal--rows6 .sj-cal-tag.sj-cal-rokuyo,.sj-cal--rows6 .sj-cal-moon{font-size:.84cqw}
 .sj-cal--rows6 .sj-cal-moon-icon{width:1.03cqw;font-size:.84cqw}
@@ -367,3 +367,23 @@ body.pdf-server .sj-cal:last-child{break-after:auto}
   }
   body.pdf-printing .pdf-overlay .sj-cal:last-child{break-after:auto}
 }
+/* 祝日（2027-01-01ユーザー指摘で追加）: 日にちは日曜と同じ赤。
+   祝日・節気・七夕・旧正月・三隣亡・第何週はタグでなく文字表示
+   （2027-01-01ユーザー指示「タグじゃない方が見やすい」） */
+.sj-cal-cell.is-holiday .sj-cal-date b{color:#d43a4e}
+.sj-cal-cell.is-best .sj-cal-date b{color:#c99700}
+.sj-cal-cell.is-holiday.is-best .sj-cal-date b{color:#d43a4e}
+.sj-cal-note{
+  display:inline-flex;align-items:center;text-align:center;
+  font-size:var(--sj-tag-size);line-height:1.1;font-weight:900;
+  white-space:nowrap;vertical-align:middle;
+}
+.sj-cal-note.is-holiday{color:#b3122e}
+.sj-cal-note.is-event{color:#1e7d32}
+.sj-cal-note.is-koyomi{color:#4527a0}
+.sj-cal-note.is-week{color:#555}
+/* 表示が多い日はタグ・注記を自動で少し詰めて列落ちを防ぐ */
+.sj-cal-cell.is-dense .sj-cal-tag,.sj-cal-cell.is-dense .sj-cal-note{font-size:.55cqw}
+.sj-cal--rows6 .sj-cal-cell.is-dense .sj-cal-tag,.sj-cal--rows6 .sj-cal-cell.is-dense .sj-cal-note{font-size:.5cqw}
+/* 三隣亡だけ水色タグ（2027-01-01ユーザー指示）。イベント日は緑・暦は紫 */
+.sj-cal-tag.is-sanrinbo{border-color:#5aa7d6;color:#1565c0;background:rgba(90,167,214,.16);font-weight:900}
