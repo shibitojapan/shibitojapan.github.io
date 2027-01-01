@@ -23,6 +23,11 @@
 .hub-gift-box h3{margin-top:0}
 .hub-guide-link{text-align:center;margin:14px 0 4px}
 .hub-guide-link a{color:#ffd9e0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hub-slot--issued{border-color:rgba(255,138,160,.75);background:linear-gradient(160deg,rgba(96,18,38,.5),rgba(20,8,28,.78))}
+.hub-issued-warn{border:2px solid #ff8aa0;border-radius:12px;padding:14px 16px;background:rgba(179,32,46,.28);color:#ffe3e9;font-weight:700;line-height:1.9;text-align:left}
+.hub-danger{margin-top:20px;border:1px dashed rgba(255,179,194,.6);border-radius:12px;padding:12px 16px;text-align:left}
+.hub-danger summary{cursor:pointer;color:#ffb3c2;font-weight:700;line-height:1.8}
+.hub-danger .btn{background:#5a1020}
 </style>
 </head>
 <body id="top">
@@ -89,6 +94,49 @@
       list.appendChild(sec);
     });
   }
+  function wireGift(box,p,n,isReissue){
+    var createBtn=box.querySelector(isReissue?".g-reissue":".g-create");
+    if(!createBtn)return;
+    createBtn.addEventListener("click",function(){
+      var msg=box.querySelector(".f-msg");
+      if(isReissue&&!confirm("本当にやり直しますか？\n\n先に発行したプレゼントURLは使えなくなります。すでに相手へ送っている場合、その方は入力できなくなります。\n\n新しいURLを発行してよろしいですか？"))return;
+      createBtn.disabled=true;
+      var origText=createBtn.textContent;
+      createBtn.textContent="発行しております…";
+      fetch(API+"/api/gift/create",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({token:token,purchase_id:p.id,slot_no:n,reissue:isReissue?true:undefined,
+          sender:box.querySelector(".g-sender").value.trim(),
+          message:box.querySelector(".g-message").value.trim()})})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(d){
+          box.querySelector(".g-result").hidden=false;
+          box.querySelector(".g-url").value=d.gift_url;
+          box.querySelector(".g-line").href="https://line.me/R/msg/text/?"+encodeURIComponent("Gift for you\n"+(p.product==="reki"?"年間開運バイオリズム暦「開運Calendar」":"超詳細・個別運命鑑定書")+"のプレゼントです。\n受け取る方がご自身で入力できます。入力内容は誰にも見れません。\n下記の専用URLより生年月日と出生時刻をご入力くださいませ。\n"+d.gift_url);
+          // 発行した瞬間からこの枠は使用済み。同じ枠でもう一度発行したり
+          // 自分で入力したりできないよう、この枠の操作をすべて止める。
+          box.classList.add("hub-slot--issued");
+          box.querySelectorAll("input,select,textarea,button").forEach(function(el){
+            if(el.classList.contains("g-url")||el.classList.contains("g-copy"))return;
+            el.disabled=true;
+          });
+          createBtn.textContent="発行済みです（この枠は使用済み）";
+          var warn=document.createElement("p");
+          warn.className="hub-issued-warn";
+          warn.textContent="⚠ この枠は使用済みになりました。別の方へ贈る場合は、まだ使っていない枠をお使いください。このページを再読み込みしても、この枠は「発行済み・入力待ち」と表示されます。";
+          box.querySelector(".g-result").appendChild(warn);
+        })
+        .catch(function(){
+          createBtn.disabled=false;createBtn.textContent=origText;
+          if(msg){msg.hidden=false;msg.textContent="申し訳ございません。発行できませんでした。すでに発行済みの枠の場合は、このページを再読み込みすると「発行済み・入力待ち」と表示されます。別の方へ贈る場合は、まだ使っていない枠をお使いください。";}
+        });
+    });
+    var copyBtn=box.querySelector(".g-copy");
+    if(copyBtn)copyBtn.addEventListener("click",function(){
+      var u=box.querySelector(".g-url");u.select();
+      if(navigator.clipboard)navigator.clipboard.writeText(u.value);
+      this.textContent="コピーしました";
+    });
+  }
   function slotEl(p,n,slot){
     var box=document.createElement("div");box.className="hub-slot";
     if(slot&&slot.locked_at){
@@ -98,6 +146,30 @@
         return box;
       }
       box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+n+"個目の枠</h3><p class=\"hub-done\">"+esc(slot.display_name||"")+" 様 ― 入力確定済みでございます。</p><p class=\"center\"><a class=\"btn\" href=\"view.html?token="+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+"\">鑑定結果を見る</a></p>";
+      return box;
+    }
+    if(slot&&slot.is_gift){
+      // プレゼントURL発行済み（相手の入力待ち）の枠は使用済みとして扱い、
+      // 自分用入力欄も通常の発行ボタンも出さない。同じ枠の再利用で
+      // 先に送ったURLが無効になる事故を防ぐため。
+      box.className="hub-slot hub-slot--issued";
+      var issuedDate=slot.gift_issued_at?new Date(slot.gift_issued_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+      box.innerHTML=
+        "<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+n+"個目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 発行済み・入力待ち</span></h3>"+
+        '<p class="hub-gift-done"><span class="gift-emoji" aria-hidden="true">🎁</span>この枠は<br>使用済みです</p>'+
+        '<p class="hub-issued-warn">⚠ この枠のプレゼントURLは、すでに発行されています'+(issuedDate?"（"+esc(issuedDate)+"発行）":"")+'。相手の方が入力を確定するまでは、この枠をもう一度使わないでください。別の方へ贈る場合は、まだ使っていない枠をお使いください。</p>'+
+        (slot.gift_message?'<p class="hub-note">発行時のメッセージ：「'+esc(slot.gift_message)+'」</p>':"")+
+        '<p class="hub-note">相手の方が入力を確定すると、この表示は「プレゼントが届きました」に変わります。入力内容はあなたには表示されません。</p>'+
+        '<details class="hub-danger"><summary>URLをなくした・送り先を間違えた場合のやり直し（通常は開かないでください）</summary>'+
+        '<p class="hub-warn">やり直すと、先に発行したプレゼントURLは使えなくなります。すでに相手へ送っている場合、その方は入力できなくなります。本当にやり直す場合だけ、下から新しいURLを発行してください。</p>'+
+        '<label>贈り主のお名前<input type="text" class="g-sender" maxlength="40" autocomplete="off" value="'+esc(slot.gift_sender||"")+'"></label>'+
+        '<label>一言メッセージ<input type="text" class="g-message" maxlength="200" autocomplete="off" value="'+esc(slot.gift_message||"")+'"></label>'+
+        '<p class="center"><button type="button" class="btn g-reissue">前のURLを無効にして、新しいプレゼントURLを発行する</button></p>'+
+        '<div class="g-result" hidden><label>'+(p.product==="reki"?"年間開運暦（カレンダー）":"個別運命鑑定書")+'の新しいプレゼントURL<input type="text" class="g-url" readonly></label>'+
+        '<p class="btn-stack"><button type="button" class="btn g-copy">URLをコピー</button><a class="btn btn-line g-line" target="_blank" rel="noopener"><span class="line-icon" aria-hidden="true">LINE</span>LINEで送る</a></p>'+
+        '<p class="hub-note">新しいURLだけが使えます。古いURLは送らないでください。</p></div>'+
+        '<p class="hub-note f-msg" hidden></p></details>';
+      wireGift(box,p,n,true);
       return box;
     }
     var hourOpts=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
@@ -121,25 +193,7 @@
       '<p class="hub-note">相手の方がこのURLからご自身で入力し、確定後は入力欄が閉じます。入力内容はあなたには表示されません。入力期限はご購入から1年以内です。プレゼントURLを再発行すると、前のプレゼントURLは使えなくなります。相手の方が入力を確定した後は、そのURLが期限のない閲覧URLになります。</p></div></div>'+
       '<p class="hub-note f-msg" hidden></p>';
     box.querySelector(".f-pref").addEventListener("change",function(){box.querySelector(".f-pref-other-wrap").hidden=this.value!=="その他（海外など）";});
-    box.querySelector(".g-create").addEventListener("click",function(){
-      var msg=box.querySelector(".f-msg");
-      fetch(API+"/api/gift/create",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({token:token,purchase_id:p.id,slot_no:n,
-          sender:box.querySelector(".g-sender").value.trim(),
-          message:box.querySelector(".g-message").value.trim()})})
-        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-        .then(function(d){
-          box.querySelector(".g-result").hidden=false;
-          box.querySelector(".g-url").value=d.gift_url;
-          box.querySelector(".g-line").href="https://line.me/R/msg/text/?"+encodeURIComponent("Gift for you\n"+(p.product==="reki"?"年間開運バイオリズム暦「開運Calendar」":"超詳細・個別運命鑑定書")+"のプレゼントです。\n誕生日を聞かなくても贈れるので、受け取る方がご自身で入力できます。入力内容は贈り主に見えません。\n下記の専用URLより生年月日と出生時刻をご入力くださいませ。\n"+d.gift_url);
-        })
-        .catch(function(){msg.hidden=false;msg.textContent="申し訳ございません。発行できませんでした。もう一度お試しください。";});
-    });
-    box.querySelector(".g-copy").addEventListener("click",function(){
-      var u=box.querySelector(".g-url");u.select();
-      if(navigator.clipboard)navigator.clipboard.writeText(u.value);
-      this.textContent="コピーしました";
-    });
+    wireGift(box,p,n,false);
     box.querySelector(".f-submit").addEventListener("click",function(){
       var name=box.querySelector(".f-name").value.trim();
       var date=box.querySelector(".f-date").value;
