@@ -13,11 +13,9 @@
 .hub-slot h3{margin-top:0}
 .hub-slot label{display:block;margin:14px 0;text-align:left}
 .hub-warn{color:#ffb3c2;font-weight:700;line-height:1.8}
-.hub-done{color:#ffeaa6;font-weight:700}
 .hub-meta{opacity:.85;font-size:14px;line-height:1.8}
 .hub-slot .hub-meta{font-size:12.5px;line-height:1.6;margin:10px 0 0;opacity:.75;text-align:center}
 .hub-birth{margin:6px 0 0;line-height:1.7;font-size:15px}
-.hub-done{margin:8px 0 0;font-size:18px}
 .hub-bought-badge{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid rgba(212,175,55,.7);border-radius:999px;background:rgba(212,175,55,.18);color:#ffeaa6;font-size:13px;font-weight:700;vertical-align:middle;white-space:nowrap}
 .hub-gift-done{text-align:center;font-size:clamp(24px,6vw,34px);font-weight:700;color:#ffeaa6;line-height:1.6;margin:22px 0 8px}
 .hub-gift-done .gift-emoji{display:block;font-size:52px;line-height:1.2}
@@ -178,7 +176,7 @@
         box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠（プレゼント用）<span class=\"hub-gift-badge\">🎁 プレゼント済み</span></h3><p class=\"hub-gift-done\"><span class=\"gift-emoji\" aria-hidden=\"true\">🎁</span>プレゼントが<br>届きました</p><p class=\"hub-note center\">相手の方が入力を確定し、鑑定が作成されました。入力欄は閉じております。入力内容と鑑定結果は、相手の方だけがご覧いただけます。</p><p class=\"hub-guide-link\"><a href=\"gift-guide.html\" target=\"_blank\" rel=\"noopener\">プレゼントの説明ページを見る</a></p>"+metaLine(p,slot);
         return box;
       }
-      box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠<span class=\"hub-bought-badge\">ご購入済み</span></h3>"+(slot.display_name?'<p class="hub-done">'+esc(slot.display_name)+" 様</p>":"")+birthLine(slot)+'<p class="center"><a class="btn" href="view.html?token='+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+'">鑑定結果を見る</a></p>'+metaLine(p,slot);
+      box.innerHTML="<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠<span class=\"hub-bought-badge\">ご購入済み</span></h3>"+birthLine(slot)+'<p class="center"><a class="btn" href="view.html?token='+encodeURIComponent(token)+"&purchase_id="+encodeURIComponent(p.id)+"&slot_no="+n+'">鑑定結果を見る</a></p>'+metaLine(p,slot);
       return box;
     }
     if(slot&&slot.is_gift){
@@ -208,7 +206,6 @@
     var hourOpts=HOURS.map(function(h){return '<option value="'+h[0]+'">'+h[1]+"</option>";}).join("");
     box.innerHTML=
       "<h3>"+esc(PRODUCTS[p.product]||"有料鑑定")+"｜"+displayN+"個目の枠（未入力）</h3><p class=\"hub-note\">この枠は、ご自身で入力して使うか、下の赤い「"+(p.product==="reki"?"年間開運暦（カレンダー）":"個別運命鑑定書")+"をプレゼントする」欄から大切な方へ贈ることができます。</p>"+metaLine(p,slot)+
-      '<label>お名前（ニックネーム可）<input type="text" class="f-name" maxlength="40" autocomplete="off"></label>'+
       '<label>生年月日<input type="date" class="f-date" required></label>'+
       '<label>出生時刻<select class="f-hour">'+hourOpts+'</select><span class="field-note">出生時刻は、生まれた場所の現地時刻でご入力ください（日本時間への換算は不要です）。</span></label>'+
       '<label>性別<select class="f-gender"><option value="female">女性</option><option value="male">男性</option><option value="other">その他・不明</option></select></label>'+
@@ -228,7 +225,6 @@
     box.querySelector(".f-pref").addEventListener("change",function(){box.querySelector(".f-pref-other-wrap").hidden=this.value!=="その他（海外など）";});
     wireGift(box,p,n,false);
     box.querySelector(".f-submit").addEventListener("click",function(){
-      var name=box.querySelector(".f-name").value.trim();
       var date=box.querySelector(".f-date").value;
       var hour=box.querySelector(".f-hour").value;
       var gender=box.querySelector(".f-gender").value;
@@ -240,10 +236,10 @@
       if(!date){msg.hidden=false;msg.textContent="生年月日をご入力ください。";return;}
       var gLabel=gender==="female"?"女性":gender==="male"?"男性":"その他・不明";
       var hLabel=(HOURS.find(function(h){return h[0]===hour;})||[])[1]||"不明";
-      if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\nお名前："+(name||"（未入力）")+"\n生年月日："+date+"\n出生時刻："+hLabel+"\n性別："+gLabel+"\n血液型："+(blood?blood+"型":"不明・答えない")+"\n出身地："+pref+(calName?"\nカレンダーの名前："+calName:"")+"\n\nよろしいですか？"))return;
+      if(!confirm("下記の内容で確定いたします。確定後は変更できません。\n\n生年月日："+date+"\n出生時刻："+hLabel+"\n性別："+gLabel+"\n血液型："+(blood?blood+"型":"不明・答えない")+"\n出身地："+pref+(calName?"\nカレンダーの名前："+calName:"")+"\n\nよろしいですか？"))return;
       var btn=box.querySelector(".f-submit");btn.disabled=true;btn.textContent="確定しております…";
       fetch(API+"/api/slots/"+n,{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({token:token,purchase_id:p.id,name:name,date:date,hour:hour,gender:gender,blood:blood,pref:pref,calName:calName})})
+        body:JSON.stringify({token:token,purchase_id:p.id,name:"",date:date,hour:hour,gender:gender,blood:blood,pref:pref,calName:calName})})
         .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
         .then(function(){load();})
         .catch(function(){
