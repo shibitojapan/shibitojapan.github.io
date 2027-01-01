@@ -151,3 +151,22 @@ window.SJ_PRODUCTS = {
     });
   });
 })();
+
+// ===== 販売促進カードの購入ボタン（2026-12-31） =====
+// 無料診断下のカードから直接購入できる。確認ダイアログ→Stripe決済は
+// 有料案内ページの購入ボタンと同じ導線。価格は SJ_PRODUCTS を正とする。
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest && e.target.closest(".buy-box[data-funnel] .buy-btn");
+  if (!btn || btn.disabled) return;
+  var box = btn.closest(".buy-box");
+  var qty = Number(box.querySelector(".buy-qty").value);
+  var unit = (window.SJ_PRODUCTS && window.SJ_PRODUCTS[box.dataset.product]) || Number(box.dataset.price);
+  var total = unit * qty;
+  if (!confirm(box.dataset.name + "を" + qty + "点、合計" + total.toLocaleString() + "円で購入いたします。\n決済画面へ進みます。よろしいですか？")) return;
+  btn.disabled = true; btn.textContent = "決済画面へ進んでおります…";
+  fetch("https://shibitojapan-api.shibitojapan.workers.dev/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product: box.dataset.product, quantity: qty }) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { location.href = d.url; })
+    .catch(function () { btn.disabled = false; btn.textContent = "購入する"; var m = box.querySelector(".buy-msg"); m.hidden = false; m.textContent = "申し訳ございません。決済画面を開けませんでした。もう一度お試しください。"; });
+});
